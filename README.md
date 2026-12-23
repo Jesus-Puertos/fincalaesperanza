@@ -34,9 +34,8 @@ npm run build    # genera la carpeta dist/ lista para subir
 | `/preguntas-frecuentes/` | Todas las preguntas |
 | `/llms.txt`, `/llms-full.txt`, `/catalogo.json`, `*.md` | Los mismos datos en texto, para asistentes de IA |
 
-## Publicar y cambiar de dominio
+## Publicación
 
-1. Dominio principal: `fincalaesperanza.com.mx` (está en `astro.config.mjs` y en `contacto.web` de `src/data/site.ts`).
-2. Activa el SSL del dominio en hPanel antes de publicar: `public/.htaccess` manda todo a `https://` sin `www`.
-3. Sube el contenido de `dist/` a `public_html`, incluido el archivo oculto `.htaccess`.
-4. En el dominio anterior (`toursyhospedajeszongolica.com`) activa el SSL y pon solo `hosting/dominio-anterior/.htaccess`. No lo dejes vencer: así se conserva lo que ya estaba en buscadores.
+- El sitio está en Vercel, conectado a este repositorio: cada `git push` a `main` lo publica solo.
+- Dirección oficial: `https://www.fincalaesperanza.com.mx` (con `www`). Está en `astro.config.mjs` y en `contacto.web` de `src/data/site.ts`; debe coincidir con el dominio principal de Vercel.
+- `vercel.json` hace que todas las direcciones terminen en `/`, igual que en el sitemap.

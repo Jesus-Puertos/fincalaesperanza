@@ -1,8 +1,0 @@
-# Va en public_html de toursyhospedajeszongolica.com (el dominio anterior), solo.
-# Manda cada página vieja a la nueva con redirección permanente. Ese dominio necesita SSL activo.
-RewriteEngine On
-RewriteRule ^\.well-known/ - [L]
-RewriteRule (formulario|arma-tu) https://fincalaesperanza.com.mx/#arma-tu-viaje [R=301,L,NC,NE]
-RewriteRule (hospedaj|caba) https://fincalaesperanza.com.mx/cabanas/ [R=301,L,NC]
-RewriteRule (paquete|tour|ruta) https://fincalaesperanza.com.mx/tours/ [R=301,L,NC]
-RewriteRule ^ https://fincalaesperanza.com.mx/ [R=301,L]

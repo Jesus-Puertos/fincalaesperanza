@@ -34,7 +34,7 @@ export const contacto = {
   mapa: 'https://maps.app.goo.gl/BHD5Pd8rqgA2Jvft9',
   llegar: 'https://www.google.com/maps/dir/?api=1&destination=18.6479796,-96.9492676',
   mapaEmbed: 'https://www.google.com/maps?q=18.6479796,-96.9492676&z=15&t=h&output=embed',
-  web: 'https://fincalaesperanza.com.mx',
+  web: 'https://www.fincalaesperanza.com.mx',
 };
 
 export const lema = 'Más que una ruta, una experiencia que enamora.';
