@@ -82,7 +82,7 @@ ${certificacion}`,
   ...tours.map(docTour),
   {
     ruta: rutas.cabanas,
-    titulo: 'Cabañas en Zongolica, junto al río',
+    titulo: 'Hospedaje en Zongolica: cabañas junto al río',
     resumen: 'Dos cabañas completas: precios, capacidad, camas y qué incluyen.',
     cuerpo: (base) => `${tabla(
       ['Cabaña', 'Precio por noche', 'Capacidad', 'Página'],
@@ -175,7 +175,7 @@ ${d.cuerpo(base)}
 ${reservar}
 `;
 
-export const presentacion = `> Cabañas junto al río y tours guiados de aventura en la sierra de Zongolica, Veracruz, México. Está en ${llegada.localidad}, a ${llegada.desde[0].km} km (${llegada.desde[0].tiempo}) del centro de Zongolica.
+export const presentacion = `> Hospedaje en cabañas junto al río y rutas guiadas de aventura en la sierra de Zongolica, Veracruz, México. Está en ${llegada.localidad}, a ${llegada.desde[0].km} km (${llegada.desde[0].tiempo}) del centro de Zongolica.
 
 También opera como «${contacto.marcaTours}». Es un negocio familiar en la antigua Hacienda de Puente Porras. Precios en pesos mexicanos (MXN), actualizados el ${ACTUALIZADO}. ${reservar}
 

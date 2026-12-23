@@ -71,7 +71,7 @@ export const crearSchema = (origen: string) => {
     name: contacto.nombre,
     alternateName: [contacto.marcaTours, 'Tours La Esperanza Zongolica', 'Tours y hospedajes Zongolica'],
     slogan: lema,
-    description: `Cabañas junto al río, camping, acceso de día y tours guiados de rappel, cuevas y cascadas en ${llegada.localidad}. Negocio familiar en la antigua Hacienda de Puente Porras.`,
+    description: `Hospedaje en cabañas junto al río, camping, acceso de día y rutas guiadas de rappel, cuevas y cascadas en ${llegada.localidad}. Negocio familiar en la antigua Hacienda de Puente Porras.`,
     url: `${site}/`,
     logo: { '@type': 'ImageObject', url: abs('/icono-512.png'), width: 512, height: 512 },
     image: [abs('/og.jpg'), abs('/og/cabanas.jpg'), abs('/og/tours.jpg')],

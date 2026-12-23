@@ -33,3 +33,10 @@ npm run build    # genera la carpeta dist/ lista para subir
 | `/que-hacer-en-zongolica/` | Guía con planes de uno a tres días |
 | `/preguntas-frecuentes/` | Todas las preguntas |
 | `/llms.txt`, `/llms-full.txt`, `/catalogo.json`, `*.md` | Los mismos datos en texto, para asistentes de IA |
+
+## Publicar y cambiar de dominio
+
+1. Dominio principal: `fincalaesperanza.com.mx` (está en `astro.config.mjs` y en `contacto.web` de `src/data/site.ts`).
+2. Activa el SSL del dominio en hPanel antes de publicar: `public/.htaccess` manda todo a `https://` sin `www`.
+3. Sube el contenido de `dist/` a `public_html`, incluido el archivo oculto `.htaccess`.
+4. En el dominio anterior (`toursyhospedajeszongolica.com`) activa el SSL y pon solo `hosting/dominio-anterior/.htaccess`. No lo dejes vencer: así se conserva lo que ya estaba en buscadores.

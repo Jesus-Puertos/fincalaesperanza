@@ -34,7 +34,7 @@ export const contacto = {
   mapa: 'https://maps.app.goo.gl/BHD5Pd8rqgA2Jvft9',
   llegar: 'https://www.google.com/maps/dir/?api=1&destination=18.6479796,-96.9492676',
   mapaEmbed: 'https://www.google.com/maps?q=18.6479796,-96.9492676&z=15&t=h&output=embed',
-  web: 'https://toursyhospedajeszongolica.com',
+  web: 'https://fincalaesperanza.com.mx',
 };
 
 export const lema = 'Más que una ruta, una experiencia que enamora.';
@@ -355,6 +355,12 @@ export const gruposFaq = {
 };
 /** `portada: true` son las que también salen en la página de inicio. */
 export const faq: (Pregunta & { grupo: keyof typeof gruposFaq; portada: boolean })[] = [
+  {
+    grupo: 'hospedaje',
+    portada: true,
+    q: '¿Hay hospedaje y rutas en Zongolica en el mismo lugar?',
+    a: `Sí. Finca La Esperanza tiene dos cabañas junto al río, desde ${pesos(Math.min(...cabanas.map((c) => c.precio)))} la noche, y cinco rutas guiadas por cuevas, sótanos y cascadas, desde ${pesos(Math.min(...tours.map((t) => t.precio)))} por persona. Las rutas salen del centro de Zongolica, a unos 12 km de la finca, con transporte incluido desde ahí.`,
+  },
   {
     grupo: 'llegar',
     portada: true,

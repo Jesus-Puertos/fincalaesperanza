@@ -16,8 +16,8 @@ const comun = ['Transporte de ida y vuelta desde el centro de Zongolica', 'Guía
 ---
 
 <Pagina
-  title="Tours en Zongolica: precios, duración y cuál elegir (2027)"
-  description={`Compara 5 tours en Zongolica, Veracruz: Boquerón, Popocatl, Chicomeatl, Atlahuitzia y Gachupín. De ${pesos(Math.min(...precios))} a ${pesos(Math.max(...precios))} por persona con guía, transporte y equipo.`}
+  title="Tours y rutas en Zongolica: precios y cuál elegir (2027)"
+  description={`Compara 5 rutas en Zongolica, Veracruz: Boquerón, Popocatl, Chicomeatl, Atlahuitzia y Gachupín. De ${pesos(Math.min(...precios))} a ${pesos(Math.max(...precios))} por persona con guía, transporte y equipo.`}
   image="/og/tours.jpg"
   imageAlt="Tours en Zongolica con Finca La Esperanza"
   md="/tours.md"
@@ -25,7 +25,7 @@ const comun = ['Transporte de ida y vuelta desde el centro de Zongolica', 'Guía
   migas={[{ nombre: 'Tours', href: rutas.tours }]}
   faqs={faq.filter((f) => f.grupo === 'tours' || f.grupo === 'reservas')}
   extraSchema={[sd.lista('Tours en Zongolica', tours.map((t) => ({ nombre: t.nombre, href: rutas.tour(t.slug) })))]}
-  h1="Tours en Zongolica: cinco rutas y cuál te conviene"
+  h1="Tours en Zongolica: cinco rutas guiadas y cuál te conviene"
   intro={`Hay cinco tours guiados en Zongolica con Finca La Esperanza. Cuestan de ${pesos(Math.min(...precios))} a ${pesos(Math.max(...precios))} por persona, duran de 5 a 8.5 horas y salen del centro de Zongolica con un mínimo de ${MIN_PERSONAS} personas. Todos incluyen transporte, guía certificado, accesos y equipo.`}
   tituloFaq="Dudas antes de reservar un tour"
   mensaje="Hola, estoy comparando los tours en Zongolica. ¿Me ayudan a elegir?"
