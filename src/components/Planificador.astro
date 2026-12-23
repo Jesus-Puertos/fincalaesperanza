@@ -1,0 +1,477 @@
+---
+import Icon from './Icon.astro';
+import { MIN_PERSONAS, VIGENCIA_TOURS, cabanas, camping, contacto, dia, llegada, pesos, rutas, tours } from '../data/site';
+
+const [luna, bosque] = cabanas;
+const dormir = [
+  { id: 'nada', titulo: 'Solo el tour', texto: 'Sin quedarme en la finca', max: 60 },
+  { id: 'dia', titulo: 'Un día en la finca', texto: `${pesos(dia.adulto)} adulto, ${pesos(dia.nino)} niño`, max: 60 },
+  { id: 'camping', titulo: 'Camping', texto: `${pesos(camping)} por persona`, max: 60 },
+  ...cabanas.map((c) => ({ id: c.id, titulo: c.nombre, texto: `${pesos(c.precio)} la noche, hasta ${c.personas}`, max: c.personas })),
+];
+const planes = [
+  { titulo: 'Escapada de dos', v: { adultos: 2, ninos: 0, noches: 1, dormir: luna.id, tour: '' } },
+  { titulo: 'Un día de cascada', v: { adultos: 3, ninos: 0, noches: 1, dormir: 'nada', tour: 'atlahuitzia' } },
+  { titulo: 'Diez amigos, dos noches', v: { adultos: 10, ninos: 0, noches: 2, dormir: bosque.id, tour: 'boqueron' } },
+];
+const datos = {
+  tel: contacto.telefonoIntl,
+  min: MIN_PERSONAS,
+  dia: { adulto: dia.adulto, nino: dia.nino },
+  camping,
+  traslado: llegada.traslado.redondo,
+  cabanas: Object.fromEntries(cabanas.map((c) => [c.id, { nombre: c.nombre, precio: c.precio, max: c.personas }])),
+  tours: Object.fromEntries(tours.map((t) => [t.id, { nombre: t.nombre, precio: t.precio, edad: t.edadMin }])),
+};
+---
+
+<section id="arma-tu-viaje" class="plan" aria-labelledby="plan-t" data-section>
+  <div class="wrap">
+    <header class="head">
+      <h2 id="plan-t" class="h-section">Arma tu viaje y mira cuánto sale.</h2>
+      <div>
+        <p>Parte de una idea o elige desde cero.</p>
+        <div class="ideas">
+          {planes.map((p) => <button type="button" data-idea={JSON.stringify(p.v)}>{p.titulo}</button>)}
+        </div>
+      </div>
+    </header>
+
+    <form class="cuerpo" data-plan={JSON.stringify(datos)}>
+      <div class="campos">
+        <fieldset>
+          <legend>¿Cuántos van?</legend>
+          <div class="pasos">
+            {
+              [
+                { n: 'adultos', t: 'Adultos', v: 2, min: 1, max: 40 },
+                { n: 'ninos', t: 'Niños', v: 0, min: 0, max: 20 },
+              ].map((c) => (
+                <div class="paso">
+                  <label for={`p-${c.n}`}>{c.t}</label>
+                  <button type="button" data-menos={c.n} aria-label={`Menos ${c.t.toLowerCase()}`}><Icon name="minus" size={18} /></button>
+                  <input id={`p-${c.n}`} name={c.n} type="number" inputmode="numeric" value={c.v} min={c.min} max={c.max} autocomplete="off" />
+                  <button type="button" data-mas={c.n} aria-label={`Más ${c.t.toLowerCase()}`}><Icon name="plus" size={18} /></button>
+                </div>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>¿Dónde se quedan?</legend>
+          <div class="ops">
+            {
+              dormir.map((d) => (
+                <label class="op" data-max={d.max}>
+                  <input type="radio" name="dormir" value={d.id} checked={d.id === luna.id} />
+                  <span><strong>{d.titulo}</strong><small>{d.texto}</small></span>
+                </label>
+              ))
+            }
+          </div>
+          <div class="paso noches" data-noches>
+            <label for="p-noches">Noches</label>
+            <button type="button" data-menos="noches" aria-label="Menos noches"><Icon name="minus" size={18} /></button>
+            <input id="p-noches" name="noches" type="number" inputmode="numeric" value="1" min="1" max="14" autocomplete="off" />
+            <button type="button" data-mas="noches" aria-label="Más noches"><Icon name="plus" size={18} /></button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>¿Sumas un tour?</legend>
+          <div class="ops">
+            <label class="op">
+              <input type="radio" name="tour" value="" checked />
+              <span><strong>Sin tour</strong><small>Río, alberca y descanso</small></span>
+            </label>
+            {
+              tours.map((t) => (
+                <label class="op">
+                  <input type="radio" name="tour" value={t.id} />
+                  <span><strong>{t.nombre}</strong><small>{pesos(t.precio)} por persona, desde {t.edadMin} años</small></span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <label class="op op--ancha">
+          <input type="checkbox" name="traslado" />
+          <span><strong>Traslado a la finca</strong><small>Del centro de Zongolica, ida y vuelta: {pesos(llegada.traslado.redondo)} por viaje, no por persona</small></span>
+        </label>
+      </div>
+
+      <aside class="cuenta" aria-label="Tu cuenta">
+        <h3>Tu cuenta</h3>
+        <ul data-lineas><li><span>{luna.nombre}, 1 noche</span><b>{pesos(luna.precio)}</b></li></ul>
+        <p class="aviso" data-aviso role="status" hidden></p>
+        <dl aria-live="polite">
+          <div class="t"><dt>Total estimado</dt><dd data-total>{pesos(luna.precio)}</dd></div>
+          <div><dt>Por persona</dt><dd data-pp>{pesos(luna.precio / 2)}</dd></div>
+          <div data-anticipo-f><dt>Apartas con el 50 %</dt><dd data-anticipo>{pesos(luna.precio / 2)}</dd></div>
+        </dl>
+        <a class="btn" data-wa href={`https://wa.me/${contacto.telefonoIntl}`} target="_blank" rel="noopener">
+          <Icon name="whatsapp-logo" />
+          Pedir esta fecha
+        </a>
+        <p class="chico">
+          Es un estimado en pesos mexicanos; te confirmamos fecha y precio por WhatsApp. {VIGENCIA_TOURS}. <a href={rutas.tours}>Compara los tours</a>
+        </p>
+      </aside>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-plan]');
+  if (form) {
+    const d = JSON.parse(form.dataset.plan!);
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => form.querySelector<T>(s)!;
+    const mxn = (n: number) => `$${Math.ceil(n).toLocaleString('en-US')}`;
+    const campo = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const num = (n: string) => {
+      const c = campo(n);
+      return Math.min(+c.max, Math.max(+c.min, Math.round(+c.value) || +c.min));
+    };
+    const pl = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
+
+    const calcular = () => {
+      const adultos = num('adultos');
+      const ninos = num('ninos');
+      const van = adultos + ninos;
+      const noches = num('noches');
+      const avisos: string[] = [];
+
+      // Las opciones donde no caben se apagan; si estaba elegida, se cambia a una donde sí
+      form.querySelectorAll<HTMLElement>('[data-max]').forEach((op) => {
+        const r = op.querySelector('input')!;
+        r.disabled = van > +op.dataset.max!;
+        op.classList.toggle('no', r.disabled);
+        if (r.disabled && r.checked) {
+          const otra = Object.entries<any>(d.cabanas).find(([, c]) => c.max >= van)?.[0] ?? 'camping';
+          form.querySelector<HTMLInputElement>(`[name=dormir][value="${otra}"]`)!.checked = true;
+          avisos.push(`Son ${van}: cambiamos a ${d.cabanas[otra]?.nombre ?? 'camping'} para que quepan todos.`);
+        }
+      });
+
+      const dormir = (form.elements.namedItem('dormir') as RadioNodeList).value;
+      const tour = d.tours[(form.elements.namedItem('tour') as RadioNodeList).value];
+      const cab = d.cabanas[dormir];
+      $('[data-noches]').hidden = !cab;
+
+      const lineas: [string, number][] = [];
+      if (cab) lineas.push([`${cab.nombre}, ${pl(noches, 'noche', 'noches')}`, cab.precio * noches]);
+      if (dormir === 'camping') {
+        lineas.push([`Camping, ${pl(van, 'persona', 'personas')}`, d.camping * van]);
+        avisos.push('Para acampar más de una noche te confirmamos el precio por WhatsApp.');
+      }
+      if (dormir === 'dia') lineas.push([`Día de finca, ${pl(adultos, 'adulto', 'adultos')}${ninos ? ` y ${pl(ninos, 'niño', 'niños')}` : ''}`, d.dia.adulto * adultos + d.dia.nino * ninos]);
+      if (tour) {
+        lineas.push([`${tour.nombre}, ${pl(van, 'persona', 'personas')}`, tour.precio * van]);
+        if (van < d.min) avisos.push(`Los tours salen con un mínimo de ${d.min} personas. Pregúntanos qué opciones hay para tu fecha.`);
+        if (ninos) avisos.push(`Este tour es desde ${tour.edad} años.`);
+      }
+      if (campo('traslado').checked) lineas.push(['Traslado, ida y vuelta', d.traslado]);
+
+      const total = lineas.reduce((s, [, n]) => s + n, 0);
+      $('[data-lineas]').replaceChildren(
+        ...(lineas.length ? lineas : [['Elige un tour o dónde quedarte', 0] as [string, number]]).map(([t, n]) => {
+          const li = document.createElement('li');
+          const s = document.createElement('span');
+          s.textContent = t;
+          li.append(s);
+          if (n) {
+            const b = document.createElement('b');
+            b.textContent = mxn(n);
+            li.append(b);
+          }
+          return li;
+        }),
+      );
+      $('[data-total]').textContent = mxn(total);
+      $('[data-pp]').textContent = mxn(total / van);
+      $('[data-anticipo]').textContent = mxn(total / 2);
+      $('[data-anticipo-f]').hidden = !(cab || tour);
+      const av = $('[data-aviso]');
+      av.hidden = !avisos.length;
+      av.textContent = avisos.join(' ');
+
+      const quienes = `${pl(adultos, 'adulto', 'adultos')}${ninos ? ` y ${pl(ninos, 'niño', 'niños')}` : ''}`;
+      const msg = total
+        ? `Hola, armé este viaje en la página para ${quienes}:\n${lineas.map(([t, n]) => `- ${t}: ${mxn(n)}`).join('\n')}\nTotal estimado: ${mxn(total)}.\n¿Qué fechas tienen disponibles?`
+        : `Hola, quiero armar un viaje para ${quienes}. ¿Me ayudan?`;
+      $<HTMLAnchorElement>('[data-wa]').href = `https://wa.me/${d.tel}?text=${encodeURIComponent(msg)}`;
+    };
+
+    const mover = (n: string, por: number) => {
+      campo(n).value = String(num(n) + por);
+      campo(n).value = String(num(n));
+      calcular();
+    };
+    form.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-mas],[data-menos]');
+      if (b) mover(b.dataset.mas ?? b.dataset.menos!, b.dataset.mas ? 1 : -1);
+    });
+    form.addEventListener('input', calcular);
+    form.addEventListener('change', (e) => {
+      const c = e.target as HTMLInputElement;
+      if (c.type === 'number') c.value = String(num(c.name));
+    });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    document.querySelectorAll<HTMLButtonElement>('[data-idea]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const v = JSON.parse(b.dataset.idea!);
+        for (const n of ['adultos', 'ninos', 'noches']) campo(n).value = v[n];
+        campo('traslado').checked = false;
+        form.querySelector<HTMLInputElement>(`[name=tour][value="${v.tour}"]`)!.checked = true;
+        const r = form.querySelector<HTMLInputElement>(`[name=dormir][value="${v.dormir}"]`)!;
+        r.disabled = false;
+        r.checked = true;
+        calcular();
+      }),
+    );
+    calcular();
+  }
+</script>
+
+<style>
+  .plan {
+    background: var(--noche);
+    color: var(--niebla);
+    padding-block: calc(var(--s-900) + var(--s-400)) calc(var(--s-900) + var(--s-400));
+  }
+  .head {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--s-300) var(--s-800);
+    align-items: end;
+  }
+  .ideas {
+    margin-top: var(--s-100);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-75);
+  }
+  .ideas button {
+    min-height: 44px;
+    padding: var(--s-75) var(--s-200);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(239 245 241 / 0.4);
+    font-weight: 600;
+    transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  .ideas button:hover {
+    background: var(--sol);
+    color: var(--tinta);
+  }
+  .cuerpo {
+    margin-top: var(--s-600);
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: var(--s-600);
+    align-items: start;
+  }
+  .campos {
+    display: grid;
+    gap: var(--s-500);
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: var(--s-200);
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    font-weight: 700;
+  }
+  .pasos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-200) var(--s-600);
+  }
+  .paso {
+    display: flex;
+    align-items: center;
+    gap: var(--s-75);
+  }
+  .paso[hidden] {
+    display: none;
+  }
+  .paso label {
+    min-width: 72px;
+  }
+  .paso button {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 0 0 1px rgb(239 245 241 / 0.4);
+    transition: background-color 0.3s var(--ease);
+  }
+  .paso button:hover {
+    background: rgb(239 245 241 / 0.14);
+  }
+  .paso button:active {
+    transform: scale(0.95);
+  }
+  .paso input {
+    width: 52px;
+    height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    text-align: center;
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    appearance: textfield;
+  }
+  .paso input::-webkit-inner-spin-button,
+  .paso input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  .noches {
+    margin-top: var(--s-200);
+  }
+  .ops {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+    gap: var(--s-100);
+  }
+  .op {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s-100);
+    align-items: start;
+    padding: var(--s-200);
+    border-radius: 16px;
+    background: var(--noche-3);
+    cursor: pointer;
+    transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  .op:hover {
+    background: #184548;
+  }
+  .op:has(input:checked) {
+    background: var(--sol);
+    color: var(--tinta);
+  }
+  .op:has(input:focus-visible) {
+    outline: 2px solid var(--sol);
+    outline-offset: 3px;
+  }
+  .op.no {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .op input {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--rosa);
+  }
+  .op strong,
+  .op small {
+    display: block;
+  }
+  .op small {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .cuenta {
+    position: sticky;
+    top: 110px;
+    padding: var(--s-400);
+    border-radius: 24px;
+    background: var(--niebla);
+    color: var(--tinta);
+    display: grid;
+    gap: var(--s-200);
+  }
+  .cuenta h3 {
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+  }
+  .cuenta :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-200);
+    padding-block: var(--s-75);
+    border-bottom: 1px dashed rgb(11 34 36 / 0.3);
+  }
+  .cuenta :global(b),
+  .cuenta dd {
+    font-variant-numeric: tabular-nums;
+  }
+  .aviso {
+    padding: var(--s-100) var(--s-200);
+    border-radius: 12px;
+    background: rgb(255 200 61 / 0.4);
+    font-size: 0.9375rem;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: var(--s-50);
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-200);
+  }
+  dl div[hidden] {
+    display: none;
+  }
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .t dt {
+    font-weight: 700;
+  }
+  .t dd {
+    font-family: var(--f-display);
+    font-size: 2.5rem;
+    line-height: 3rem;
+    color: var(--rosa-2);
+  }
+  .cuenta .btn {
+    justify-content: center;
+  }
+  .chico {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #3f5a58;
+  }
+  .chico a {
+    color: var(--rosa-2);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 960px) {
+    .head,
+    .cuerpo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cuenta {
+      position: static;
+      padding: var(--s-300);
+    }
+  }
+  @media (max-width: 560px) {
+    .ops {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

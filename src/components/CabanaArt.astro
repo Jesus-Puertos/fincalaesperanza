@@ -1,0 +1,137 @@
+---
+// Ilustraciones de las cabañas. Son de ambiente: se sustituyen por fotos cuando la finca las mande.
+interface Props {
+  arte: 'luna' | 'bosque';
+}
+const { arte } = Astro.props;
+const estrellas = [
+  [40, 50], [92, 96], [150, 38], [214, 70], [262, 28], [318, 92], [356, 44], [420, 30], [560, 60], [70, 150], [600, 130], [300, 150], [180, 128],
+];
+---
+
+<svg class="ca" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {
+    arte === 'luna' && (
+      <g>
+        <rect width="640" height="420" fill="#0b2740" />
+        <g fill="#eff5f1">{estrellas.map(([x, y], i) => <circle class="st" style={`--k:${i}`} cx={x} cy={y} r={i % 3 ? 1.6 : 2.6} />)}</g>
+        <circle cx="486" cy="104" r="78" fill="#ffc83d" opacity=".12" class="halo" />
+        <circle cx="486" cy="104" r="50" fill="#eff5f1" />
+        <circle cx="470" cy="92" r="8" fill="#cfe0d9" />
+        <circle cx="502" cy="118" r="11" fill="#cfe0d9" />
+        <path d="M0 232 L90 150 L170 214 L268 122 L360 220 L452 168 L540 226 L640 160 V420 H0 Z" fill="#0b4446" />
+        <path d="M0 268 Q80 220 160 262 T330 254 T500 262 T640 240 V420 H0 Z" fill="#08292b" />
+        <path d="M0 330 H640 V420 H0 Z" fill="#0b6b70" />
+        <g class="agua" stroke="#eff5f1" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M450 346 H522" /><path d="M462 362 H510" /><path d="M440 380 H530" /><path d="M468 398 H504" />
+        </g>
+        <g>
+          <path d="M112 224 L222 160 L332 224 Z" fill="#7a3b1f" />
+          <rect x="132" y="222" width="180" height="84" fill="#c2421f" />
+          <path d="M132 246 H312 M132 266 H312 M132 286 H312" stroke="#7a3b1f" stroke-width="2" />
+          <rect x="154" y="240" width="38" height="34" fill="#ffc83d" class="luz" />
+          <rect x="212" y="238" width="36" height="68" fill="#432a20" />
+          <rect x="264" y="240" width="34" height="34" fill="#ffc83d" class="luz" />
+          <rect x="104" y="304" width="290" height="10" fill="#432a20" />
+          <path d="M120 314 V344 M200 314 V344 M290 314 V344 M380 314 V344" stroke="#432a20" stroke-width="8" />
+          <path d="M318 304 V268 M344 304 V268 M370 304 V268 M392 304 V268 M312 268 H396" stroke="#7a3b1f" stroke-width="5" />
+          <path d="M326 262 Q354 292 386 262" stroke="#e4572e" stroke-width="6" fill="none" stroke-linecap="round" />
+        </g>
+        <path d="M0 420 L0 318 Q36 330 58 420 Z" fill="#051d1f" />
+        <path d="M640 420 L640 300 Q592 330 574 420 Z" fill="#051d1f" />
+      </g>
+    )
+  }
+  {
+    arte === 'bosque' && (
+      <g>
+        <rect width="640" height="420" fill="#ffd2a6" />
+        <circle cx="146" cy="104" r="42" fill="#ffc83d" />
+        <path d="M0 214 L110 126 L206 200 L318 108 L430 204 L532 140 L640 214 V420 H0 Z" fill="#9fd08c" />
+        <path d="M0 262 Q100 206 210 250 T430 240 T640 244 V420 H0 Z" fill="#155c3d" />
+        <g fill="#0c3f41">
+          <path class="ar" style="--k:0" d="M44 330 l34 -128 l34 128 Z" /><path class="ar" style="--k:1" d="M96 338 l28 -104 l28 104 Z" />
+          <path class="ar" style="--k:2" d="M498 330 l34 -136 l34 136 Z" /><path class="ar" style="--k:3" d="M552 340 l32 -112 l32 112 Z" />
+          <path class="ar" style="--k:1" d="M4 344 l24 -92 l24 92 Z" />
+        </g>
+        <g>
+          <path d="M196 156 L322 84 L448 156 Z" fill="#7a3b1f" />
+          <rect x="214" y="154" width="216" height="78" fill="#e4572e" />
+          <path d="M214 180 H430 M214 206 H430" stroke="#c2421f" stroke-width="2" />
+          <rect x="236" y="170" width="42" height="36" fill="#eff5f1" /><rect x="366" y="170" width="42" height="36" fill="#eff5f1" />
+          <path d="M257 170 V206 M236 188 H278 M387 170 V206 M366 188 H408" stroke="#7a3b1f" stroke-width="3" />
+          <rect x="198" y="230" width="248" height="10" fill="#432a20" />
+          <rect x="214" y="240" width="216" height="92" fill="#8f4a26" />
+          <g fill="#7a3b1f" opacity=".7">
+            <rect x="222" y="250" width="34" height="14" rx="3" /><rect x="262" y="250" width="26" height="14" rx="3" /><rect x="222" y="272" width="22" height="14" rx="3" />
+            <rect x="380" y="292" width="40" height="14" rx="3" /><rect x="396" y="314" width="26" height="12" rx="3" />
+          </g>
+          <rect x="302" y="262" width="40" height="70" fill="#432a20" />
+          <rect x="362" y="256" width="44" height="32" fill="#ffc83d" class="luz" /><rect x="238" y="294" width="42" height="30" fill="#ffc83d" class="luz" />
+        </g>
+        <path d="M0 336 Q160 316 330 332 T640 328 V420 H0 Z" fill="#08292b" />
+        <path d="M0 382 Q170 360 340 380 T640 370 V420 H0 Z" fill="#12a39a" />
+        <g class="agua" stroke="#dff3ee" stroke-width="3" stroke-linecap="round"><path d="M70 398 H150" /><path d="M250 402 H350" /><path d="M450 392 H540" /></g>
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .ca {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    display: block;
+  }
+  .st {
+    animation: titila 3.6s ease-in-out infinite alternate;
+    animation-delay: calc(var(--k) * -0.7s);
+  }
+  @keyframes titila {
+    to {
+      opacity: 0.25;
+    }
+  }
+  .halo {
+    transform-origin: 486px 104px;
+    animation: halo 5s ease-in-out infinite alternate;
+  }
+  @keyframes halo {
+    to {
+      transform: scale(1.18);
+    }
+  }
+  .agua path {
+    stroke-dasharray: 26 14;
+    animation: agua 4s linear infinite;
+    opacity: 0.75;
+  }
+  @keyframes agua {
+    to {
+      stroke-dashoffset: -80;
+    }
+  }
+  .luz {
+    animation: luz 4s ease-in-out infinite alternate;
+  }
+  @keyframes luz {
+    to {
+      opacity: 0.8;
+    }
+  }
+  .ar {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: mece 5s ease-in-out infinite alternate;
+    animation-delay: calc(var(--k) * -1.1s);
+  }
+  @keyframes mece {
+    from {
+      transform: rotate(-0.8deg);
+    }
+    to {
+      transform: rotate(0.8deg);
+    }
+  }
+</style>

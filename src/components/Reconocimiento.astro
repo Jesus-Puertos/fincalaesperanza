@@ -1,0 +1,322 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import diploma from '../assets/fotos/reconocimiento.jpg';
+import equipo from '../assets/fotos/stand-equipo.jpg';
+import { pagos } from '../data/site';
+import tours from '../assets/fotos/stand-tours.jpg';
+
+const pasos = [
+  {
+    icon: 'whatsapp-logo',
+    titulo: 'Escríbenos',
+    texto: 'Por WhatsApp o Messenger. Cuéntanos qué ruta te llama, la fecha y cuántos van.',
+  },
+  {
+    icon: 'compass',
+    titulo: 'Armamos la ruta',
+    texto: 'Te confirmamos disponibilidad, punto de encuentro y qué llevar. La fecha queda apartada con el 50 %.',
+  },
+  {
+    icon: 'mountains',
+    titulo: 'Sube a la sierra',
+    texto: 'Llegas, conoces a tu guía y del resto nos encargamos nosotros.',
+  },
+];
+---
+
+<section class="recon" aria-labelledby="recon-title">
+  <div class="wrap grid">
+    <div class="diploma" data-reveal>
+      <div class="tilt" data-tilt>
+        <Image src={diploma} alt="Reconocimiento especial del H. Ayuntamiento de Zongolica a Zongolica Tours La Esperanza, 2026" widths={[480, 900]} sizes="(max-width: 960px) 90vw, 460px" />
+      </div>
+      <figure class="mini mini--a">
+        <Image src={equipo} alt="Integrante del equipo junto al cartel de tours en una feria de Zongolica" widths={[240, 400]} sizes="180px" />
+      </figure>
+      <figure class="mini mini--b">
+        <Image src={tours} alt="Integrante del equipo señalando el cartel de tours de La Esperanza" widths={[240, 400]} sizes="180px" />
+      </figure>
+    </div>
+
+    <div class="txt">
+      <h2 id="recon-title" class="h-section" data-reveal style="--d:80">Reconocidos por impulsar el turismo de Zongolica.</h2>
+      <blockquote data-reveal style="--d:160">
+        <p>
+          “Por su destacada contribución al impulso del turismo, el deporte y el desarrollo social de Zongolica.”
+        </p>
+        <footer class="mono">H. Ayuntamiento de Zongolica y Turismo Zongolica · 2026</footer>
+      </blockquote>
+      <p class="note" data-reveal style="--d:220">
+        <Icon name="map-pin" size={18} />
+        También nos encuentras en las ferias y eventos del municipio, con café caliente y el mapa de rutas.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap pasos-wrap">
+    <div class="pasos-head">
+      <h2 class="h-section" data-reveal style="--d:80">Tres pasos y ya vas en camino.</h2>
+    </div>
+    <div class="pasos" data-trail>
+      <svg class="trail" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M20 80 C 200 10, 380 120, 600 60 S 1000 0, 1180 70" pathLength="1" />
+      </svg>
+      <ol>
+        {
+          pasos.map((p, i) => (
+            <li data-reveal style={`--d:${i * 150}`}>
+              <span class="pin">
+                <Icon name={p.icon} size={24} />
+              </span>
+              <span class="mono step">Paso 0{i + 1}</span>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="pagos" data-reveal>
+      <h3>Pagas en tres partes</h3>
+      <ol>
+        {
+          pagos.map((p) => (
+            <li style={`flex-grow:${p.pct}`}>
+              <strong>{p.pct} %</strong>
+              <b>{p.titulo}</b>
+              <span>{p.cuando}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p>
+        Transferencia o depósito; el pago final también en efectivo. Puedes cambiar la fecha avisando con 5 días.{' '}
+        <a href="/aviso-de-privacidad/#terminos">Lee las condiciones completas</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pagos {
+    margin-top: var(--s-700);
+  }
+  .pagos h3 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+  .pagos ol {
+    list-style: none;
+    margin: var(--s-200) 0;
+    padding: 0;
+    display: flex;
+    gap: 4px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .pagos li {
+    flex-basis: 0;
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    padding: var(--s-300);
+    background: var(--selva);
+    color: var(--niebla);
+  }
+  .pagos li:first-child {
+    background: var(--sol);
+    color: var(--tinta);
+  }
+  .pagos strong {
+    font-family: var(--f-display);
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+  .pagos p {
+    max-width: 68ch;
+  }
+  .pagos a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 760px) {
+    .pagos ol {
+      flex-direction: column;
+    }
+  }
+  .recon {
+    background: var(--niebla);
+    color: var(--tinta);
+    padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--s-800);
+    align-items: center;
+  }
+  .diploma {
+    position: relative;
+    padding: var(--s-400) var(--s-600) var(--s-800);
+  }
+  .tilt {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgb(11 34 36 / 0.28);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-2deg);
+    transition: transform 0.9s var(--ease);
+    will-change: transform;
+  }
+  .tilt img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 90%;
+  }
+  .mini {
+    position: absolute;
+    margin: 0;
+    width: 150px;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 4px solid var(--niebla);
+    box-shadow: 0 24px 48px rgb(11 34 36 / 0.25);
+  }
+  .mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mini--a {
+    left: 0;
+    bottom: 0;
+    rotate: -6deg;
+  }
+  .mini--b {
+    right: 0;
+    bottom: var(--s-300);
+    rotate: 5deg;
+  }
+  h2 {
+    margin-top: var(--s-200);
+    color: var(--tinta);
+  }
+  blockquote {
+    margin: var(--s-500) 0 0;
+    padding: var(--s-400);
+    border-radius: 24px;
+    background: var(--noche);
+    color: var(--niebla);
+  }
+  blockquote p {
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+  blockquote footer {
+    margin-top: var(--s-300);
+    color: var(--sol);
+  }
+  .note {
+    margin-top: var(--s-300);
+    display: flex;
+    gap: var(--s-75);
+    align-items: flex-start;
+    color: #3f5a58;
+  }
+  .note svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--rosa);
+  }
+
+  .pasos-wrap {
+    margin-top: calc(var(--s-900) + var(--s-300));
+  }
+  .pasos-head {
+    max-width: 680px;
+  }
+  .pasos {
+    position: relative;
+    margin-top: var(--s-600);
+  }
+  .trail {
+    position: absolute;
+    left: 0;
+    top: -8px;
+    width: 100%;
+    height: 120px;
+    fill: none;
+    stroke: var(--rosa);
+    stroke-width: 2;
+    stroke-dasharray: 0.012 0.008;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(90deg, #000 var(--p, 0%), transparent calc(var(--p, 0%) + 2%));
+    mask: linear-gradient(90deg, #000 var(--p, 0%), transparent calc(var(--p, 0%) + 2%));
+  }
+  .pasos ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-400);
+  }
+  .pasos li {
+    display: grid;
+    gap: var(--s-100);
+    justify-items: start;
+  }
+  .pin {
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--noche);
+    color: var(--sol);
+    box-shadow: 0 0 0 8px var(--niebla);
+    margin-bottom: var(--s-200);
+    transition: transform 0.8s var(--ease);
+  }
+  .pasos li:hover .pin {
+    transform: translateY(-4px) rotate(-8deg);
+  }
+  .step {
+    color: var(--rosa);
+  }
+  .pasos h3 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    color: var(--tinta);
+  }
+  .pasos p {
+    color: #3f5a58;
+    max-width: 320px;
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-500);
+    }
+    .diploma {
+      max-width: 520px;
+    }
+  }
+  @media (max-width: 760px) {
+    .pasos ol {
+      grid-template-columns: 1fr;
+    }
+    .trail {
+      display: none;
+    }
+    .mini {
+      width: 110px;
+    }
+  }
+</style>

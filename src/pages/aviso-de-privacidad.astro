@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { MIN_PERSONAS, VIGENCIA_TOURS, contacto } from '../data/site';
+---
+
+<Base title="Aviso de privacidad · Finca La Esperanza" description="Aviso de privacidad y términos de reservación de Finca La Esperanza, Zongolica.">
+  <article class="legal">
+    <div class="wrap">
+      <a href="/" class="back link-arrow">
+        <Icon name="arrow-left" size={18} />
+        Volver al inicio
+      </a>
+      <h1>Aviso de privacidad</h1>
+      <p class="mono upd">Versión de diciembre de 2026 · Borrador para revisión</p>
+
+      <section>
+        <h2>Responsable</h2>
+        <p>
+          {contacto.nombre} ({contacto.marcaTours}), con domicilio en {contacto.direccion}, {contacto.ciudad}, C.P.{' '}
+          {contacto.cp}, es responsable del uso de los datos personales que nos compartas.
+        </p>
+      </section>
+      <section>
+        <h2>Qué datos usamos</h2>
+        <p>
+          Nombre, número de teléfono, correo electrónico y los datos que nos compartas por WhatsApp, Messenger o correo
+          para cotizar y confirmar tu reservación. No pedimos datos sensibles.
+        </p>
+      </section>
+      <section>
+        <h2>Para qué los usamos</h2>
+        <p>
+          Para responder tus mensajes, organizar tu tour u hospedaje, avisarte de cambios por clima o seguridad y, si
+          lo aceptas, enviarte novedades de la finca. No vendemos ni rentamos tus datos.
+        </p>
+      </section>
+      <section>
+        <h2>Tus derechos</h2>
+        <p>
+          Puedes pedir acceso, corrección, cancelación u oposición al uso de tus datos escribiendo a{' '}
+          <a href={`mailto:${contacto.email}`}>{contacto.email}</a>. Te respondemos por el mismo medio.
+        </p>
+      </section>
+      <section>
+        <h2>Este sitio</h2>
+        <p>
+          Este sitio no usa cookies propias de rastreo. El mapa incrustado lo proporciona Google Maps, que puede
+          aplicar sus propias políticas al mostrarse.
+        </p>
+      </section>
+
+      <h2 id="terminos" class="second">Términos de reservación</h2>
+      <section>
+        <h2>Pagos</h2>
+        <p>
+          Tu fecha se aparta con el 50 % del total. Otro 25 % se cubre 24 horas antes de llegar y el último 25 % al
+          llegar, antes de iniciar el servicio. Aceptamos transferencia y depósito; el último pago también puede ser en
+          efectivo. La reservación queda confirmada cuando validamos tu comprobante. No apartamos fechas sin anticipo.
+        </p>
+      </section>
+      <section>
+        <h2>Cambios y cancelaciones</h2>
+        <p>
+          Si cancelas por decisión propia, el anticipo no es reembolsable. Puedes cambiar la fecha sin penalización si
+          avisas con al menos 5 días de anticipación. Tienes hasta 8 meses para usarla, según disponibilidad. Con menos
+          de 5 días ya no es posible hacer cambios.
+        </p>
+      </section>
+      <section>
+        <h2>Clima y seguridad</h2>
+        <p>
+          Los guías certificados deciden si una ruta es segura. La lluvia ligera o moderada no la cancela si no hay
+          riesgo. Si cancelamos antes de iniciar el traslado, eliges entre reprogramar sin penalización o el reembolso
+          del 100 % de la actividad. Si ya inició el traslado, acordamos una actividad alternativa o te devolvemos el
+          50 % del costo total de la actividad.
+        </p>
+      </section>
+      <section>
+        <h2>Tours</h2>
+        <p>
+          {VIGENCIA_TOURS}. Salen con un mínimo de {MIN_PERSONAS} participantes. Cada ruta tiene una edad mínima, que
+          aparece en su página.
+        </p>
+      </section>
+      <section>
+        <h2>Hospedaje</h2>
+        <p>
+          La entrada es desde las 2:00 p. m. y la salida a las 12:00 p. m. Si no hay otra reservación, podemos darte
+          cortesía hasta las 3:00 p. m., sujeta a confirmación. Después de entregar la cabaña puedes seguir usando las
+          instalaciones sin costo. Las mascotas domésticas son bienvenidas bajo el cuidado de sus dueños.
+        </p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    background: var(--niebla);
+    color: var(--tinta);
+    padding-block: calc(var(--s-900) + var(--s-600)) var(--s-900);
+  }
+  .wrap {
+    max-width: 760px;
+  }
+  .back {
+    color: var(--rosa);
+    margin-bottom: var(--s-500);
+  }
+  h1 {
+    margin-top: var(--s-200);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1;
+    color: var(--tinta);
+  }
+
+  .upd {
+    margin-top: var(--s-200);
+    color: #4b6664;
+  }
+  section {
+    margin-top: var(--s-500);
+  }
+  h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    color: var(--tinta);
+    margin-bottom: var(--s-100);
+  }
+  .second {
+    margin-top: var(--s-800);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1;
+  }
+  p {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: #2f4a4a;
+  }
+  p a {
+    color: var(--rosa);
+    text-decoration: underline;
+  }
+</style>

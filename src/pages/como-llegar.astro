@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import fachada from '../assets/fotos/fachada.jpg';
+import Pagina from '../layouts/Pagina.astro';
+import Llegar from '../components/Llegar.astro';
+import Icon from '../components/Icon.astro';
+import { crearSchema } from '../data/schema';
+import { contacto, faq, llegada, pesos, rutas } from '../data/site';
+const sd = crearSchema(Astro.site!.toString());
+const [centro, orizaba, cordoba] = llegada.desde;
+---
+
+<Pagina
+  title="Cómo llegar a Zongolica y a Finca La Esperanza (con mapa)"
+  description={`Ruta a Finca La Esperanza en Puente Porras, Zongolica: ${centro.km} km del centro, ${orizaba.tiempo} desde Orizaba y ${cordoba.tiempo} desde Córdoba. Mapa, pasos y transporte.`}
+  image="/og/como-llegar.jpg"
+  imageAlt="Cómo llegar a Finca La Esperanza en Zongolica"
+  md="/como-llegar.md"
+  migas={[{ nombre: 'Cómo llegar', href: rutas.llegar }]}
+  faqs={faq.filter((f) => f.grupo === 'llegar')}
+  extraSchema={[sd.comoLlegar]}
+  h1="Cómo llegar a Finca La Esperanza, en Zongolica"
+  intro={`La finca está en Puente Porras, municipio de Zongolica, Veracruz. Desde el centro de Zongolica son ${centro.km} km, de ${centro.tiempo} en auto; desde Orizaba, unos ${orizaba.km} km (${orizaba.tiempo}), y desde Córdoba, unos ${cordoba.km} km (${cordoba.tiempo}). Llega cualquier auto, sin necesidad de 4×4.`}
+  tituloFaq="Dudas del camino"
+  mensaje="Hola, voy a Finca La Esperanza. ¿Me pueden mandar la ubicación y confirmar cómo llegar?"
+  cierre="¿Vienes en camino?"
+>
+  <Image slot="lado" class="portada" src={fachada} alt="Fachada de piedra de Finca La Esperanza, así se ve al llegar" widths={[480, 800]} sizes="(max-width: 960px) 92vw, 420px" loading="eager" />
+  <Llegar slot="ancho" pagina />
+
+  <section aria-labelledby="orizaba">
+    <h2 id="orizaba">Desde Orizaba</h2>
+    <p class="lead">
+      Son unos {orizaba.km} km y alrededor de {orizaba.tiempo} {orizaba.via}. Llega primero al centro de Zongolica y de ahí sigue la ruta de cinco
+      pasos hacia la finca. Sal temprano para hacer el último tramo con luz de día.
+    </p>
+  </section>
+  <section aria-labelledby="cordoba">
+    <h2 id="cordoba">Desde Córdoba</h2>
+    <p class="lead">Son unos {cordoba.km} km y alrededor de {cordoba.tiempo} {cordoba.via}. Pon como destino «Finca la esperanza» en Google Maps o Waze.</p>
+  </section>
+  <section aria-labelledby="lejos">
+    <h2 id="lejos">Desde Ciudad de México, Puebla o el puerto de Veracruz</h2>
+    <p class="lead">
+      Toma como referencia Orizaba o Córdoba, las ciudades grandes más cercanas, y desde ahí sigue las indicaciones de arriba. Para ver el tiempo
+      exacto desde tu casa, <a href={contacto.llegar} target="_blank" rel="noopener">abre la ruta en Google Maps</a> y elige tu punto de salida.
+    </p>
+  </section>
+  <section aria-labelledby="sin-auto">
+    <h2 id="sin-auto">Sin auto</h2>
+    <ul class="opc">
+      <li>
+        <Icon name="car-profile" size={28} />
+        <h3>Te llevamos</h3>
+        <p>Traslado privado entre el centro de Zongolica y la finca: {pesos(llegada.traslado.sencillo)} por viaje o {pesos(llegada.traslado.redondo)} ida y vuelta. No es por persona.</p>
+      </li>
+      <li>
+        <Icon name="bus" size={28} />
+        <h3>Transporte público</h3>
+        <p>Sale cada hora, aproximadamente, de {llegada.publico.horario} Cuesta unos {pesos(llegada.publico.precio)} por persona. Confirma el horario antes de salir.</p>
+      </li>
+      <li>
+        <Icon name="mountains" size={28} />
+        <h3>Si vienes a un tour</h3>
+        <p>El transporte desde el centro de Zongolica ya va incluido en los <a href={rutas.tours}>cinco tours</a>.</p>
+      </li>
+    </ul>
+  </section>
+  <section aria-labelledby="mapa">
+    <h2 id="mapa">La finca en el mapa</h2>
+    <iframe title="Mapa satelital de Finca La Esperanza en Puente Porras, Zongolica" src={contacto.mapaEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+</Pagina>
+
+<style>
+  .opc {
+    margin-top: var(--s-400);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-400);
+  }
+  .opc :global(svg) {
+    color: var(--rosa);
+    margin-bottom: var(--s-100);
+  }
+  .opc p {
+    margin-top: var(--s-50);
+  }
+  iframe {
+    margin-top: var(--s-400);
+    display: block;
+    width: 100%;
+    height: clamp(320px, 50vh, 480px);
+    border: 0;
+    border-radius: 24px;
+  }
+  @media (max-width: 860px) {
+    .opc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,644 @@
+---
+import Icon from './Icon.astro';
+import { contacto, llegada, pesos, rutas, whatsapp } from '../data/site';
+
+interface Props {
+  /** En la página de Cómo llegar el título y el resumen ya van arriba */
+  pagina?: boolean;
+}
+const { pagina = false } = Astro.props;
+
+const waUbicacion = whatsapp('Hola, voy a Finca La Esperanza. ¿Me pueden mandar la ubicación y confirmar cómo llegar?');
+
+// Trazo ilustrado de la ruta (no a escala)
+const trazo =
+  'M58 318 C 70 280, 50 245, 74 214 S 120 140, 150 92 L 196 102 C 232 108, 236 140, 206 150 C 176 160, 180 188, 214 194 C 250 200, 256 232, 226 246 C 198 260, 206 290, 246 296 C 286 302, 302 332, 292 360 L 330 398';
+
+// Posición de cada paso sobre el mapa ilustrado (viewBox 400 x 480)
+const marcas = [
+  { x: 58, y: 318, label: 'Zongolica', lx: 14, ly: 352 },
+  { x: 74, y: 214, label: 'Xonamanca', lx: 92, ly: 218 },
+  { x: 150, y: 92, label: 'Nepopoalco', lx: 120, ly: 66 },
+  { x: 246, y: 296, label: 'El Coxole', lx: 262, ly: 288 },
+  { x: 330, y: 398, label: 'La finca', lx: 268, ly: 440 },
+];
+---
+
+<section id="como-llegar" class:list={['llegar', { pagina }]} aria-labelledby="llegar-title" data-section>
+  <div class="paper" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="sheet mono" aria-hidden="true">
+      <span>Hoja de ruta 01</span>
+      <span>{contacto.coordsVisibles}</span>
+      <span>Plus Code J3X2+57</span>
+    </div>
+
+    <header class="head">
+      <div>
+        <h2 id="llegar-title" class="h-section" data-reveal style="--d:80">{pagina ? 'La ruta, paso a paso' : 'Cómo llegar a la finca'}</h2>
+      </div>
+      <div class="lead" data-reveal style="--d:160">
+        <p>
+          <strong>Finca La Esperanza está en Puente Porras, Zongolica, Veracruz</strong>, junto al río y a{' '}
+          <strong>unos 12 km del centro de Zongolica</strong> (de 45 a 55 minutos en auto). En Google Maps y Waze aparece como
+          «Finca la esperanza».
+        </p>
+        {!pagina && <a class="link-arrow" href={rutas.llegar}>Rutas desde Orizaba, Córdoba y sin auto<Icon name="arrow-right" size={18} /></a>}
+        <a class="rating" href={contacto.mapa} target="_blank" rel="noopener">
+          <span class="stars" aria-hidden="true">
+            <Icon name="star-fill" size={16} /><Icon name="star-fill" size={16} /><Icon name="star-fill" size={16} /><Icon
+              name="star-fill"
+              size={16}
+            /><Icon name="star-fill" size={16} />
+          </span>
+          <span><strong>{llegada.google.rating}</strong> en Google · {llegada.google.resenas} reseñas</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
+    </header>
+
+    <ul class="desde">
+      {
+        llegada.desde.map((d, i) => (
+          <li data-reveal style={`--d:${i * 100}`}>
+            <span class="mono">Desde {d.lugar}</span>
+            <strong>
+              {d.km}
+              <small>km</small>
+            </strong>
+            <span class="t">
+              <Icon name="clock" size={18} />
+              {d.tiempo} · {d.via}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="ruta">
+      <figure class="mapa" data-reveal data-ruta-mapa>
+        <svg viewBox="0 0 400 480" role="img" aria-labelledby="mapa-desc">
+          <title id="mapa-desc">
+            Mapa ilustrado de la ruta: del centro de Zongolica a Xonamanca, vuelta en Nepopoalco, bajada por El Coxole y
+            llegada a la finca junto al río.
+          </title>
+          <defs>
+            <mask id="trazo-mask">
+              <path class="trazo-mask" pathLength="1" d={trazo} />
+            </mask>
+          </defs>
+          <g class="topo">
+            <path d="M-20 140 C 60 90, 140 60, 220 40 S 360 30, 420 10" />
+            <path d="M-20 200 C 70 150, 160 130, 240 110 S 380 90, 420 70" />
+            <path d="M-20 270 C 80 230, 170 220, 260 190 S 380 160, 420 140" />
+            <path d="M-20 350 C 90 310, 190 300, 280 270 S 390 240, 420 220" />
+            <path d="M-20 430 C 100 400, 200 380, 290 350 S 390 320, 420 300" />
+          </g>
+          <path class="rio" d="M120 480 C 190 450, 250 440, 300 425 S 370 395, 420 360" />
+          <text class="rio-label" x="352" y="420">río</text>
+          <path class="trazo-base" d={trazo} />
+          <path class="trazo" d={trazo} mask="url(#trazo-mask)" />
+          {
+            marcas.map((m, i) => (
+              <g class="marca" data-marca={i} style={`--k:${i}`}>
+                <circle class="halo" cx={m.x} cy={m.y} r="16" />
+                <circle class="punto" cx={m.x} cy={m.y} r="11" />
+                <text class="num" x={m.x} y={m.y + 4}>
+                  {i + 1}
+                </text>
+                <text class="label" x={m.lx} y={m.ly}>
+                  {m.label}
+                </text>
+              </g>
+            ))
+          }
+          <g class="rosa" transform="translate(352 56)">
+            <circle r="22" />
+            <path d="M0 -18 L5 0 L0 18 L-5 0 Z" />
+            <text y="-26">N</text>
+          </g>
+        </svg>
+        <figcaption class="mono">Ilustración de referencia · no a escala</figcaption>
+      </figure>
+
+      <div class="pasos-wrap">
+        <ol class="pasos" data-pasos>
+          {
+            llegada.pasos.map((p, i) => (
+              <li data-reveal data-paso={i} style={`--d:${i * 90}`} tabindex="0">
+                <span class="n">{i + 1}</span>
+                <div>
+                  <span class="mono km">km {p.km}</span>
+                  <h3>{p.titulo}</h3>
+                  <p>{p.texto}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="acciones" data-reveal style="--d:200">
+          <a class="btn" href={contacto.llegar} target="_blank" rel="noopener">
+            <Icon name="map-trifold" />
+            Abrir ruta en Google Maps
+          </a>
+          <a class="btn btn--ghost" href={llegada.waze} target="_blank" rel="noopener">
+            <Icon name="navigation-arrow" />
+            Waze
+          </a>
+          <a class="btn btn--ghost" href={llegada.streetView} target="_blank" rel="noopener">
+            <Icon name="binoculars" />
+            Ver la llegada en Street View
+          </a>
+        </div>
+        <button class="copiar mono" type="button" data-copy={`${contacto.lat}, ${contacto.lng}`}>
+          <Icon name="copy" size={16} />
+          <span data-copy-label>Copiar coordenadas</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <ul class="consejos">
+        {
+          llegada.consejos.map((c, i) => (
+            <li data-reveal style={`--d:${i * 80}`}>
+              <Icon name={c.icon} size={24} />
+              <strong>{c.titulo}</strong>
+              <p>{c.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <aside class="ficha" data-reveal style="--d:120" aria-label="Ficha rápida de ubicación">
+        <p class="mono">Ficha rápida</p>
+        <dl>
+          <div><dt>Lugar</dt><dd>{llegada.localidad}</dd></div>
+          <div><dt>Coordenadas</dt><dd>18.6480, -96.9493</dd></div>
+          <div><dt>Plus Code</dt><dd>J3X2+57</dd></div>
+          <div><dt>Desde el centro</dt><dd>12 km · 45 a 55 min</dd></div>
+          <div><dt>Te llevamos</dt><dd>{pesos(llegada.traslado.sencillo)} por viaje, {pesos(llegada.traslado.redondo)} redondo</dd></div>
+          <div><dt>Transporte público</dt><dd>Unos {pesos(llegada.publico.precio)}, de {llegada.publico.horario}</dd></div>
+          <div><dt>Teléfono</dt><dd><a href={`tel:+${contacto.telefonoIntl}`}>{contacto.telefonoVisible}</a></dd></div>
+        </dl>
+        <a class="btn btn--sm" href={waUbicacion} target="_blank" rel="noopener">
+          <Icon name="whatsapp-logo" size={18} />
+          Pedir ubicación por WhatsApp
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .llegar {
+    position: relative;
+    background: #e3efe9;
+    color: var(--tinta);
+    padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .paper {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.5;
+    background-image:
+      linear-gradient(rgb(11 34 36 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(11 34 36 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .sheet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-100) var(--s-400);
+    padding-bottom: var(--s-200);
+    margin-bottom: var(--s-600);
+    border-bottom: 1px dashed rgb(11 34 36 / 0.3);
+    color: rgb(11 34 36 / 0.75);
+  }
+  .head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-400) var(--s-700);
+    align-items: end;
+  }
+  .head h2 {
+    margin-top: var(--s-200);
+    color: var(--noche);
+  }
+  .lead p {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: rgb(11 34 36 / 0.85);
+  }
+  .lead strong {
+    color: var(--tinta);
+  }
+  .rating {
+    margin-top: var(--s-300);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-100);
+    padding: var(--s-75) var(--s-200);
+    border-radius: 999px;
+    background: var(--niebla);
+    box-shadow: inset 0 0 0 1px rgb(11 34 36 / 0.12);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    transition:
+      transform 0.7s var(--ease),
+      box-shadow 0.7s var(--ease);
+  }
+  .rating:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1px var(--rosa);
+  }
+  .stars {
+    display: inline-flex;
+    color: var(--sol);
+  }
+  .stars :global(svg) {
+    fill: currentColor;
+  }
+
+  /* Distancias */
+  .desde {
+    margin-top: var(--s-700);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-200);
+  }
+  .desde li {
+    display: grid;
+    gap: var(--s-100);
+    padding: var(--s-400);
+    border-radius: 24px;
+    background: var(--niebla);
+    box-shadow: 0 1px 0 rgb(11 34 36 / 0.08);
+  }
+  .desde li:first-child {
+    background: var(--noche);
+    color: var(--niebla);
+  }
+  .desde .mono {
+    color: var(--rosa);
+  }
+  .desde li:first-child .mono {
+    color: var(--sol);
+  }
+  .desde strong {
+    font-family: var(--f-display);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .desde small {
+    font-size: 0.35em;
+    letter-spacing: 0;
+    margin-left: 4px;
+  }
+  .desde .t {
+    display: flex;
+    align-items: center;
+    gap: var(--s-75);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    opacity: 0.85;
+  }
+
+  /* Ruta */
+  .ruta {
+    margin-top: var(--s-700);
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--s-700);
+    align-items: start;
+  }
+  .mapa {
+    position: sticky;
+    top: 110px;
+    padding: var(--s-300);
+    border-radius: 28px;
+    background: var(--niebla);
+    box-shadow:
+      0 1px 0 rgb(11 34 36 / 0.08),
+      0 30px 60px -30px rgb(11 34 36 / 0.35);
+    rotate: -1.2deg;
+  }
+  .mapa svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .mapa figcaption {
+    margin-top: var(--s-100);
+    color: rgb(11 34 36 / 0.72);
+    text-align: center;
+  }
+  .topo path {
+    fill: none;
+    stroke: var(--hoja);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+  .rio {
+    fill: none;
+    stroke: var(--poza);
+    stroke-width: 10;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+  .rio-label {
+    font: italic 600 14px var(--f-display);
+    fill: var(--poza);
+  }
+  .trazo-base {
+    fill: none;
+    stroke: rgb(11 34 36 / 0.1);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .trazo {
+    fill: none;
+    stroke: var(--rosa);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 2 9;
+  }
+  .trazo-mask {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 12;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 3.2s var(--ease-out) 0.3s;
+  }
+  .mapa:global(.is-in) .trazo-mask {
+    stroke-dashoffset: 0;
+  }
+  .marca {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.6s var(--ease);
+    transition-delay: calc(0.5s + var(--k) * 0.55s);
+    transform: scale(0.6);
+  }
+  .mapa:global(.is-in) .marca {
+    opacity: 1;
+    transform: none;
+  }
+  .punto {
+    fill: var(--noche);
+    stroke: var(--niebla);
+    stroke-width: 3;
+    transition: fill 0.5s var(--ease);
+  }
+  .halo {
+    fill: var(--rosa);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+  }
+  .marca[data-marca='4'] .punto {
+    fill: var(--rosa);
+  }
+  .num {
+    font: 700 12px var(--f-mono);
+    fill: var(--niebla);
+    text-anchor: middle;
+  }
+  .label {
+    font: 600 13px var(--f-body);
+    fill: var(--tinta);
+    paint-order: stroke;
+    stroke: var(--niebla);
+    stroke-width: 4px;
+  }
+  .marca.is-active .halo {
+    opacity: 0.25;
+  }
+  .marca.is-active .punto {
+    fill: var(--rosa);
+  }
+  .rosa circle {
+    fill: none;
+    stroke: rgb(11 34 36 / 0.25);
+  }
+  .rosa path {
+    fill: var(--noche);
+  }
+  .rosa text {
+    font: 700 11px var(--f-mono);
+    text-anchor: middle;
+    fill: var(--tinta);
+  }
+
+  .pasos {
+    position: relative;
+    display: grid;
+  }
+  .pasos::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 24px;
+    bottom: 24px;
+    border-left: 2px dashed rgb(11 34 36 / 0.22);
+  }
+  .pasos li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: var(--s-300);
+    padding: var(--s-300) var(--s-200) var(--s-300) 0;
+    border-radius: 20px;
+    outline: none;
+    transition: background-color 0.6s var(--ease);
+  }
+  .pasos li:hover,
+  .pasos li:focus-visible,
+  .pasos li.is-active {
+    background: rgb(239 245 241 / 0.7);
+  }
+  .n {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--noche);
+    color: var(--niebla);
+    font: 700 0.875rem/1 var(--f-mono);
+    box-shadow: 0 0 0 6px #e3efe9;
+    transition: background-color 0.5s var(--ease);
+  }
+  .pasos li.is-active .n,
+  .pasos li:last-child .n {
+    background: var(--rosa);
+  }
+  .km {
+    color: var(--rosa);
+  }
+  .pasos h3 {
+    margin-top: var(--s-50);
+    font-size: 1.5rem;
+    line-height: 2rem;
+    color: var(--noche);
+  }
+  .pasos p {
+    margin-top: var(--s-75);
+    color: rgb(11 34 36 / 0.8);
+  }
+  .acciones {
+    margin-top: var(--s-500);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-100);
+  }
+  .acciones .btn--ghost {
+    color: var(--noche);
+  }
+  .copiar {
+    min-height: 44px;
+    margin-top: var(--s-200);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    color: rgb(11 34 36 / 0.7);
+    transition: color 0.5s var(--ease);
+  }
+  .copiar:hover {
+    color: var(--rosa);
+  }
+
+  /* Consejos y ficha */
+  .bottom {
+    margin-top: var(--s-800);
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--s-300);
+    align-items: stretch;
+  }
+  .consejos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-200);
+  }
+  .consejos li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: var(--s-200);
+    align-content: start;
+    padding-block: var(--s-200);
+  }
+  .consejos :global(svg) {
+    grid-row: 1 / span 2;
+    box-sizing: content-box;
+    padding: var(--s-100);
+    border-radius: 999px;
+    background: var(--niebla);
+  }
+  .consejos :global(svg) {
+    color: var(--rosa);
+  }
+  .consejos strong {
+    display: block;
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    color: var(--noche);
+  }
+  .consejos p {
+    margin-top: var(--s-50);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: rgb(11 34 36 / 0.8);
+  }
+  .ficha {
+    padding: var(--s-400);
+    border-radius: 24px;
+    background: var(--noche);
+    color: var(--niebla);
+  }
+  .ficha > .mono {
+    color: var(--sol);
+  }
+  .ficha dl {
+    margin-top: var(--s-200);
+    display: grid;
+  }
+  .ficha dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-200);
+    padding-block: var(--s-100);
+    border-bottom: 1px solid rgb(239 245 241 / 0.12);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .ficha dt {
+    color: var(--bruma);
+    opacity: 0.75;
+  }
+  .ficha dd {
+    font-weight: 600;
+    text-align: right;
+  }
+  .ficha .btn {
+    margin-top: var(--s-300);
+  }
+
+  @media (max-width: 960px) {
+    .head,
+    .ruta,
+    .bottom {
+      grid-template-columns: 1fr;
+    }
+    .mapa {
+      position: relative;
+      top: 0;
+      max-width: 460px;
+      rotate: 0deg;
+    }
+  }
+  @media (max-width: 640px) {
+    .desde {
+      grid-template-columns: 1fr;
+    }
+    .desde li {
+      padding: var(--s-300);
+    }
+    .consejos {
+      grid-template-columns: 1fr;
+    }
+    .pasos h3 {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+    .label {
+      font-size: 17px;
+    }
+    .num {
+      font-size: 14px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trazo-mask {
+      stroke-dashoffset: 0;
+      transition: none;
+    }
+    .marca {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,299 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import fogata from '../assets/fotos/fogata.png';
+import { contacto, whatsapp } from '../data/site';
+
+const wa = whatsapp('Hola, quiero armar una aventura en Zongolica con Finca La Esperanza.');
+const canales = [
+  { icon: 'whatsapp-logo', label: 'WhatsApp', valor: contacto.telefonoVisible, href: wa },
+  { icon: 'messenger-logo', label: 'Messenger', valor: 'Tours La Esperanza Zongolica', href: contacto.messenger },
+  { icon: 'envelope-simple', label: 'Correo', valor: contacto.email, href: `mailto:${contacto.email}` },
+  { icon: 'facebook-logo', label: 'Facebook', valor: 'Síguenos y mira las salidas', href: contacto.facebook },
+];
+---
+
+<section id="contacto" class="contacto" aria-labelledby="contacto-title" data-section>
+  <div class="fire" data-fire>
+    <div class="fire__bg">
+      <Image
+        src={fogata}
+        alt="Grupo de viajeros alrededor de una fogata junto al río, bajo un cielo estrellado en la sierra"
+        widths={[800, 1280, 1672]}
+        sizes="100vw"
+      />
+    </div>
+    <canvas class="sparks" data-sparks aria-hidden="true"></canvas>
+    <div class="fire__scrim" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="wrap final">
+      <h2 id="contacto-title" data-reveal style="--d:80">
+        <span class="split-line" style="--i:0"><span>La sierra ya</span></span>{" "}
+        <span class="split-line" style="--i:1"><span>te está esperando.</span></span>
+      </h2>
+      <p class="lead" data-reveal style="--d:160">
+        Río, estrellas y una fogata que nadie quiere apagar. Escríbenos y armamos tu fecha.
+      </p>
+      <div class="actions" data-reveal style="--d:240">
+        <a class="btn" href={wa} target="_blank" rel="noopener">
+          Arma tu aventura por WhatsApp
+          <Icon name="arrow-up-right" />
+        </a>
+        <span class="mono hint">Te contestamos desde Zongolica</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap below">
+    <div class="grid">
+      <ul class="canales">
+        {
+          canales.map((c, i) => (
+            <li data-reveal style={`--d:${i * 80}`}>
+              <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                <span class="ico">
+                  <Icon name={c.icon} size={24} />
+                </span>
+                <span class="t">
+                  <span class="mono">{c.label}</span>
+                  <strong>{c.valor}</strong>
+                </span>
+                <Icon name="arrow-up-right" size={20} class="go" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mapa" data-reveal style="--d:200">
+        <div class="map-frame">
+          <iframe
+            title="Mapa: ubicación de Finca La Esperanza en Zongolica, Veracruz"
+            src={contacto.mapaEmbed}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="dir">
+          <Icon name="map-pin" size={22} />
+          <div>
+            <strong>Finca La Esperanza</strong>
+            <p>A las afueras de Zongolica · <span class="mono">{contacto.coordsVisibles}</span></p>
+            <p>En el centro: {contacto.direccion}, C.P. {contacto.cp}</p>
+          </div>
+          <a class="btn btn--sm btn--ghost" href={contacto.llegar} target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto {
+    position: relative;
+    z-index: 1;
+    margin-top: -80px;
+  }
+  .fire {
+    position: relative;
+    min-height: max(100svh, 720px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+    background: #051d1f;
+    padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
+    clip-path: polygon(0 80px, 6% 46px, 11% 70px, 19% 18px, 27% 62px, 34% 30px, 41% 74px, 49% 22px, 57% 64px, 64% 8px, 72% 58px, 79% 26px, 87% 66px, 93% 36px, 100% 60px, 100% 100%, 0 100%);
+  }
+  .fire__bg {
+    position: absolute;
+    inset: -10% 0;
+    z-index: -3;
+  }
+  .fire__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 70% 50%;
+    animation: kenburns 24s var(--ease) infinite alternate;
+  }
+  @keyframes kenburns {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  .sparks {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .fire__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to right, rgb(3 18 20 / 0.82) 0%, rgb(3 18 20 / 0.45) 45%, rgb(3 18 20 / 0) 70%),
+      linear-gradient(to top, rgb(8 41 43 / 1) 0%, rgb(8 41 43 / 0) 30%);
+  }
+  .final {
+    position: relative;
+    z-index: 4;
+  }
+  .final > * {
+    max-width: 720px;
+  }
+  h2 {
+    margin-top: var(--s-200);
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  h2 .split-line:last-child {
+    color: var(--sol);
+  }
+  .lead {
+    margin-top: var(--s-300);
+    max-width: 480px;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: rgb(239 245 241 / 0.85);
+  }
+  .below {
+    background: var(--noche);
+    padding-bottom: var(--s-900);
+    max-width: none;
+    padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+  }
+  .actions {
+    margin-top: var(--s-500);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-300);
+  }
+  .hint {
+    color: var(--bruma);
+  }
+  .grid {
+    padding-top: var(--s-400);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--s-300);
+  }
+  .canales {
+    display: grid;
+    gap: var(--s-100);
+    align-content: start;
+  }
+  .canales a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--s-200);
+    align-items: center;
+    padding: var(--s-200);
+    border-radius: 16px;
+    background: var(--noche-2);
+    transition:
+      background-color 0.7s var(--ease),
+      transform 0.7s var(--ease);
+  }
+  .canales a:hover {
+    background: #0f4648;
+    transform: translateX(6px);
+  }
+  .canales a:active {
+    transform: scale(0.98);
+  }
+  .ico {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--sol);
+    color: var(--tinta);
+  }
+  .t {
+    display: grid;
+    min-width: 0;
+  }
+  .t .mono {
+    color: var(--hoja);
+  }
+  .t strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .canales :global(.go) {
+    color: var(--bruma);
+    transition: transform 0.7s var(--ease);
+  }
+  .canales a:hover :global(.go) {
+    transform: translate(3px, -3px);
+    color: var(--sol);
+  }
+  .mapa {
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--noche-2);
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .map-frame {
+    min-height: 280px;
+    position: relative;
+  }
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(0.5) sepia(0.25) contrast(1.05);
+  }
+  .dir {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--s-200);
+    align-items: center;
+    padding: var(--s-300);
+  }
+  .dir > svg {
+    color: var(--sol);
+  }
+  .dir p {
+    color: var(--bruma);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .fire__bg :global(img) {
+      object-position: 82% 50%;
+    }
+    .fire__scrim {
+      background:
+        linear-gradient(to top, rgb(8 41 43 / 0.96) 0%, rgb(8 41 43 / 0.8) 38%, rgb(8 41 43 / 0) 70%),
+        linear-gradient(to right, rgb(3 18 20 / 0.5), rgb(3 18 20 / 0) 80%);
+    }
+  }
+  @media (max-width: 520px) {
+    .dir {
+      grid-template-columns: auto 1fr;
+    }
+    .dir .btn {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+</style>

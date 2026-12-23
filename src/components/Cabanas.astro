@@ -1,0 +1,319 @@
+---
+import Icon from './Icon.astro';
+import CabanaArt from './CabanaArt.astro';
+import { amenidades, cabanas, estancia, pesos, rutas, whatsapp } from '../data/site';
+---
+
+<section id="cabanas" class="cabanas" aria-labelledby="cabanas-title" data-section>
+  <div class="wrap">
+    <div class="head">
+      <h2 id="cabanas-title" class="h-section" data-reveal>Dos cabañas a la orilla del río.</h2>
+      <p data-reveal style="--d:100">
+        Rentas la cabaña completa, no por persona. La alberca, las pozas y las áreas de juego van incluidas.
+      </p>
+    </div>
+
+    <div class="par">
+      {
+        cabanas.map((c, i) => (
+          <article class="cab" id={c.id} data-reveal style={`--d:${i * 140}`}>
+            <div class="dibujo">
+              <CabanaArt arte={c.arte} />
+              <span class="cap">
+                <Icon name="users" size={18} />
+                Hasta {c.personas} personas
+              </span>
+            </div>
+            <div class="datos">
+              <div class="tit">
+                <h3>{c.nombre}</h3>
+                <p class="precio">
+                  <strong>{pesos(c.precio)}</strong>
+                  <span>por noche</span>
+                </p>
+              </div>
+              <p class="para">{c.para}</p>
+              <p>{c.texto}</p>
+              <ul class="esp">
+                {c.espacios.map((e) => (
+                  <li>
+                    <Icon name={e.icon} size={22} />
+                    <span>
+                      <strong>{e.titulo}</strong>
+                      {e.texto}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p class="extra">{c.extra}</p>
+              <div class="acc">
+              <a class="btn" href={whatsapp(`Hola, quiero reservar la cabaña ${c.nombre}. ¿Está disponible estas fechas?: `)} target="_blank" rel="noopener">
+                Consultar fechas
+                <Icon name="whatsapp-logo" />
+              </a>
+              <a class="link-arrow" href={rutas.cabana(c.id)} aria-label={`Ver la cabaña ${c.nombre}`}>Ver la cabaña<Icon name="arrow-right" size={18} /></a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="incluye">
+      <div data-reveal>
+        <h3>En tu cabaña</h3>
+        <ul>{amenidades.cabana.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <div data-reveal style="--d:100">
+        <h3>En toda la finca</h3>
+        <ul>{amenidades.finca.map((a) => <li>{a}</li>)}</ul>
+      </div>
+    </div>
+
+    <ul class="estancia">
+      {
+        estancia.map((e, i) => (
+          <li data-reveal style={`--d:${i * 70}`}>
+            <Icon name={e.icon} size={24} />
+            <div>
+              <strong>{e.titulo}</strong>
+              <p>{e.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cabanas {
+    background: var(--niebla);
+    color: var(--tinta);
+    padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
+  }
+  .head {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--s-300) var(--s-800);
+    align-items: end;
+  }
+  h2,
+  h3 {
+    color: var(--tinta);
+  }
+  .head p {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: #2f4a4a;
+  }
+  .par {
+    margin-top: var(--s-700);
+    display: grid;
+    gap: var(--s-400);
+  }
+  .cab {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    border-radius: 32px;
+    overflow: hidden;
+    background: #e3efe9;
+    scroll-margin-top: 110px;
+  }
+  .cab:nth-child(2) {
+    grid-template-columns: 1fr 1.2fr;
+    background: var(--selva);
+  }
+  .cab:nth-child(2) .dibujo {
+    order: 2;
+  }
+  .dibujo {
+    position: relative;
+    min-height: 560px;
+    overflow: hidden;
+  }
+  .dibujo :global(svg.ca) {
+    position: absolute;
+    inset: 0;
+    transition: transform 1.6s var(--ease);
+  }
+  .cab:hover .dibujo :global(svg.ca) {
+    transform: scale(1.05);
+  }
+  /* La segunda cabaña se desliza sobre la primera */
+  @media (min-width: 961px) and (min-height: 840px) {
+    .cab {
+      position: sticky;
+      top: 100px;
+      box-shadow: 0 -16px 40px rgb(11 34 36 / 0.14);
+    }
+  }
+  .cap {
+    position: absolute;
+    left: var(--s-200);
+    top: var(--s-200);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    padding: var(--s-75) var(--s-200);
+    border-radius: 999px;
+    background: var(--niebla);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+  }
+  .datos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--s-600);
+    color: #284443;
+  }
+  .cab:nth-child(2) .datos,
+  .cab:nth-child(2) h3 {
+    color: var(--niebla);
+  }
+  .cab:nth-child(2) .precio strong,
+  .cab:nth-child(2) .para,
+  .cab:nth-child(2) .esp :global(svg) {
+    color: var(--sol);
+  }
+  .cab:nth-child(2) .extra {
+    background: rgb(8 41 43 / 0.4);
+  }
+  .tit {
+    display: grid;
+    gap: var(--s-100);
+  }
+  .tit h3 {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1;
+  }
+  .precio {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-75);
+  }
+  .precio strong {
+    font-family: var(--f-display);
+    font-size: 2.25rem;
+    line-height: 1;
+    font-weight: 600;
+    color: var(--rosa-2);
+  }
+  .precio span {
+    font-size: 0.875rem;
+  }
+  .para {
+    margin-block: var(--s-75) var(--s-200);
+    font-weight: 600;
+    color: var(--selva);
+  }
+  .esp {
+    margin-block: var(--s-300);
+    display: grid;
+    gap: var(--s-200);
+  }
+  .esp li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s-100);
+  }
+  .esp :global(svg) {
+    margin-top: 2px;
+    color: var(--rosa);
+  }
+  .esp strong {
+    display: block;
+  }
+  .extra {
+    margin-bottom: var(--s-300);
+    padding: var(--s-200);
+    width: 100%;
+    border-radius: 12px;
+    background: rgb(255 200 61 / 0.28);
+  }
+
+  .acc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-200) var(--s-300);
+  }
+  .incluye {
+    margin-top: var(--s-700);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-400) var(--s-600);
+  }
+  .incluye h3 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+  .incluye ul {
+    margin-top: var(--s-200);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-75);
+  }
+  .incluye li {
+    padding: var(--s-75) var(--s-200);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(11 34 36 / 0.2);
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+  }
+
+  .estancia {
+    margin-top: var(--s-600);
+    padding-top: var(--s-400);
+    border-top: 1px dashed rgb(11 34 36 / 0.3);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-300);
+  }
+  .estancia li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s-100);
+  }
+  .estancia :global(svg) {
+    color: var(--rosa);
+  }
+  .estancia p {
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+    color: #2f4a4a;
+  }
+
+  @media (max-width: 960px) {
+    .head,
+    .cab,
+    .cab:nth-child(2) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cab:nth-child(2) .dibujo {
+      order: 0;
+    }
+    .dibujo {
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+    .cab {
+      border-radius: 24px;
+    }
+    .estancia {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .datos {
+      padding: var(--s-300);
+    }
+    .incluye,
+    .estancia {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

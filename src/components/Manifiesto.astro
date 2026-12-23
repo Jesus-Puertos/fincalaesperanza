@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import hamaca from '../assets/fotos/hamaca.jpg';
+import habitacion from '../assets/fotos/habitacion.jpg';
+
+const datos = [
+  { n: 5, suf: '', label: 'expediciones guiadas por la sierra' },
+  { n: 480, suf: ' m', label: 'en lancha dentro del Boquerón' },
+  { n: 90, suf: ' m', label: 'de rappel en el Sótano de Gachupín' },
+];
+---
+
+<section id="manifiesto" class="manifiesto borde borde--sierra" aria-labelledby="manifiesto-title">
+  <div class="wrap grid">
+    <div class="text">
+      <h2 id="manifiesto-title" class="h-section" data-reveal style="--d:80">
+        Una finca familiar junto al río que se volvió punto de partida.
+      </h2>
+      <div class="body" data-reveal style="--d:160">
+        <p>
+          En Finca La Esperanza el día empieza con café de la sierra y termina con olor a leña. En medio cabe lo que
+          tú quieras: bajar a rappel por un sótano, remar entre paredes de roca o nadar bajo una cascada.
+        </p>
+        <p>
+          Somos un equipo local de Zongolica. Conocemos los caminos, la gente y el clima, y te llevamos en grupo con
+          guía para que tú solo te preocupes por disfrutar.
+        </p>
+      </div>
+
+      <ul class="stats">
+        {
+          datos.map((d, i) => (
+            <li data-reveal style={`--d:${i * 120}`}>
+              <strong>
+                <span data-count={d.n}>0</span>
+                {d.suf}
+              </strong>
+              <span>{d.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="collage" aria-label="Fotos de la finca">
+      <figure class="ph ph--a" data-reveal>
+        <Image src={hamaca} alt="Huésped descansando en una hamaca tejida de colores bajo el techo de madera" widths={[400, 720]} sizes="(max-width: 860px) 60vw, 360px" />
+      </figure>
+      <figure class="ph ph--b" data-reveal style="--d:200">
+        <Image src={habitacion} alt="Habitación con camas de madera, muros de ladrillo y tablones, piso de colores" widths={[480, 960]} sizes="(max-width: 860px) 70vw, 420px" />
+      </figure>
+      <p class="tag mono" data-reveal style="--d:400">
+        <Icon name="map-pin" size={16} />
+        Fotos reales de la finca
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .manifiesto {
+    position: relative;
+    background: var(--niebla);
+    color: var(--tinta);
+    padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
+  }
+  .grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--s-800);
+    align-items: center;
+  }
+  h2 {
+    margin-top: var(--s-200);
+    max-width: 680px;
+    color: var(--tinta);
+  }
+  .body {
+    margin-top: var(--s-400);
+    display: grid;
+    gap: var(--s-200);
+    max-width: 560px;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: #2f4a4a;
+  }
+  .stats {
+    margin-top: var(--s-600);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-300);
+  }
+  .stats li {
+    display: grid;
+    gap: var(--s-75);
+    padding: var(--s-300);
+    border-radius: 16px;
+    background: #e3efe9;
+    box-shadow: inset 0 0 0 1px rgb(11 34 36 / 0.08);
+  }
+  .stats strong {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 3.4vw, 3rem);
+    line-height: 1;
+    color: var(--rosa);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .stats li > span {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #3f5a58;
+  }
+
+  .collage {
+    position: relative;
+    min-height: 560px;
+  }
+  .ph {
+    position: absolute;
+    margin: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 32px 64px rgb(11 34 36 / 0.22);
+  }
+  .ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease);
+  }
+  .ph:hover img {
+    transform: scale(1.06);
+  }
+  .ph--a {
+    width: 58%;
+    aspect-ratio: 3 / 4;
+    left: 0;
+    top: 0;
+    rotate: -3deg;
+  }
+  .ph--b {
+    width: 66%;
+    aspect-ratio: 4 / 3;
+    right: 0;
+    bottom: 0;
+    rotate: 2deg;
+    z-index: 1;
+  }
+  .tag {
+    position: absolute;
+    right: var(--s-200);
+    top: var(--s-400);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    padding: var(--s-75) var(--s-100);
+    border-radius: 999px;
+    background: var(--noche);
+    color: var(--niebla);
+  }
+  .tag svg {
+    color: var(--sol);
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-600);
+    }
+    .collage {
+      min-height: 0;
+      aspect-ratio: 1 / 1;
+    }
+  }
+  @media (max-width: 640px) {
+    .stats {
+      grid-template-columns: 1fr;
+    }
+    .stats li {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: var(--s-200);
+    }
+    .stats strong {
+      font-size: 2.25rem;
+    }
+  }
+</style>

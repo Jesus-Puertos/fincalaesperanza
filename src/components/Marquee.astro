@@ -1,0 +1,75 @@
+---
+const palabras = ['Rappel', 'Cayak', 'Cuevas', 'Cascadas', 'Café de la sierra', 'Fogata', 'Selva', 'Comal de leña'];
+---
+
+<div class="band" aria-hidden="true">
+  <div class="row" data-marquee="1">
+    {
+      [0, 1].map(() => (
+        <div class="track">
+          {palabras.map((p) => (
+            <span class="word">
+              {p}
+              <svg viewBox="0 0 24 24" class="mark">
+                <path d="M12 0 L14 9 L24 12 L14 15 L12 24 L10 15 L0 12 L10 9 Z" />
+              </svg>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .band {
+    position: relative;
+    z-index: 5;
+    margin-top: -40px;
+    padding-block: var(--s-200);
+    background: var(--rosa);
+    color: var(--niebla);
+    transform: rotate(-2deg) scale(1.04);
+    overflow: hidden;
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.25);
+  }
+  .row {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  .track {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .word {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-400);
+    padding-right: var(--s-400);
+    font-family: var(--f-display);
+    font-size: 3rem;
+    line-height: 1;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .mark {
+    width: 28px;
+    height: 28px;
+    fill: var(--sol);
+  }
+  @media (max-width: 720px) {
+    .band {
+      transform: rotate(-2deg) scale(1.1);
+    }
+    .word {
+      font-size: 1.875rem;
+      gap: var(--s-200);
+      padding-right: var(--s-200);
+    }
+    .mark {
+      width: 20px;
+      height: 20px;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import ListaPreguntas from '../components/ListaPreguntas.astro';
+import { crearSchema } from '../data/schema';
+import { contacto, faq, gruposFaq, rutas } from '../data/site';
+const grupos = Object.entries(gruposFaq) as [keyof typeof gruposFaq, string][];
+const url = new URL(rutas.preguntas, Astro.site).toString();
+const sd = crearSchema(Astro.site!.toString());
+---
+
+<Pagina
+  title="Preguntas frecuentes de cabañas y tours en Zongolica"
+  description="Respuestas claras sobre Finca La Esperanza en Zongolica: precios de cabañas y tours, cómo llegar, mascotas, niños, camping, pagos, cancelaciones y lluvia."
+  image="/og/preguntas.jpg"
+  imageAlt="Preguntas frecuentes de Finca La Esperanza"
+  md="/preguntas-frecuentes.md"
+  migas={[{ nombre: 'Preguntas frecuentes', href: rutas.preguntas }]}
+  extraSchema={[sd.preguntas(url, faq)]}
+  h1="Preguntas frecuentes"
+  intro={`Lo que más nos preguntan sobre el camino, las cabañas, los tours y los pagos. Si tu duda no está aquí, escríbenos por WhatsApp al ${contacto.telefonoVisible}.`}
+  mensaje="Hola, tengo una pregunta sobre Finca La Esperanza."
+  cierre="¿Te quedó una duda?"
+>
+  {
+    grupos.map(([id, titulo]) => (
+      <section id={id} class="grupo" aria-labelledby={`t-${id}`}>
+        <h2 id={`t-${id}`}>{titulo}</h2>
+        <ListaPreguntas items={faq.filter((f) => f.grupo === id)} />
+      </section>
+    ))
+  }
+</Pagina>
+
+<style>
+  .grupo {
+    display: grid;
+    grid-template-columns: 0.6fr 1.4fr;
+    gap: var(--s-300) var(--s-800);
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .grupo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

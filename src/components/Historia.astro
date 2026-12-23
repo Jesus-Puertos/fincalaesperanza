@@ -1,0 +1,101 @@
+---
+import Icon from './Icon.astro';
+import Relieve from '../islas/Relieve';
+import Calcomania from '../islas/Calcomania';
+---
+
+<section id="historia" class="historia borde borde--sierra" aria-labelledby="historia-title" data-section>
+  <div class="relieve" aria-hidden="true"><Relieve client:visible /></div>
+  <div class="pega"><Calcomania client:visible /></div>
+  <div class="wrap">
+    <h2 id="historia-title" data-reveal>
+      Antes de ser finca, fue la Hacienda de Puente Porras.
+    </h2>
+    <div class="cols">
+      <p data-reveal style="--d:80">
+        Estas tierras eran de don Abundio Zavaleta Cuevas y su esposa, doña Esperanza Martínez Guzmán. Se trabajaban, se
+        sembraban y reunían a la familia. Después pasaron a sus hijos, junto con parte del antiguo casco.
+      </p>
+      <p data-reveal style="--d:160">
+        Las nuevas generaciones quisieron darles otra vida. Empezaron guiando recorridos por cuevas, ríos y cascadas, y
+        luego construyeron las cabañas para que la gente pudiera quedarse. Hoy seguimos siendo un proyecto familiar.
+      </p>
+    </div>
+    <a class="link-arrow" href="/nuestra-historia/" data-reveal style="--d:220">
+      Conoce la historia completa
+      <Icon name="arrow-right" size={18} />
+    </a>
+  </div>
+</section>
+
+<style>
+  .historia {
+    background: var(--noche);
+    color: var(--niebla);
+    padding-block: calc(var(--s-900) * 1.75);
+    position: relative;
+  }
+  .relieve,
+  .pega {
+    position: absolute;
+    inset: 0;
+  }
+  /* El lienzo se desvanece hacia el texto para que se lea bien */
+  .relieve {
+    mask-image: linear-gradient(200deg, #000 20%, rgb(0 0 0 / 0.25) 70%);
+  }
+  .pega {
+    left: 56%;
+    top: 72px;
+    bottom: 38%;
+  }
+  .pega :global(.calcomania) {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .historia > .wrap {
+    position: relative;
+    pointer-events: none;
+  }
+  .historia > .wrap a {
+    pointer-events: auto;
+  }
+  h2 {
+    max-width: 17ch;
+    font-size: clamp(2.5rem, 6.6vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .cols {
+    margin-top: var(--s-600);
+    margin-left: auto;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-300) var(--s-600);
+    font-size: 1.125rem;
+    line-height: 1.8rem;
+    color: rgb(239 245 241 / 0.86);
+  }
+  a {
+    margin-top: var(--s-400);
+    margin-left: max(0px, calc(100% - 920px));
+    color: var(--sol);
+  }
+  @media (max-width: 760px) {
+    .pega {
+      position: relative;
+      inset: auto;
+      height: 220px;
+      margin-bottom: var(--s-300);
+    }
+    .pega :global(.sticker-peel-hit) {
+      touch-action: pan-y;
+    }
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

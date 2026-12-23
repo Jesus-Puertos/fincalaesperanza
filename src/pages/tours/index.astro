@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import stand from '../../assets/fotos/stand-tours.jpg';
+import Pagina from '../../layouts/Pagina.astro';
+import TablaTours from '../../components/TablaTours.astro';
+import TourArt from '../../components/TourArt.astro';
+import Pagos from '../../components/Pagos.astro';
+import Icon from '../../components/Icon.astro';
+import { crearSchema } from '../../data/schema';
+import { eleccion } from '../../data/guia';
+import { MIN_PERSONAS, cabanas, certificacion, faq, pesos, rutas, tours } from '../../data/site';
+
+const precios = tours.map((t) => t.precio);
+const sd = crearSchema(Astro.site!.toString());
+const comun = ['Transporte de ida y vuelta desde el centro de Zongolica', 'Guías certificados', 'Accesos a los atractivos', 'Equipo especializado y de seguridad'];
+---
+
+<Pagina
+  title="Tours en Zongolica: precios, duración y cuál elegir (2027)"
+  description={`Compara 5 tours en Zongolica, Veracruz: Boquerón, Popocatl, Chicomeatl, Atlahuitzia y Gachupín. De ${pesos(Math.min(...precios))} a ${pesos(Math.max(...precios))} por persona con guía, transporte y equipo.`}
+  image="/og/tours.jpg"
+  imageAlt="Tours en Zongolica con Finca La Esperanza"
+  md="/tours.md"
+  tipo="CollectionPage"
+  migas={[{ nombre: 'Tours', href: rutas.tours }]}
+  faqs={faq.filter((f) => f.grupo === 'tours' || f.grupo === 'reservas')}
+  extraSchema={[sd.lista('Tours en Zongolica', tours.map((t) => ({ nombre: t.nombre, href: rutas.tour(t.slug) })))]}
+  h1="Tours en Zongolica: cinco rutas y cuál te conviene"
+  intro={`Hay cinco tours guiados en Zongolica con Finca La Esperanza. Cuestan de ${pesos(Math.min(...precios))} a ${pesos(Math.max(...precios))} por persona, duran de 5 a 8.5 horas y salen del centro de Zongolica con un mínimo de ${MIN_PERSONAS} personas. Todos incluyen transporte, guía certificado, accesos y equipo.`}
+  tituloFaq="Dudas antes de reservar un tour"
+  mensaje="Hola, estoy comparando los tours en Zongolica. ¿Me ayudan a elegir?"
+  cierre="¿Ya elegiste ruta?"
+>
+  <Image slot="lado" class="portada" src={stand} alt="Integrante del equipo junto al cartel de tours de La Esperanza" widths={[480, 800]} sizes="(max-width: 960px) 92vw, 420px" loading="eager" />
+
+  <section aria-labelledby="comparar">
+    <h2 id="comparar">Compara los cinco tours</h2>
+    <TablaTours />
+  </section>
+
+  <section aria-labelledby="elegir">
+    <h2 id="elegir">Cuál te conviene</h2>
+    <ul class="elige">
+      {
+        eleccion.map((e) => (
+          <li>
+            <a href={e.href}>
+              <span class="mini"><TourArt arte={e.tour.arte} /></span>
+              <span class="si">{e.si}</span>
+              <strong>{e.tour.nombre}</strong>
+              <span>{e.por}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="incluye">
+    <h2 id="incluye">Qué incluyen todos</h2>
+    <ul class="incl">{comun.map((x) => <li><Icon name="check" size={22} />{x}</li>)}</ul>
+    <p class="lead">{certificacion}</p>
+  </section>
+
+  <section aria-labelledby="pagar">
+    <h2 id="pagar">Cómo se paga</h2>
+    <Pagos />
+  </section>
+
+  <section aria-labelledby="dormir">
+    <h2 id="dormir">Quédate junto al río</h2>
+    <p class="lead">
+      Tenemos dos cabañas en Puente Porras: <a href={rutas.cabana(cabanas[0].id)}>{cabanas[0].nombre}</a>, para {cabanas[0].personas}{' '}
+      personas ({pesos(cabanas[0].precio)} la noche), y <a href={rutas.cabana(cabanas[1].id)}>{cabanas[1].nombre}</a>, para {cabanas[1].personas}{' '}
+      ({pesos(cabanas[1].precio)}). Si vienes por primera vez, la <a href={rutas.guia}>guía de Zongolica</a> trae planes de uno a tres días.
+    </p>
+  </section>
+</Pagina>
+
+<style>
+  .elige {
+    margin-top: var(--s-400);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--s-300);
+  }
+  .elige li {
+    grid-column: span 2;
+  }
+  .elige li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .elige a {
+    display: grid;
+    gap: var(--s-50);
+    align-content: start;
+  }
+  .mini {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin-bottom: var(--s-100);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .mini :global(svg) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 196%;
+    max-width: none;
+    transition: transform 0.8s var(--ease);
+  }
+  .elige a:hover .mini :global(svg) {
+    transform: scale(1.04);
+  }
+  .si {
+    font-weight: 700;
+    color: var(--rosa-2);
+  }
+  .elige strong {
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    color: var(--tinta);
+  }
+  .incl {
+    margin-top: var(--s-400);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-200) var(--s-600);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+  .incl li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s-100);
+  }
+  .incl :global(svg) {
+    margin-top: 3px;
+    color: var(--selva);
+  }
+  @media (max-width: 860px) {
+    .elige,
+    .incl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .elige li:nth-child(n) {
+      grid-column: auto;
+    }
+  }
+</style>

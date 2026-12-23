@@ -1,0 +1,291 @@
+---
+import { Image } from 'astro:assets';
+import Pagina from '../layouts/Pagina.astro';
+import TourArt from '../components/TourArt.astro';
+import { crearSchema } from '../data/schema';
+import { cuandoIr, datosSierra, faqGuia, fuenteInegi, planes, queLlevar } from '../data/guia';
+import { ACTUALIZADO, cabanas, camping, dia, llegada, pesos, rutas, tours } from '../data/site';
+import terraza from '../assets/fotos/terraza.jpg';
+import paisaje from '../assets/fotos/salon-bambu.jpg';
+import comal from '../assets/fotos/comal-lena.jpg';
+
+const sd = crearSchema(Astro.site!.toString());
+const url = new URL(rutas.guia, Astro.site).toString();
+const titulo = 'Qué hacer en Zongolica, Veracruz: lugares, planes y precios';
+const presupuesto = [
+  ['Tour guiado', `${pesos(Math.min(...tours.map((t) => t.precio)))} a ${pesos(Math.max(...tours.map((t) => t.precio)))}`, 'Por persona, con transporte, guía y equipo'],
+  [`Cabaña ${cabanas[0].nombre}`, pesos(cabanas[0].precio), `Por noche, hasta ${cabanas[0].personas} personas`],
+  [`Cabaña ${cabanas[1].nombre}`, pesos(cabanas[1].precio), `Por noche, hasta ${cabanas[1].personas} personas`],
+  ['Camping', pesos(camping), 'Por persona, con río, alberca y regaderas'],
+  ['Día de finca', `${pesos(dia.adulto)} y ${pesos(dia.nino)}`, 'Adulto y niño, sin hospedaje'],
+  ['Traslado privado', pesos(llegada.traslado.redondo), 'Ida y vuelta del centro a la finca, por viaje'],
+];
+---
+
+<Pagina
+  title={titulo}
+  description="Guía de Zongolica, Veracruz: cinco cuevas, cascadas y sótanos para visitar, planes de uno a tres días con costo por persona, clima, qué llevar y dónde dormir."
+  image="/og/guia.jpg"
+  imageAlt="Guía para visitar Zongolica, Veracruz"
+  md="/que-hacer-en-zongolica.md"
+  migas={[{ nombre: 'Qué hacer en Zongolica', href: rutas.guia }]}
+  faqs={faqGuia}
+  extraSchema={[
+    {
+      '@type': 'Article',
+      '@id': `${url}#guia`,
+      headline: titulo,
+      inLanguage: 'es-MX',
+      datePublished: '2026-12-23',
+      dateModified: ACTUALIZADO,
+      image: sd.abs('/og/guia.jpg'),
+      author: { '@id': sd.abs('/#negocio') },
+      publisher: { '@id': sd.abs('/#negocio') },
+      mainEntityOfPage: { '@id': `${url}#pagina` },
+      about: { '@type': 'Place', name: 'Zongolica, Veracruz, México' },
+      citation: fuenteInegi.url,
+    },
+    sd.lista('Lugares para visitar en Zongolica', tours.map((t) => ({ nombre: t.nombre, href: rutas.tour(t.slug) }))),
+  ]}
+  h1="Qué hacer en Zongolica, Veracruz"
+  intro="Zongolica es tierra de cuevas, sótanos y cascadas en la sierra de Veracruz. Puedes entrar en lancha a la cueva del Río Tonto, bajar en rappel a un sótano, ver pinturas rupestres o pasar el día en las pozas del río. Aquí van los precios, horarios y edades de nuestros propios tours, para que armes el viaje con datos reales."
+  tituloFaq="Preguntas sobre visitar Zongolica"
+  mensaje="Hola, quiero visitar Zongolica. ¿Me ayudan a armar el plan?"
+  cierre="¿Te armamos el plan?"
+>
+  <Image slot="lado" class="portada" src={paisaje} alt="Salón de bambú de la finca con la puerta abierta al jardín" widths={[480, 800]} sizes="(max-width: 960px) 92vw, 420px" loading="eager" />
+
+  <section aria-labelledby="porque">
+    <h2 id="porque">Por qué hay tantas cuevas y cascadas</h2>
+    <ul class="cifras">{datosSierra.map((d) => <li><strong>{d.valor}</strong><p>{d.texto}</p></li>)}</ul>
+    <p class="fuente">Fuente: <a href={fuenteInegi.url} target="_blank" rel="noopener">{fuenteInegi.nombre}</a>.</p>
+  </section>
+
+  <section aria-labelledby="lugares">
+    <h2 id="lugares">Cinco lugares para conocer</h2>
+    <ol class="lugares">
+      {
+        tours.map((t) => (
+          <li>
+            <span class="mini"><TourArt arte={t.arte} /></span>
+            <div>
+              <h3>{t.nombre}</h3>
+              <p>{t.frase} {t.actividades.length > 3 ? '' : `Se visita con: ${t.actividades.map((a) => a.charAt(0).toLowerCase() + a.slice(1)).join('; ')}.`}</p>
+              <p class="meta">Desde {t.edadMin} años, {t.duracion}, {t.opciones.length > 1 ? 'desde ' : ''}{pesos(t.precio)} por persona. <a href={rutas.tour(t.slug)}>Ver el tour a {t.nombre}</a></p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="planes">
+    <h2 id="planes">Planes de uno a tres días</h2>
+    <div class="planes">
+      {
+        planes.map((p) => (
+          <article id={p.id}>
+            <h3>{p.titulo}</h3>
+            <p class="costo"><strong>{pesos(p.costo)}</strong> por persona, {p.grupo}</p>
+            <ol>{p.pasos.map(([h, x]) => <li><b>{h}</b><span>{x}</span></li>)}</ol>
+            <p class="det">{p.detalle}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mitad" aria-labelledby="cuando">
+    <div>
+      <h2 id="cuando">Cuándo ir</h2>
+      {cuandoIr.map((x) => <p class="lead">{x}</p>)}
+    </div>
+    <Image src={terraza} alt="Terraza de la finca con hamaca de colores frente a la selva" widths={[480, 800]} sizes="(max-width: 860px) 92vw, 540px" />
+  </section>
+
+  <section aria-labelledby="llevar">
+    <h2 id="llevar">Qué llevar</h2>
+    <dl class="llevar">{queLlevar.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    <p class="lead">Al reservar un tour te confirmamos la lista según la ruta y el clima.</p>
+  </section>
+
+  <section aria-labelledby="cuesta">
+    <h2 id="cuesta">Cuánto cuesta</h2>
+    <table>
+      <thead><tr><th scope="col">Concepto</th><th scope="col">Precio</th><th scope="col">Detalle</th></tr></thead>
+      <tbody>{presupuesto.map(([a, b, c]) => <tr><th scope="row">{a}</th><td><strong>{b}</strong></td><td>{c}</td></tr>)}</tbody>
+    </table>
+  </section>
+
+  <section class="mitad" aria-labelledby="comer">
+    <Image src={comal} alt="Picadas con salsa y queso cocinándose en un comal sobre fuego de leña" widths={[480, 800]} sizes="(max-width: 860px) 92vw, 540px" />
+    <div>
+      <h2 id="comer">Dónde comer y dormir</h2>
+      <p class="lead">
+        En la finca, una cocinera local prepara comida casera si la pides con anticipación, y el restaurante abre por temporadas, sobre todo
+        sábados y domingos. También puedes traer tus alimentos y usar los asadores.
+      </p>
+      <p class="lead">
+        Para dormir hay <a href={rutas.cabanas}>dos cabañas junto al río</a> y zona de camping, a {llegada.desde[0].km} km del centro. Antes de salir,
+        revisa <a href={rutas.llegar}>cómo llegar</a>.
+      </p>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .cifras {
+    margin-top: var(--s-400);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-400);
+  }
+  .cifras strong {
+    display: block;
+    font-family: var(--f-display);
+    font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+    line-height: 1.15;
+    color: var(--selva);
+  }
+  .cifras p {
+    margin-top: var(--s-75);
+  }
+  .fuente {
+    margin-top: var(--s-300);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .lugares {
+    list-style: none;
+    margin: var(--s-400) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-400);
+  }
+  .lugares li {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--s-400);
+    align-items: center;
+  }
+  .mini {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .mini :global(svg) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 146%;
+    max-width: none;
+  }
+  .lugares p {
+    margin-top: var(--s-75);
+    max-width: 66ch;
+  }
+  .meta {
+    color: var(--tinta);
+  }
+  .planes {
+    margin-top: var(--s-400);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-300);
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-200);
+    padding: var(--s-400) var(--s-300);
+    border-radius: 24px;
+    background: #fff;
+    scroll-margin-top: 110px;
+  }
+  .costo strong {
+    display: block;
+    font-family: var(--f-display);
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    color: var(--rosa-2);
+  }
+  article ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-200);
+  }
+  article b {
+    display: block;
+    color: var(--selva);
+  }
+  .det {
+    margin-top: auto;
+    padding-top: var(--s-200);
+    border-top: 1px solid rgb(11 34 36 / 0.14);
+    font-size: 0.9375rem;
+  }
+  .mitad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-400) var(--s-800);
+    align-items: center;
+  }
+  .mitad :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 24px;
+  }
+  .llevar {
+    margin: var(--s-400) 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-300) var(--s-800);
+  }
+  dt {
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: var(--tinta);
+  }
+  dd {
+    margin: var(--s-50) 0 0;
+  }
+  table {
+    margin-top: var(--s-400);
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  thead {
+    color: #3f5a58;
+    font-size: 0.875rem;
+  }
+  th,
+  td {
+    padding: var(--s-200) var(--s-200) var(--s-200) 0;
+    vertical-align: top;
+    border-bottom: 1px solid rgb(11 34 36 / 0.16);
+  }
+  tbody th {
+    font-weight: 600;
+    color: var(--tinta);
+  }
+  @media (max-width: 860px) {
+    .cifras,
+    .planes,
+    .mitad,
+    .llevar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lugares li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-200);
+    }
+  }
+</style>

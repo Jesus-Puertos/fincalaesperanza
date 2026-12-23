@@ -1,0 +1,572 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { colores, sellos } from '../data/arte';
+import { cabanas, camping, contacto, dia, pesos, rutas, tours, whatsapp } from '../data/site';
+
+const ruta = Astro.url.pathname.replace(/\/?$/, '/');
+const enInicio = ruta === '/';
+// En el inicio los enlaces bajan a su sección; en las demás páginas abren la página completa
+const a = (seccion: string, pagina: string) => (enInicio ? `/#${seccion}` : pagina);
+const enTour = ruta.startsWith(rutas.tours);
+const enCabana = ruta.startsWith(rutas.cabanas);
+const enFinca = [rutas.historia, rutas.guia, rutas.preguntas].includes(ruta);
+
+const listaTours = tours.map((t) => ({
+  href: rutas.tour(t.slug),
+  icon: sellos[t.id].icon,
+  color: colores[t.color],
+  titulo: t.nombre,
+  texto: `${t.tipo}`,
+  precio: `${t.opciones.length > 1 ? 'desde ' : ''}${pesos(t.precio)}`,
+}));
+const hospedaje = [
+  ...cabanas.map((c, i) => ({
+    href: rutas.cabana(c.id),
+    icon: i ? 'house-line' : 'moon-stars',
+    color: i ? '#9fd08c' : '#ffc83d',
+    titulo: c.nombre,
+    texto: `Cabaña para ${c.personas} personas`,
+    precio: `${pesos(c.precio)} la noche`,
+  })),
+  { href: '/#dia-de-finca', icon: 'tent', color: '#ff7a3d', titulo: 'Camping', texto: 'Con río, alberca y regaderas', precio: `${pesos(camping)} por persona` },
+  { href: '/#dia-de-finca', icon: 'sun', color: '#35c2b4', titulo: 'Pasar el día', texto: 'Alberca y pozas del río', precio: `${pesos(dia.adulto)} adulto, ${pesos(dia.nino)} niño` },
+];
+const finca = [
+  { href: '/#la-finca', icon: 'images', titulo: 'Los espacios' },
+  { href: '/#sabores', icon: 'fork-knife', titulo: 'La comida' },
+  { href: rutas.guia, icon: 'compass', titulo: 'Qué hacer en Zongolica' },
+  { href: '/#arma-tu-viaje', icon: 'calculator', titulo: 'Calcula tu viaje' },
+  { href: rutas.historia, icon: 'book-open', titulo: 'Nuestra historia' },
+  { href: rutas.preguntas, icon: 'question', titulo: 'Preguntas' },
+  { href: '/#contacto', icon: 'chat-circle', titulo: 'Contacto' },
+];
+const grupos = [
+  { id: 'tours', label: 'Tours', secciones: 'expediciones', items: listaTours, activo: enTour, todos: { href: rutas.tours, label: 'Comparar los cinco tours' } },
+  { id: 'dormir', label: 'Hospedaje', secciones: 'cabanas dia-de-finca arma-tu-viaje', items: hospedaje, activo: enCabana, todos: { href: rutas.cabanas, label: 'Comparar las dos cabañas' } },
+];
+const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca La Esperanza.');
+---
+
+<header class="nav" data-nav>
+  <nav class="barra" aria-label="Principal">
+    <a href="/" class="marca" aria-label="Finca La Esperanza, inicio"><Logo width={88} /></a>
+
+    <ul class="links">
+      <li><a href={a('como-llegar', rutas.llegar)} class:list={['top', { 'is-current': ruta === rutas.llegar }]} data-fijo={ruta === rutas.llegar ? '' : undefined} data-navlink="como-llegar">Cómo llegar</a></li>
+      {
+        grupos.map((g) => (
+          <li data-drop>
+            <button
+              class:list={['top', { 'is-current': g.activo }]}
+              type="button"
+              aria-expanded="false"
+              aria-controls={`panel-${g.id}`}
+              data-navlink={g.secciones}
+              data-fijo={g.activo ? '' : undefined}
+            >
+              {g.label}
+              <Icon name="caret-down" size={14} />
+            </button>
+            <div class="panel" id={`panel-${g.id}`}>
+              <ul class="fichas">
+                {g.items.map((x) => (
+                  <li>
+                    <a href={x.href} style={`--c:${x.color}`} aria-current={x.href === ruta ? 'page' : undefined}>
+                      <span class="ico"><Icon name={x.icon} size={24} /></span>
+                      <span class="txt"><strong>{x.titulo}</strong><span>{x.texto}</span></span>
+                      <span class="precio">{x.precio}</span>
+                    </a>
+                  </li>
+                ))}
+                <li class="fin"><a class="todos" href={g.todos.href}>{g.todos.label}<Icon name="arrow-right" size={18} /></a></li>
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+      <li data-drop>
+        <button
+          class:list={['top', { 'is-current': enFinca }]}
+          type="button"
+          aria-expanded="false"
+          aria-controls="panel-finca"
+          data-navlink="la-finca sabores historia preguntas contacto"
+          data-fijo={enFinca ? '' : undefined}
+        >
+          La finca
+          <Icon name="caret-down" size={14} />
+        </button>
+        <div class="panel panel--corto" id="panel-finca">
+          <ul class="simples">
+            {
+              finca.map((x) => (
+                <li>
+                  <a href={x.href} aria-current={x.href === ruta ? 'page' : undefined}><Icon name={x.icon} size={20} />{x.titulo}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </li>
+    </ul>
+
+    <a class="btn btn--sm cta" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp-logo" size={18} />Reservar</a>
+    <button class="abrir" type="button" aria-expanded="false" aria-controls="menu" data-burger>
+      <span data-burger-txt>Menú</span>
+      <span class="rayas" aria-hidden="true"><i></i><i></i></span>
+    </button>
+    <span class="avance" aria-hidden="true"><i data-avance></i></span>
+  </nav>
+
+  <div class="menu" id="menu" data-menu>
+    <div class="menu__in">
+      {
+        grupos.map((g) => (
+          <section aria-label={g.label}>
+            <h2>{g.label}</h2>
+            <ul class="fichas">
+              {g.items.map((x) => (
+                <li>
+                  <a href={x.href} style={`--c:${x.color}`}>
+                    <span class="ico"><Icon name={x.icon} size={22} /></span>
+                    <span class="txt"><strong>{x.titulo}</strong><span class="precio">{x.precio}</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <section aria-label="La finca">
+        <h2>La finca</h2>
+        <ul class="simples">
+          {finca.map((x) => <li><a href={x.href}><Icon name={x.icon} size={20} />{x.titulo}</a></li>)}
+        </ul>
+      </section>
+      <a class="tel" href={`tel:+${contacto.telefonoIntl}`}><Icon name="phone" size={20} />Llamar al 278 103 4902</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Accesos rápidos" data-tabs>
+  <a href={a('como-llegar', rutas.llegar)} class:list={[{ 'is-current': ruta === rutas.llegar }]} data-navlink="como-llegar" data-fijo={ruta === rutas.llegar ? '' : undefined}><Icon name="map-pin" size={24} />Llegar</a>
+  <a href={a('expediciones', rutas.tours)} class:list={[{ 'is-current': enTour }]} data-navlink="expediciones" data-fijo={enTour ? '' : undefined}><Icon name="mountains" size={24} />Tours</a>
+  <a href={a('cabanas', rutas.cabanas)} class:list={[{ 'is-current': enCabana }]} data-navlink="cabanas dia-de-finca" data-fijo={enCabana ? '' : undefined}><Icon name="house-line" size={24} />Cabañas</a>
+  <a class="reserva" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp-logo" size={24} />Reservar</a>
+</nav>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    padding: var(--s-200) var(--s-200) 0;
+    pointer-events: none;
+  }
+  .barra {
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1120px;
+    height: 72px;
+    margin-inline: auto;
+    padding-inline: var(--s-300) var(--s-200);
+    display: flex;
+    align-items: center;
+    gap: var(--s-300);
+    border-radius: 20px;
+    background: var(--niebla);
+    color: var(--tinta);
+    box-shadow: 0 12px 32px rgb(8 41 43 / 0.2);
+    view-transition-name: nav-pill;
+  }
+  .marca {
+    color: var(--noche);
+    border-radius: 8px;
+    transition: color 0.3s var(--ease);
+  }
+  .marca:hover {
+    color: var(--rosa);
+  }
+  .cta {
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+  .links {
+    display: flex;
+    gap: var(--s-50);
+    margin-left: auto;
+  }
+  .top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--s-75);
+    min-height: 44px;
+    padding-inline: var(--s-200);
+    border-radius: 12px;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    transition: background-color 0.3s var(--ease);
+  }
+  .top :global(svg) {
+    transition: rotate 0.4s var(--ease);
+  }
+  .top:hover,
+  .top[aria-expanded='true'] {
+    background: #d6e7df;
+  }
+  .top[aria-expanded='true'] :global(svg) {
+    rotate: 180deg;
+  }
+  .top:active,
+  .fichas a:active,
+  .simples a:active {
+    scale: 0.98;
+  }
+  .top.is-current {
+    color: var(--rosa);
+  }
+  .top.is-current::after {
+    content: '';
+    position: absolute;
+    left: var(--s-200);
+    right: var(--s-200);
+    bottom: 4px;
+    height: 3px;
+    border-radius: 3px;
+    background: currentColor;
+  }
+  .avance {
+    position: absolute;
+    inset: auto 20px 0;
+    height: 3px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .avance i {
+    display: block;
+    height: 100%;
+    background: var(--rosa);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  .nav :focus-visible,
+  .tabs :focus-visible {
+    outline-color: var(--rosa);
+    outline-offset: 2px;
+  }
+
+  /* Submenús */
+  .panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    padding: var(--s-200);
+    border-radius: 20px;
+    background: var(--niebla);
+    box-shadow: 0 24px 56px rgb(8 41 43 / 0.28);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -8px;
+    transition:
+      opacity 0.2s var(--ease),
+      translate 0.2s var(--ease),
+      visibility 0s linear 0.2s;
+  }
+  /* Puente invisible para que el cursor no pierda el menú */
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: -12px 0 auto;
+    height: 12px;
+  }
+  .panel--corto {
+    left: auto;
+    right: 120px;
+    width: 260px;
+  }
+  .is-open > .panel {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    transition:
+      opacity 0.3s var(--ease),
+      translate 0.4s var(--ease),
+      visibility 0s;
+  }
+  .panel .fichas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-75);
+  }
+  #panel-dormir .fichas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fichas a {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: var(--s-200);
+    align-items: center;
+    padding: var(--s-100);
+    border-radius: 14px;
+    transition: background-color 0.3s var(--ease);
+  }
+  .fichas a:hover,
+  .simples a:hover,
+  .fichas a[aria-current],
+  .simples a[aria-current] {
+    background: #d6e7df;
+  }
+  .ico {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--c);
+    color: var(--tinta);
+    grid-row: span 2;
+  }
+  .txt {
+    display: grid;
+    line-height: 1.375rem;
+  }
+  .txt strong {
+    font-family: var(--f-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .txt span {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #3f5a58;
+  }
+  .panel .precio {
+    grid-column: 2;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
+    color: var(--rosa-2);
+  }
+  .fichas .todos {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    min-height: 44px;
+    padding: 0 var(--s-200);
+    border-radius: 12px;
+    font-weight: 700;
+    color: var(--rosa);
+  }
+  .fin {
+    align-self: center;
+  }
+  .todos :global(svg) {
+    transition: translate 0.4s var(--ease);
+  }
+  .todos:hover :global(svg) {
+    translate: 4px 0;
+  }
+  .simples a {
+    display: flex;
+    align-items: center;
+    gap: var(--s-100);
+    min-height: 48px;
+    padding-inline: var(--s-100);
+    border-radius: 12px;
+    font-weight: 600;
+    transition: background-color 0.3s var(--ease);
+  }
+  .simples a :global(svg) {
+    color: var(--rosa);
+  }
+
+  /* Botón de menú */
+  .abrir {
+    display: none;
+    align-items: center;
+    gap: var(--s-100);
+    min-height: 44px;
+    margin-left: auto;
+    padding-inline: var(--s-200);
+    border-radius: 12px;
+    background: #d6e7df;
+    font-weight: 700;
+  }
+  .rayas {
+    position: relative;
+    width: 18px;
+    height: 12px;
+  }
+  .rayas i {
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.4s var(--ease);
+  }
+  .rayas i:last-child {
+    top: 9px;
+  }
+  .menu-abierto .rayas i:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu-abierto .rayas i:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--noche);
+    color: var(--niebla);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.45s var(--ease),
+      visibility 0s linear 0.45s;
+  }
+  .menu-abierto .menu {
+    pointer-events: auto;
+    visibility: visible;
+    clip-path: inset(0);
+    transition:
+      clip-path 0.6s var(--ease),
+      visibility 0s;
+  }
+  .menu__in {
+    display: grid;
+    gap: var(--s-400);
+    padding: 112px var(--s-200) 120px;
+  }
+  .menu h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    color: var(--sol);
+    margin: 0 0 var(--s-75) var(--s-75);
+  }
+  .menu .fichas a {
+    padding: var(--s-75);
+    grid-template-columns: 48px 1fr;
+  }
+  .menu .ico {
+    width: 48px;
+    height: 48px;
+  }
+  .menu .txt .precio {
+    color: var(--bruma);
+  }
+  .menu .fichas a:hover,
+  .menu .simples a:hover {
+    background: var(--noche-3);
+  }
+  .menu .simples {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .menu .simples a {
+    padding-inline: var(--s-75);
+  }
+  .menu .simples a :global(svg) {
+    color: var(--sol);
+  }
+  .tel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-100);
+    min-height: 48px;
+    padding-inline: var(--s-75);
+    font-weight: 700;
+  }
+
+  /* Accesos rápidos en celular */
+  .tabs {
+    display: none;
+  }
+
+  @media (max-width: 1023px) {
+    .links,
+    .cta {
+      display: none;
+    }
+    .abrir {
+      display: flex;
+    }
+    .nav {
+      padding: var(--s-100) var(--s-100) 0;
+    }
+    .barra {
+      height: 60px;
+      padding-inline: var(--s-200) var(--s-75);
+      border-radius: 16px;
+    }
+    .marca :global(*) {
+      max-height: 48px;
+    }
+    .tabs {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 101;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--s-50);
+      padding: var(--s-75) var(--s-75) calc(var(--s-75) + env(safe-area-inset-bottom));
+      background: var(--niebla);
+      color: var(--tinta);
+      box-shadow: 0 -8px 24px rgb(8 41 43 / 0.16);
+      view-transition-name: tabs;
+    }
+    .tabs a {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: var(--s-25);
+      min-height: 52px;
+      border-radius: 12px;
+      font-size: 0.8125rem;
+      line-height: 1rem;
+      font-weight: 700;
+      transition:
+        background-color 0.3s var(--ease),
+        color 0.3s var(--ease);
+    }
+    .tabs a:active {
+      scale: 0.96;
+    }
+    .tabs a.is-current {
+      background: #d6e7df;
+      color: var(--rosa-2);
+    }
+    .tabs .reserva {
+      background: var(--rosa);
+      color: var(--niebla);
+    }
+    :global(body) {
+      padding-bottom: calc(68px + env(safe-area-inset-bottom));
+      background: var(--niebla);
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .menu__in {
+      grid-template-columns: 1fr 1fr;
+      padding-inline: var(--s-400);
+    }
+  }
+  @media (min-width: 1024px) {
+    .menu {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import { getImage } from 'astro:assets';
+import GaleriaFinca from '../islas/GaleriaFinca';
+import Icon from './Icon.astro';
+import terraza from '../assets/fotos/terraza.jpg';
+import salon from '../assets/fotos/salon-bambu.jpg';
+import habitacion from '../assets/fotos/habitacion.jpg';
+import regadera from '../assets/fotos/regadera.jpg';
+import fachada from '../assets/fotos/fachada.jpg';
+
+const espacios = [
+  {
+    img: terraza,
+    titulo: 'Terraza sobre la selva',
+    texto: 'Hamacas tejidas, focos cálidos y el ruido del monte. Aquí se platica la ruta del día siguiente.',
+    alt: 'Terraza con hamaca, bancas con cojines de colores y barandal de madera frente a la vegetación',
+  },
+  {
+    img: salon,
+    titulo: 'Salón de bambú',
+    texto: 'Muros de bambú, vigas de madera y una puerta que se abre directo al jardín.',
+    alt: 'Salón con paredes de bambú, mesa de centro, sillón y la puerta abierta al jardín',
+  },
+  {
+    img: habitacion,
+    titulo: 'Habitaciones de madera y ladrillo',
+    texto: 'Camas firmes, cobijas gruesas para el frío de la sierra y arte en cada pared.',
+    alt: 'Habitación con dos camas de madera, cobijas estampadas y muros de ladrillo y tablón',
+  },
+  {
+    img: regadera,
+    titulo: 'Regaderas de piedra de río',
+    texto: 'Piso de canto rodado y madera. Un baño caliente después del rappel se agradece.',
+    alt: 'Regadera con piso de piedra de río, muros tipo madera y mariposas decorativas',
+  },
+  {
+    img: fachada,
+    titulo: 'La casa de piedra',
+    texto: 'Muros de piedra que llevan años aguantando la neblina. Tu campamento base en la sierra.',
+    alt: 'Fachada de piedra con el logotipo de Finca La Esperanza y el cielo nublado',
+  },
+];
+const items = await Promise.all(
+  espacios.map(async (e) => ({
+    image: (await getImage({ src: e.img, width: 960, format: 'webp' })).src,
+    alt: e.alt,
+    label: e.titulo,
+    detail: e.texto,
+  })),
+);
+---
+
+<section id="la-finca" class="finca borde borde--sierra" aria-labelledby="finca-title" data-section>
+  <div class="wrap">
+    <div class="head">
+      <h2 id="finca-title" class="h-section" data-reveal style="--d:80">
+        Madera, piedra y neblina.<br />Aquí se duerme distinto.
+      </h2>
+    </div>
+
+    <div class="galeria" data-reveal style="--d:160">
+      <GaleriaFinca client:visible={{ rootMargin: '400px' }} items={items} />
+    </div>
+
+    <div class="cta" data-reveal>
+      <p>¿Solo quieres descansar? Puedes hospedarte sin tomar un tour.</p>
+      <a class="link-arrow" href="#cabanas">
+        Ver cabañas y precios
+        <Icon name="arrow-down" size={18} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .finca {
+    background: var(--selva);
+    padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
+  }
+  .head {
+    max-width: 760px;
+  }
+  h2 {
+    margin-top: var(--s-200);
+  }
+  .galeria {
+    margin-top: var(--s-700);
+  }
+  /* Alto de la galería en vertical, reservado antes de que cargue */
+  @media (max-width: 760px) {
+    .galeria {
+      min-height: 704px;
+    }
+  }
+  .cta {
+    margin-top: var(--s-600);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-200) var(--s-300);
+    color: var(--bruma);
+  }
+  .cta a {
+    color: var(--sol);
+  }
+</style>

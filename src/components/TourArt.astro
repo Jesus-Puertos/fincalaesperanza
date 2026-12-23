@@ -1,0 +1,271 @@
+---
+// Ilustraciones originales de cada ruta. Planas, con la paleta de la finca y pequeñas animaciones.
+interface Props {
+  arte: 'boqueron' | 'sotano' | 'cueva' | 'atlahuitzia' | 'gachupin';
+}
+const { arte } = Astro.props;
+---
+
+<svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {
+    arte === 'boqueron' && (
+      <g>
+        <rect width="400" height="500" fill="#bfe0d6" />
+        <circle cx="200" cy="70" r="40" fill="#ffc83d" />
+        <path d="M0 0 L150 0 L170 120 L140 220 L175 330 L150 500 L0 500 Z" fill="#155c3d" />
+        <path d="M400 0 L250 0 L235 100 L265 210 L228 320 L260 500 L400 500 Z" fill="#14503a" />
+        <path d="M0 0 L95 0 L110 160 L80 300 L100 500 L0 500 Z" fill="#0c3f41" />
+        <path d="M400 0 L320 0 L305 150 L330 290 L300 500 L400 500 Z" fill="#08292b" />
+        <path d="M60 330 Q200 300 340 330 L400 500 L0 500 Z" fill="#12a39a" />
+        <g class="ripples" stroke="#dff3ee" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M70 380 H150" />
+          <path d="M220 400 H330" />
+          <path d="M110 440 H210" />
+          <path d="M250 465 H350" />
+        </g>
+        <g class="boat">
+          <path d="M150 372 L250 372 L236 392 L164 392 Z" fill="#e4572e" />
+          <circle cx="178" cy="362" r="7" fill="#2b1a17" />
+          <circle cx="200" cy="360" r="7" fill="#2b1a17" />
+          <circle cx="222" cy="362" r="7" fill="#2b1a17" />
+          <path d="M240 350 L262 398" stroke="#2b1a17" stroke-width="4" stroke-linecap="round" />
+        </g>
+      </g>
+    )
+  }
+  {
+    arte === 'sotano' && (
+      <g>
+        <rect width="400" height="500" fill="#e3efe9" />
+        <path d="M0 150 L80 110 L160 135 L250 95 L330 125 L400 105 L400 500 L0 500 Z" fill="#9fd08c" />
+        <path d="M0 200 L400 200 L400 500 L0 500 Z" fill="#155c3d" />
+        <ellipse cx="200" cy="215" rx="150" ry="40" fill="#08292b" />
+        <path d="M50 215 Q60 470 120 500 L280 500 Q340 470 350 215 Z" fill="#051d1f" />
+        <path d="M200 175 L200 500" stroke="#ffc83d" stroke-width="3" stroke-dasharray="6 6" class="rope" />
+        <g class="climber">
+          <circle cx="200" cy="300" r="10" fill="#e4572e" />
+          <rect x="192" y="310" width="16" height="26" rx="6" fill="#e4572e" />
+          <path d="M192 336 L184 352 M208 336 L216 352" stroke="#e4572e" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <g fill="#0c3f41">
+          <path d="M40 200 l14 -40 l14 40 Z" />
+          <path d="M70 205 l18 -52 l18 52 Z" />
+          <path d="M300 202 l16 -46 l16 46 Z" />
+          <path d="M330 206 l20 -58 l20 58 Z" />
+        </g>
+      </g>
+    )
+  }
+  {
+    arte === 'cueva' && (
+      <g>
+        <rect width="400" height="500" fill="#432a20" />
+        <path d="M0 0 H400 V500 H0 Z" fill="#6b3f26" />
+        <path d="M60 500 L60 260 Q200 40 340 260 L340 500 Z" fill="#041617" />
+        <g fill="#6b3f26">
+          <path d="M120 170 l10 40 l10 -40 Z" />
+          <path d="M170 120 l8 50 l8 -50 Z" />
+          <path d="M220 118 l9 36 l9 -36 Z" />
+          <path d="M268 160 l8 44 l8 -44 Z" />
+        </g>
+        <path d="M208 372 L96 292 L96 372 Z" fill="#ffc83d" opacity=".2" class="glow" />
+        <path d="M204 372 L300 282 L308 366 Z" fill="#ffc83d" opacity=".14" class="glow" />
+        <circle cx="206" cy="374" r="13" fill="#e4572e" />
+        <circle cx="206" cy="372" r="5" fill="#eff5f1" />
+        <rect x="194" y="388" width="24" height="40" rx="9" fill="#12a39a" />
+        <path d="M200 428 L194 460 M212 428 L220 460" stroke="#12a39a" stroke-width="8" stroke-linecap="round" />
+        <path d="M0 470 Q200 455 400 470 V500 H0 Z" fill="#12a39a" opacity=".7" />
+        <g class="bats" fill="#eff5f1">
+          <g transform="translate(150 220)"><path class="bat" d="M0 0 q6 -8 12 0 q6 -8 12 0 q-6 -2 -12 4 q-6 -6 -12 -4 Z" /></g>
+          <g transform="translate(230 250)"><path class="bat bat--2" d="M0 0 q6 -8 12 0 q6 -8 12 0 q-6 -2 -12 4 q-6 -6 -12 -4 Z" /></g>
+          <g transform="translate(190 290)"><path class="bat bat--3" d="M0 0 q6 -8 12 0 q6 -8 12 0 q-6 -2 -12 4 q-6 -6 -12 -4 Z" /></g>
+        </g>
+        <g fill="#ffc83d" opacity=".55">
+          <path d="M100 330 l6 -10 l6 10 Z" />
+          <path d="M112 342 h12 v6 h-12 Z" />
+          <circle cx="292" cy="320" r="5" />
+          <path d="M282 332 h20 l-10 14 Z" />
+        </g>
+      </g>
+    )
+  }
+  {
+    arte === 'atlahuitzia' && (
+      <g>
+        <rect width="400" height="500" fill="#ffd2a6" />
+        <circle cx="300" cy="90" r="36" fill="#eff5f1" />
+        <path d="M0 60 L120 40 L150 60 L150 380 L0 400 Z" fill="#7a3b1f" />
+        <path d="M400 70 L260 50 L235 70 L235 380 L400 400 Z" fill="#8f4a26" />
+        <rect x="150" y="58" width="85" height="340" fill="#dff3ee" />
+        <g class="fall" stroke="#12a39a" stroke-width="4" stroke-linecap="round">
+          <path d="M165 60 V400" />
+          <path d="M185 60 V400" />
+          <path d="M205 60 V400" />
+          <path d="M222 60 V400" />
+        </g>
+        <path d="M0 380 Q200 350 400 380 V500 H0 Z" fill="#12a39a" />
+        <g class="splash" fill="#eff5f1">
+          <ellipse cx="192" cy="384" rx="70" ry="12" />
+        </g>
+        <path d="M0 420 Q60 400 110 430 L90 500 H0 Z" fill="#2b1a17" />
+        <path d="M400 430 Q330 410 290 440 L310 500 H400 Z" fill="#2b1a17" />
+        <g fill="#155c3d">
+          <circle cx="40" cy="60" r="40" />
+          <circle cx="100" cy="40" r="34" />
+          <circle cx="360" cy="70" r="44" />
+          <circle cx="300" cy="50" r="28" />
+        </g>
+      </g>
+    )
+  }
+  {
+    arte === 'gachupin' && (
+      <g>
+        <rect width="400" height="500" fill="#ffc83d" />
+        <circle cx="96" cy="58" r="26" fill="#eff5f1" />
+        <path d="M0 96 L70 60 L130 88 L190 58 L262 92 L330 56 L400 88 V500 H0 Z" fill="#155c3d" />
+        <path d="M0 128 H150 L162 190 L146 270 L166 350 L150 430 L120 500 H0 Z" fill="#432a20" />
+        <path d="M400 128 H250 L238 180 L256 260 L236 340 L252 420 L286 500 H400 Z" fill="#2b1a17" />
+        <path d="M150 128 H250 L238 180 L256 260 L236 340 L252 420 L286 500 H120 L150 430 L166 350 L146 270 L162 190 Z" fill="#041617" />
+        <g stroke="#e4572e" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none">
+          <path d="M20 190 Q70 180 120 196" />
+          <path d="M10 290 Q70 276 116 292" />
+          <path d="M24 392 Q80 380 124 398" />
+          <path d="M280 210 Q330 196 388 212" />
+          <path d="M286 312 Q340 300 390 316" />
+          <path d="M282 410 Q336 398 392 414" />
+        </g>
+        <g fill="#0c3f41">
+          <path d="M40 128 l16 -48 l16 48 Z" />
+          <path d="M84 128 l13 -38 l13 38 Z" />
+          <path d="M292 128 l14 -42 l14 42 Z" />
+          <path d="M334 128 l18 -54 l18 54 Z" />
+        </g>
+        <path d="M200 112 V500" stroke="#eff5f1" stroke-width="3" stroke-dasharray="6 6" class="rope" />
+        <path d="M186 112 H214" stroke="#e4572e" stroke-width="7" stroke-linecap="round" />
+        <g class="climber climber--deep">
+          <path d="M200 262 L160 372 L240 372 Z" fill="#ffc83d" opacity=".22" />
+          <circle cx="200" cy="250" r="10" fill="#e4572e" />
+          <circle cx="200" cy="256" r="4" fill="#eff5f1" />
+          <rect x="192" y="262" width="16" height="26" rx="6" fill="#12a39a" />
+          <path d="M192 288 L184 304 M208 288 L216 304" stroke="#12a39a" stroke-width="5" stroke-linecap="round" />
+        </g>
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .art {
+    width: 100%;
+    height: 100%;
+  }
+  .ripples path {
+    stroke-dasharray: 30 18;
+    animation: flow 2.6s linear infinite;
+  }
+  .ripples path:nth-child(2n) {
+    animation-direction: reverse;
+    animation-duration: 3.4s;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -96;
+    }
+  }
+  .boat {
+    animation: bob 3.2s var(--ease) infinite alternate;
+  }
+  @keyframes bob {
+    from {
+      transform: translate(-10px, 0) rotate(-1deg);
+    }
+    to {
+      transform: translate(14px, 4px) rotate(1.5deg);
+    }
+  }
+  .climber {
+    animation: descend 5s var(--ease) infinite alternate;
+  }
+  @keyframes descend {
+    from {
+      transform: translateY(-60px);
+    }
+    to {
+      transform: translateY(90px);
+    }
+  }
+  .rope {
+    animation: flow 4s linear infinite;
+  }
+  .glow {
+    animation: pulse 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    to {
+      opacity: 0.32;
+    }
+  }
+  .bat {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: flap 0.3s ease-in-out infinite alternate, fly 6s linear infinite;
+  }
+  .bat--2 {
+    animation-delay: 0.1s, -2s;
+  }
+  .bat--3 {
+    animation-delay: 0.2s, -4s;
+  }
+  @keyframes flap {
+    to {
+      scale: 1 0.5;
+    }
+  }
+  @keyframes fly {
+    0% {
+      translate: 0 0;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      translate: 120px -260px;
+      opacity: 0;
+    }
+  }
+  .fall path {
+    stroke-dasharray: 40 22;
+    animation: fall 1.2s linear infinite;
+  }
+  .fall path:nth-child(2n) {
+    animation-duration: 0.9s;
+  }
+  @keyframes fall {
+    to {
+      stroke-dashoffset: -124;
+    }
+  }
+  .splash {
+    transform-origin: 192px 384px;
+    animation: pulse2 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes pulse2 {
+    to {
+      transform: scale(1.15, 1.3);
+    }
+  }
+  .climber--deep {
+    animation-name: descend-deep;
+    animation-duration: 8s;
+  }
+  @keyframes descend-deep {
+    from {
+      transform: translateY(-100px);
+    }
+    to {
+      transform: translateY(110px);
+    }
+  }
+</style>

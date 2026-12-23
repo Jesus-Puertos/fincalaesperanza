@@ -1,0 +1,52 @@
+---
+import { pagos, rutas } from '../data/site';
+---
+
+<ol class="pagos">
+  {pagos.map((p) => <li><strong>{p.pct} %</strong><div><b>{p.titulo}</b><span>{p.cuando}</span></div></li>)}
+</ol>
+<p class="nota">El anticipo no se devuelve si cancelas tú, pero puedes cambiar la fecha. <a href={`${rutas.aviso}#terminos`}>Lee las condiciones completas</a>.</p>
+
+<style>
+  .pagos {
+    list-style: none;
+    margin: var(--s-400) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--s-75);
+  }
+  li {
+    padding: var(--s-300);
+    border-radius: 16px;
+    background: var(--rocio);
+    color: var(--tinta);
+  }
+  li:first-child {
+    background: var(--sol);
+  }
+  strong {
+    display: block;
+    font-family: var(--f-display);
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+  b,
+  span {
+    display: block;
+  }
+  .nota {
+    margin-top: var(--s-200);
+    font-size: 0.9375rem;
+  }
+  @media (max-width: 700px) {
+    .pagos {
+      grid-template-columns: 1fr;
+    }
+    li {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      align-items: center;
+    }
+  }
+</style>

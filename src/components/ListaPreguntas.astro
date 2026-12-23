@@ -1,0 +1,105 @@
+---
+import type { Pregunta } from '../data/site';
+interface Props {
+  items: Pregunta[];
+  /** Nivel del título de cada pregunta según dónde se use */
+  nivel?: 'h3' | 'h4';
+}
+const { items, nivel: Titulo = 'h3' } = Astro.props;
+---
+
+<div class="lista">
+  {
+    items.map((f) => (
+      <details class="qa">
+        <summary>
+          <Titulo class="q">{f.q}</Titulo>
+          <span class="plus" aria-hidden="true">
+            <i />
+            <i />
+          </span>
+        </summary>
+        <div class="a">
+          <p>{f.a}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .lista {
+    display: grid;
+    gap: var(--s-75);
+    interpolate-size: allow-keywords;
+  }
+  .qa {
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px rgb(11 34 36 / 0.1);
+  }
+  summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--s-200);
+    align-items: center;
+    padding: var(--s-200) var(--s-300);
+    cursor: pointer;
+    border-radius: 16px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .q {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--tinta);
+  }
+  .plus {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--noche);
+    transition: background-color 0.4s var(--ease);
+  }
+  .plus i {
+    position: absolute;
+    left: 13px;
+    top: 19px;
+    width: 14px;
+    height: 2px;
+    background: var(--niebla);
+    border-radius: 2px;
+    transition: transform 0.4s var(--ease);
+  }
+  .plus i + i {
+    transform: rotate(90deg);
+  }
+  summary:hover .plus,
+  .qa[open] .plus {
+    background: var(--rosa);
+  }
+  .qa[open] .plus i + i {
+    transform: rotate(0deg);
+  }
+  .a {
+    padding: 0 var(--s-300) var(--s-300);
+    max-width: 72ch;
+    line-height: 1.75rem;
+    color: #2f4a4a;
+  }
+  .qa::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.5s var(--ease),
+      content-visibility 0.5s allow-discrete;
+  }
+  .qa[open]::details-content {
+    block-size: auto;
+  }
+</style>

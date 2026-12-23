@@ -1,0 +1,169 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import CabanaArt from '../../components/CabanaArt.astro';
+import Pagos from '../../components/Pagos.astro';
+import Icon from '../../components/Icon.astro';
+import { crearSchema } from '../../data/schema';
+import { amenidades, cabanas, estancia, faqCabana, pesos, porPersona, rutas, tours, type Cabana } from '../../data/site';
+
+export function getStaticPaths() {
+  return cabanas.map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+interface Props {
+  c: Cabana;
+}
+const { c } = Astro.props;
+const otra = cabanas.find((x) => x.id !== c.id)!;
+const sd = crearSchema(Astro.site!.toString());
+---
+
+<Pagina
+  title={`Cabaña ${c.nombre} en Zongolica, para ${c.personas} personas`}
+  description={`Cabaña junto al río en Zongolica para ${c.personas} personas: ${pesos(c.precio)} por noche con alberca, pozas, Wi-Fi y agua caliente. Mascotas bienvenidas.`}
+  image={`/og/cabana-${c.id}.jpg`}
+  imageAlt={`Ilustración de la cabaña ${c.nombre}`}
+  md={`/cabanas/${c.id}.md`}
+  migas={[{ nombre: 'Cabañas', href: rutas.cabanas }, { nombre: c.nombre, href: rutas.cabana(c.id) }]}
+  faqs={faqCabana(c)}
+  extraSchema={[sd.cabana(c)]}
+  h1={`Cabaña ${c.nombre}`}
+  intro={`${c.nombre} es una cabaña junto al río en Puente Porras, Zongolica, para ${c.personas} personas. Cuesta ${pesos(c.precio)} por noche completa. ${c.texto}`}
+  tituloFaq={`Dudas sobre ${c.nombre}`}
+  mensaje={`Hola, quiero reservar la cabaña ${c.nombre}. ¿Está disponible estas fechas?: `}
+  cierre="Dinos qué fecha te gusta."
+>
+  <dl class="datos" slot="datos">
+    <div><dt>Por noche</dt><dd>{pesos(c.precio)}</dd></div>
+    <div><dt>Capacidad</dt><dd>{c.personas} personas</dd></div>
+    <div><dt>Por persona, llena</dt><dd>unos {porPersona(c)}</dd></div>
+  </dl>
+  <div class="dibujo" slot="lado"><CabanaArt arte={c.arte} /></div>
+
+  <section aria-labelledby="dentro">
+    <h2 id="dentro">Cómo es por dentro</h2>
+    <ul class="esp">
+      {c.espacios.map((e) => <li><Icon name={e.icon} size={28} /><h3>{e.titulo}</h3><p>{e.texto}</p></li>)}
+    </ul>
+    <p class="extra">{c.extra}</p>
+  </section>
+
+  <section aria-labelledby="incluye">
+    <h2 id="incluye">Lo que ya está pagado</h2>
+    <div class="dos">
+      <div><h3>En la cabaña</h3><ul class="puntos">{amenidades.cabana.map((a) => <li>{a}</li>)}</ul></div>
+      <div><h3>En la finca</h3><ul class="puntos">{amenidades.finca.map((a) => <li>{a}</li>)}</ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="llegada">
+    <h2 id="llegada">Entrada, salida y mascotas</h2>
+    <dl class="reglas">{estancia.map((e) => <div><dt>{e.titulo}</dt><dd>{e.texto}</dd></div>)}</dl>
+  </section>
+
+  <section aria-labelledby="pago">
+    <h2 id="pago">Cómo se aparta</h2>
+    <Pagos />
+  </section>
+
+  <section aria-labelledby="mas">
+    <h2 id="mas">Completa el viaje</h2>
+    <p class="lead">
+      ¿Son {otra.personas > c.personas ? 'más' : 'menos'}? Mira <a href={rutas.cabana(otra.id)}>{otra.nombre}</a>, para {otra.personas} personas.
+      Puedes sumar el <a href={rutas.tour(tours[0].slug)}>tour al Boquerón y Río Tonto</a>, <a href={rutas.tours}>comparar los cinco tours</a> o
+      revisar <a href={rutas.llegar}>cómo llegar</a>.
+    </p>
+  </section>
+</Pagina>
+
+<style>
+  .datos {
+    margin: var(--s-500) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-300) var(--s-600);
+  }
+  .datos dt {
+    font-size: 0.875rem;
+    color: var(--bruma);
+  }
+  .datos dd {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+    font-weight: 700;
+  }
+  .dibujo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-height: 560px;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .dibujo :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .esp {
+    margin-top: var(--s-400);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-400);
+  }
+  .esp :global(svg) {
+    color: var(--rosa);
+    margin-bottom: var(--s-100);
+  }
+  .esp p {
+    margin-top: var(--s-50);
+  }
+  .extra {
+    margin-top: var(--s-400);
+    padding: var(--s-300);
+    border-radius: 16px;
+    background: rgb(255 200 61 / 0.35);
+    color: var(--tinta);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+  .dos {
+    margin-top: var(--s-400);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-400) var(--s-800);
+  }
+  .puntos {
+    margin-top: var(--s-200);
+  }
+  .puntos li {
+    padding-block: var(--s-100);
+    border-bottom: 1px solid rgb(11 34 36 / 0.12);
+  }
+  .reglas {
+    margin: var(--s-400) 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-300);
+  }
+  .reglas dt {
+    font-weight: 700;
+    color: var(--tinta);
+  }
+  .reglas dd {
+    margin: var(--s-50) 0 0;
+  }
+  @media (max-width: 860px) {
+    .esp,
+    .dos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .reglas {
+      grid-template-columns: 1fr 1fr;
+    }
+    .dibujo {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

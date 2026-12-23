@@ -1,0 +1,61 @@
+---
+import { lema } from '../data/site';
+const lineas = ['No venimos a enseñarte la sierra.', 'Venimos a que la sientas en el cuerpo.'];
+let n = 0;
+---
+
+<section class="tagline" aria-label="Nuestra promesa">
+  <div class="wrap">
+    <p class="text" data-words>
+      {
+        lineas.map((l) => (
+          <span class="line">
+            {l.split(' ').map((w) => (
+              <span class="w" style={`--n:${n++}`}>
+                {w}{' '}
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </p>
+    <p class="firma">{lema}</p>
+  </div>
+</section>
+
+<style>
+  .tagline {
+    background: var(--sol);
+    color: var(--tinta);
+    padding-block: calc(var(--s-900) * 1.5) calc(var(--s-900) * 1.25);
+    overflow: clip;
+  }
+  .text {
+    margin: 0;
+    max-width: 1000px;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 5.4vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .line {
+    display: block;
+  }
+  .line + .line {
+    color: var(--rosa-2);
+  }
+  .w {
+    opacity: 0.22;
+    transition: opacity 0.9s var(--ease);
+  }
+  .w.on {
+    opacity: 1;
+  }
+  .firma {
+    margin: var(--s-500) 0 0;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+  }
+</style>

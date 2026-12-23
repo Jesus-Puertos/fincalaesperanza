@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Manifiesto from '../components/Manifiesto.astro';
+import Llegar from '../components/Llegar.astro';
+import Tours from '../components/Tours.astro';
+import Tagline from '../components/Tagline.astro';
+import Finca from '../components/Finca.astro';
+import Cabanas from '../components/Cabanas.astro';
+import DiaFinca from '../components/DiaFinca.astro';
+import Planificador from '../components/Planificador.astro';
+import Sabores from '../components/Sabores.astro';
+import Historia from '../components/Historia.astro';
+import Reconocimiento from '../components/Reconocimiento.astro';
+import Faq from '../components/Faq.astro';
+import Contacto from '../components/Contacto.astro';
+import { faq } from '../data/site';
+---
+
+<Base md="/llms-full.txt" faqs={faq.filter((f) => f.portada)}>
+  <Hero />
+  <Manifiesto />
+  <Llegar />
+  <Tours />
+  <Tagline />
+  <Finca />
+  <Cabanas />
+  <DiaFinca />
+  <Planificador />
+  <Sabores />
+  <Historia />
+  <Reconocimiento />
+  <Faq />
+  <Contacto />
+</Base>

@@ -1,0 +1,210 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { lema } from '../data/site';
+import fachada from '../assets/fotos/fachada.jpg';
+
+const valores = [
+  ['Hospitalidad', 'Recibir a cada visitante con calidez, respeto y atención cercana.'],
+  ['Seguridad', 'Priorizar el bienestar de los visitantes con personal capacitado y prácticas responsables.'],
+  ['Respeto por la naturaleza', 'Promover el cuidado de los ecosistemas y el uso responsable de los recursos.'],
+  ['Identidad y tradición', 'Honrar nuestras raíces familiares y la riqueza cultural de la región.'],
+  ['Responsabilidad y honestidad', 'Actuar con transparencia y compromiso en nuestros servicios.'],
+  ['Colaboración', 'Impulsar el trabajo conjunto con las comunidades y prestadores locales.'],
+];
+---
+
+<Base
+  title="Nuestra historia: de Hacienda de Puente Porras a la finca"
+  image="/og/historia.jpg"
+  imageAlt="Fachada de Finca La Esperanza"
+  tipo="AboutPage"
+  migas={[{ nombre: 'Nuestra historia', href: '/nuestra-historia/' }]}
+  description="De la Hacienda de Puente Porras a un proyecto familiar de cabañas y turismo de aventura en la Sierra de Zongolica, Veracruz: historia, misión y valores."
+>
+  <article>
+    <header class="top">
+      <div class="wrap">
+        <h1>De hacienda familiar a campamento base en la sierra.</h1>
+      </div>
+    </header>
+    <div class="cuerpo">
+      <div class="wrap dos">
+        <figure>
+          <Image src={fachada} alt="Fachada de piedra de Finca La Esperanza con su logotipo pintado" widths={[480, 900]} sizes="(max-width: 960px) 92vw, 460px" loading="eager" />
+        </figure>
+        <div class="txt">
+          <p>
+            Enclavada entre las montañas de la Sierra de Zongolica, Finca La Esperanza tiene sus raíces en la antigua
+            Hacienda de Puente Porras, propiedad de don Abundio Zavaleta Cuevas y su esposa, doña Esperanza Martínez
+            Guzmán.
+          </p>
+          <p>
+            Durante generaciones, estas tierras fueron parte del patrimonio familiar: un espacio dedicado al trabajo del
+            campo, al cultivo y a la convivencia.
+          </p>
+          <p>
+            Tras la partida de sus propietarios, la hacienda pasó a sus hijos, quienes recibieron distintas fracciones
+            de los terrenos y del antiguo casco, y conservaron así el legado de sus padres.
+          </p>
+          <p>
+            Con los años, las nuevas generaciones asumieron el compromiso de cuidar ese patrimonio y darle una nueva
+            vida. Así nació un proyecto familiar que empezó ofreciendo recorridos de naturaleza y aventura por las
+            montañas, cuevas, ríos y cascadas de la región.
+          </p>
+          <p>
+            Después vimos que hacía falta un lugar donde los visitantes pudieran descansar en contacto directo con la
+            naturaleza. Entonces comenzamos a construir las primeras cabañas y áreas recreativas: lo que hoy es Finca La
+            Esperanza.
+          </p>
+          <p>
+            Seguimos creciendo, comprometidos con la conservación del entorno, la cultura de la sierra y el desarrollo
+            turístico de la región. Nuestro sueño es ser un centro ecoturístico que conserve su esencia familiar.
+          </p>
+          <p class="lema">{lema}</p>
+        </div>
+      </div>
+    </div>
+    <div class="prop">
+      <div class="wrap">
+        <div class="mv">
+          <section>
+            <h2>Misión</h2>
+            <p>
+              Brindar experiencias de hospedaje, naturaleza y aventura que conecten a nuestros visitantes con la riqueza
+              natural y cultural de la Sierra de Zongolica, mediante un servicio cálido, responsable y seguro,
+              preservando nuestro legado familiar y contribuyendo al desarrollo de la región.
+            </p>
+          </section>
+          <section>
+            <h2>Visión</h2>
+            <p>
+              Consolidarnos como un centro ecoturístico de referencia en la Sierra de Zongolica, reconocido por la
+              calidad de sus servicios, la seguridad de sus actividades, el respeto al medio ambiente y la autenticidad
+              de sus experiencias, creciendo de manera sostenible sin perder nuestra esencia familiar.
+            </p>
+          </section>
+        </div>
+        <h2>Valores</h2>
+        <dl>{valores.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <a class="btn" href="/cabanas/">
+          Ven a conocerla
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .top {
+    background: var(--tinta);
+    color: var(--niebla);
+    padding-block: calc(var(--s-900) * 2) var(--s-900);
+  }
+  h1 {
+    max-width: 15ch;
+    font-size: clamp(2.75rem, 7.4vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .cuerpo {
+    background: var(--niebla);
+    color: #284443;
+    padding-block: var(--s-900);
+  }
+  .dos {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: var(--s-800);
+    align-items: start;
+  }
+  figure {
+    margin: calc(var(--s-900) * -1.5) 0 0;
+    border-radius: 24px;
+    overflow: hidden;
+    rotate: -2deg;
+    box-shadow: 0 32px 64px rgb(11 34 36 / 0.3);
+  }
+  figure img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .txt {
+    display: grid;
+    gap: var(--s-300);
+    max-width: 62ch;
+    font-size: 1.125rem;
+    line-height: 1.85rem;
+  }
+  .txt p:first-child {
+    font-family: var(--f-display);
+    font-size: 1.625rem;
+    line-height: 2.25rem;
+    color: var(--tinta);
+  }
+  .lema {
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    line-height: 2rem;
+    color: var(--rosa-2);
+  }
+  .prop {
+    background: var(--noche);
+    color: var(--niebla);
+    padding-block: var(--s-900);
+  }
+  .mv {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-500) var(--s-800);
+    margin-bottom: var(--s-700);
+  }
+  h2 {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+  }
+  .mv p {
+    margin-top: var(--s-200);
+    max-width: 58ch;
+    line-height: 1.75rem;
+    color: rgb(239 245 241 / 0.86);
+  }
+  dl {
+    margin: var(--s-300) 0 var(--s-600);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-400);
+  }
+  dt {
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    color: var(--sol);
+  }
+  dd {
+    margin: var(--s-50) 0 0;
+    color: rgb(239 245 241 / 0.86);
+  }
+  @media (max-width: 960px) {
+    .dos,
+    .mv {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-500);
+    }
+    figure {
+      max-width: 420px;
+    }
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

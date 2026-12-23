@@ -1,0 +1,253 @@
+---
+import { Image } from 'astro:assets';
+import Pagina from '../../layouts/Pagina.astro';
+import CabanaArt from '../../components/CabanaArt.astro';
+import Icon from '../../components/Icon.astro';
+import { crearSchema } from '../../data/schema';
+import { amenidades, cabanas, camping, contacto, dia, estancia, faq, pesos, porPersona, rutas } from '../../data/site';
+import habitacion from '../../assets/fotos/habitacion.jpg';
+import terraza from '../../assets/fotos/terraza.jpg';
+import hamaca from '../../assets/fotos/hamaca.jpg';
+import salon from '../../assets/fotos/salon-bambu.jpg';
+
+const sd = crearSchema(Astro.site!.toString());
+const [luna, bosque] = cabanas;
+const filas = [
+  ['Precio por noche', ...cabanas.map((c) => pesos(c.precio))],
+  ['Capacidad', ...cabanas.map((c) => `${c.personas} personas`)],
+  ['Por persona, si se llena', ...cabanas.map((c) => `Unos ${porPersona(c)}`)],
+  ['Camas', '1 king size y 1 individual', '6 matrimoniales en 4 recámaras'],
+  ['Baño', 'Completo y privado', '2 completos y 1 medio baño'],
+  ['Va incluido', 'Recorrido de 120 m por la Cueva de Chicomeatl', 'Cuatro recámaras en dos plantas'],
+];
+const fotos = [
+  { src: habitacion, alt: 'Habitación con camas de madera, cobijas y muros de ladrillo y tablón' },
+  { src: terraza, alt: 'Terraza techada con hamaca de colores frente a la selva' },
+  { src: salon, alt: 'Salón con muros de bambú, focos colgantes y puerta abierta al jardín' },
+];
+---
+
+<Pagina
+  title="Cabañas en Zongolica junto al río: precios y capacidad"
+  description={`Dos cabañas junto al río en Zongolica, Veracruz: para ${luna.personas} personas (${pesos(luna.precio)}) y para ${bosque.personas} (${pesos(bosque.precio)}) por noche. Alberca, pozas, Wi-Fi y mascotas bienvenidas.`}
+  image="/og/cabanas.jpg"
+  imageAlt="Cabañas junto al río en Zongolica, Finca La Esperanza"
+  md="/cabanas.md"
+  tipo="CollectionPage"
+  migas={[{ nombre: 'Cabañas', href: rutas.cabanas }]}
+  faqs={faq.filter((f) => f.grupo === 'hospedaje')}
+  extraSchema={cabanas.map(sd.cabana)}
+  h1="Cabañas en Zongolica, a la orilla del río"
+  intro={`Finca La Esperanza tiene dos cabañas en Puente Porras, a unos 12 km del centro de Zongolica. ${luna.nombre} es para ${luna.personas} personas y cuesta ${pesos(luna.precio)} por noche; ${bosque.nombre} es para ${bosque.personas} y cuesta ${pesos(bosque.precio)}. Rentas la cabaña completa y la alberca, las pozas y los asadores van incluidos.`}
+  mensaje="Hola, quiero hospedarme en una cabaña. ¿Qué fechas tienen disponibles?"
+  cierre="¿Qué noche te quedas?"
+>
+  <Image slot="lado" class="portada" src={hamaca} alt="Huésped descansando en una hamaca de colores bajo el techo de madera" widths={[480, 800]} sizes="(max-width: 960px) 92vw, 420px" loading="eager" />
+
+  <section aria-labelledby="elige">
+    <h2 id="elige">Elige tu cabaña</h2>
+    <ul class="par">
+      {
+        cabanas.map((c) => (
+          <li>
+            <a href={rutas.cabana(c.id)}>
+              <span class="dibujo"><CabanaArt arte={c.arte} /></span>
+              <span class="tx">
+                <strong>{c.nombre}</strong>
+                <span>{c.para}, hasta {c.personas} personas</span>
+                <span class="p">{pesos(c.precio)} <small>por noche</small></span>
+                <span class="ir">Ver la cabaña <Icon name="arrow-right" size={18} /></span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="compara">
+    <h2 id="compara">Una junto a la otra</h2>
+    <table>
+      <thead>
+        <tr><td></td>{cabanas.map((c) => <th scope="col">{c.nombre}</th>)}</tr>
+      </thead>
+      <tbody>{filas.map(([t, ...xs]) => <tr><th scope="row">{t}</th>{xs.map((x) => <td>{x}</td>)}</tr>)}</tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="incluye">
+    <h2 id="incluye">Qué incluye la noche</h2>
+    <div class="dos">
+      <div><h3>En la cabaña</h3><ul class="puntos">{amenidades.cabana.map((a) => <li>{a}</li>)}</ul></div>
+      <div><h3>En la finca</h3><ul class="puntos">{amenidades.finca.map((a) => <li>{a}</li>)}</ul></div>
+    </div>
+    <ul class="fotos">
+      {fotos.map((f) => <li><Image src={f.src} alt={f.alt} widths={[400, 720]} sizes="(max-width: 760px) 80vw, 400px" /></li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="reglas">
+    <h2 id="reglas">Antes de llegar</h2>
+    <dl class="reglas">{estancia.map((e) => <div><dt><Icon name={e.icon} size={24} />{e.titulo}</dt><dd>{e.texto}</dd></div>)}</dl>
+    <p class="lead">
+      ¿Prefieres tienda de campaña o solo pasar el día? El camping cuesta {pesos(camping)} por persona y el acceso de día {pesos(dia.adulto)} por
+      adulto y {pesos(dia.nino)} por niño. Revisa también <a href={rutas.llegar}>cómo llegar a la finca</a> o{' '}
+      <a href={contacto.mapa} target="_blank" rel="noopener">ábrela en Google Maps</a>.
+    </p>
+  </section>
+</Pagina>
+
+<style>
+  .par {
+    margin-top: var(--s-400);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-400);
+  }
+  .par a {
+    display: grid;
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--rocio);
+  }
+  .par li:nth-child(2) a {
+    background: var(--selva);
+    color: var(--niebla);
+  }
+  .dibujo {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .dibujo :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.9s var(--ease);
+  }
+  .par a:hover .dibujo :global(svg) {
+    transform: scale(1.03);
+  }
+  .tx {
+    display: grid;
+    gap: var(--s-75);
+    padding: var(--s-400);
+  }
+  .tx strong {
+    font-family: var(--f-display);
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+  .p {
+    font-family: var(--f-display);
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 700;
+    color: var(--rosa-2);
+  }
+  li:nth-child(2) .p {
+    color: var(--sol);
+  }
+  .p small {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .ir {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    font-weight: 700;
+  }
+  table {
+    margin-top: var(--s-400);
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    table-layout: fixed;
+  }
+  th,
+  td {
+    padding: var(--s-200) var(--s-200) var(--s-200) 0;
+    vertical-align: top;
+    border-bottom: 1px solid rgb(11 34 36 / 0.16);
+  }
+  thead th {
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    color: var(--tinta);
+  }
+  tbody th {
+    font-weight: 600;
+    color: var(--tinta);
+  }
+  .dos {
+    margin-top: var(--s-400);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-400) var(--s-800);
+  }
+  .puntos {
+    margin-top: var(--s-200);
+  }
+  .puntos li {
+    padding-block: var(--s-100);
+    border-bottom: 1px solid rgb(11 34 36 / 0.12);
+  }
+  .fotos {
+    margin-top: var(--s-500);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--s-200);
+  }
+  .fotos :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  .reglas {
+    margin: var(--s-400) 0 var(--s-400);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-300);
+  }
+  dt {
+    display: flex;
+    align-items: center;
+    gap: var(--s-75);
+    font-weight: 700;
+    color: var(--tinta);
+  }
+  dt :global(svg) {
+    color: var(--rosa);
+  }
+  dd {
+    margin: var(--s-75) 0 0;
+  }
+  @media (max-width: 860px) {
+    .par,
+    .dos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .reglas {
+      grid-template-columns: 1fr 1fr;
+    }
+    .fotos {
+      display: flex;
+      overflow: auto hidden;
+      scroll-snap-type: x proximity;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+    }
+    .fotos li {
+      flex: 0 0 80%;
+      scroll-snap-align: center;
+    }
+    .tx {
+      padding: var(--s-300);
+    }
+  }
+</style>

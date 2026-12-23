@@ -1,0 +1,409 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import TourArt from '../../components/TourArt.astro';
+import Cotizador from '../../islas/Cotizador';
+import { colores } from '../../data/arte';
+import ListaPreguntas from '../../components/ListaPreguntas.astro';
+import { crearSchema } from '../../data/schema';
+import { MIN_PERSONAS, VIGENCIA_TOURS, cabanas, certificacion, contacto, faqTour, pesos, rutas, tours, type Tour } from '../../data/site';
+
+export function getStaticPaths() {
+  return tours.map((tour, i) => ({ params: { slug: tour.slug }, props: { tour, i } }));
+}
+interface Props {
+  tour: Tour;
+  i: number;
+}
+const { tour: t, i } = Astro.props;
+const otras = tours.filter((x) => x.id !== t.id);
+const nombreLargo = t.alias ? `${t.nombre} (${t.alias})` : t.nombre;
+
+const preguntas = faqTour(t);
+const sd = crearSchema(Astro.site!.toString());
+---
+
+<Base
+  title={`Tour ${t.nombre} en Zongolica: precio y horario`}
+  description={`${t.tipo} en Zongolica, Veracruz. ${pesos(t.precio)} por persona, desde ${t.edadMin} años, ${t.duracion}. Incluye transporte, guía certificado y equipo.`}
+  image={`/og/tour-${t.slug}.jpg`}
+  imageAlt={`Tour ${t.nombre} en Zongolica`}
+  md={`/tours/${t.slug}.md`}
+  migas={[{ nombre: 'Tours', href: rutas.tours }, { nombre: t.nombre, href: rutas.tour(t.slug) }]}
+  faqs={preguntas}
+  extraSchema={[sd.tour(t)]}
+>
+  <article style={`--accent:${colores[t.color]}`}>
+    <header class="top">
+      <div class="wrap top__in">
+        <div class="copy">
+          <nav class="miga mono" aria-label="Ruta de navegación">
+            <a href="/">Inicio</a><span aria-hidden="true">/</span><a href={rutas.tours}>Tours</a>
+          </nav>
+          <p class="tipo mono">{t.tipo}</p>
+          <h1>{t.nombre}</h1>
+          {t.alias && <p class="alias">También conocida como {t.alias}</p>}
+          <p class="frase">{t.frase}</p>
+          <dl class="datos">
+            <div><dt>Precio</dt><dd>{t.opciones.length > 1 && <small>desde </small>}{pesos(t.precio)}</dd></div>
+            <div><dt>Edad mínima</dt><dd>{t.edadMin} años</dd></div>
+            <div><dt>Duración</dt><dd>{t.duracion}</dd></div>
+            <div><dt>Grupo</dt><dd>desde {MIN_PERSONAS}</dd></div>
+          </dl>
+        </div>
+        <div class="poster">
+          <TourArt arte={t.arte} />
+          <div class="dato"><strong>{t.dato.valor}</strong><span>{t.dato.unidad}</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="cuerpo">
+      <div class="wrap cuerpo__in">
+        <div class="info">
+          <section aria-labelledby="dia">
+            <h2 id="dia">Así va el día</h2>
+            <ol class="linea">
+              <li class="hora"><span class="mono">{t.salida}</span><p>Salida desde el centro de Zongolica</p></li>
+              {t.actividades.map((a) => <li><p>{a}</p></li>)}
+              <li class="hora"><span class="mono">{t.regreso}</span><p>Regreso al centro de Zongolica</p></li>
+            </ol>
+            <p class="chico">Los horarios son aproximados. Te confirmamos el punto de encuentro al reservar.</p>
+          </section>
+
+          <section aria-labelledby="incluye">
+            <h2 id="incluye">Ya viene incluido</h2>
+            <ul class="incluye">
+              {t.incluye.map((x) => <li><Icon name="check" size={20} />{x}</li>)}
+            </ul>
+          </section>
+
+          {t.nota && <p class="nota">{t.nota}</p>}
+
+          <section aria-labelledby="guias">
+            <h2 id="guias">Quién te cuida</h2>
+            <p>{certificacion}</p>
+            <p>
+              Antes de salir revisan el clima y el nivel de riesgo. La lluvia ligera no detiene la ruta; si no es
+              seguro, reprogramamos o te devolvemos tu dinero según las{' '}
+              <a href={`${rutas.aviso}#terminos`}>condiciones de reservación</a>.
+            </p>
+          </section>
+
+          <section aria-labelledby="preguntas">
+            <h2 id="preguntas">Preguntas sobre este tour</h2>
+            <div class="pregs"><ListaPreguntas items={preguntas} /></div>
+          </section>
+
+          <section aria-labelledby="noche">
+            <h2 id="noche">Haz noche cerca</h2>
+            <p>
+              Después de la ruta puedes dormir en <a href={rutas.cabanas}>nuestras cabañas junto al río</a>, desde {pesos(cabanas[0].precio)} la noche.
+              Mira también la <a href={rutas.guia}>guía de qué hacer en Zongolica</a> y <a href={rutas.llegar}>cómo llegar</a>.
+            </p>
+          </section>
+        </div>
+
+        <Cotizador
+          client:load
+          tour={t.nombre}
+          tel={contacto.telefonoIntl}
+          minimo={MIN_PERSONAS}
+          vigencia={VIGENCIA_TOURS}
+          opciones={t.opciones}
+        >
+          <Icon slot="menos" name="minus" size={18} />
+          <Icon slot="mas" name="plus" size={18} />
+          <Icon slot="whatsapp" name="whatsapp-logo" />
+        </Cotizador>
+      </div>
+    </div>
+
+    <section class="otras" aria-labelledby="otras-t">
+      <div class="wrap">
+        <h2 id="otras-t">Otras rutas</h2>
+        <ul>
+          {
+            otras.map((o) => (
+              <li style={`--accent:${colores[o.color]}`}>
+                <a href={rutas.tour(o.slug)}>
+                  <span class="mini"><TourArt arte={o.arte} /></span>
+                  <strong>{o.nombre}</strong>
+                  <span class="mono">{pesos(o.precio)} · desde {o.edadMin} años</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .top {
+    background: var(--tinta);
+    color: var(--niebla);
+    padding-block: calc(var(--s-900) + var(--s-500)) var(--s-800);
+  }
+  .top__in {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: var(--s-800);
+    align-items: center;
+  }
+  .miga {
+    display: flex;
+    gap: var(--s-75);
+    color: var(--bruma);
+  }
+  .miga a:hover {
+    color: var(--sol);
+  }
+  .tipo {
+    margin-top: var(--s-500);
+    color: var(--accent);
+  }
+  h1 {
+    margin-top: var(--s-100);
+    font-size: clamp(2.75rem, 6.4vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .alias {
+    margin-top: var(--s-200);
+    color: var(--bruma);
+  }
+  .frase {
+    margin-top: var(--s-300);
+    max-width: 32ch;
+    font-size: 1.375rem;
+    line-height: 2rem;
+    color: rgb(239 245 241 / 0.86);
+  }
+  .datos {
+    margin: var(--s-600) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-300) var(--s-600);
+  }
+  .datos dt {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--bruma);
+  }
+  .datos dd {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+    font-weight: 600;
+  }
+  .datos small {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .poster {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    overflow: hidden;
+    rotate: 2deg;
+    box-shadow: 0 40px 80px rgb(0 0 0 / 0.4);
+  }
+  .dato {
+    position: absolute;
+    left: var(--s-200);
+    bottom: var(--s-200);
+    display: grid;
+    padding: var(--s-100) var(--s-200);
+    border-radius: 16px;
+    background: rgb(8 41 43 / 0.82);
+  }
+  .dato strong {
+    font-family: var(--f-display);
+    font-size: 2rem;
+    line-height: 2.25rem;
+    color: var(--accent);
+  }
+  .dato span {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--bruma);
+  }
+
+  .cuerpo {
+    background: var(--niebla);
+    color: var(--tinta);
+    padding-block: var(--s-900);
+  }
+  .cuerpo__in {
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: var(--s-800);
+    align-items: start;
+  }
+  .info {
+    display: grid;
+    gap: var(--s-700);
+  }
+  .info h2,
+  .otras h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    color: var(--tinta);
+  }
+  .info p {
+    max-width: 62ch;
+    line-height: 1.75rem;
+    color: #2f4a4a;
+  }
+  .info section > p {
+    margin-top: var(--s-200);
+  }
+  .info p a {
+    color: var(--rosa-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .linea {
+    list-style: none;
+    margin: var(--s-400) 0 0;
+    padding: 0;
+  }
+  .linea li {
+    position: relative;
+    padding: 0 0 var(--s-300) var(--s-500);
+  }
+  .linea li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 9px;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--niebla);
+    box-shadow: inset 0 0 0 2px var(--selva);
+    z-index: 1;
+  }
+  .linea li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 14px;
+    bottom: -9px;
+    border-left: 2px dashed rgb(21 92 61 / 0.4);
+  }
+  .linea .hora::before {
+    background: var(--rosa);
+    box-shadow: none;
+    left: 1px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+  }
+  .linea li:last-child {
+    padding-bottom: 0;
+  }
+  .hora .mono {
+    color: var(--rosa-2);
+  }
+  .linea p {
+    font-size: 1.125rem;
+  }
+  .hora p {
+    font-weight: 700;
+    color: var(--tinta);
+  }
+  .chico {
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+    color: #3f5a58;
+  }
+  .incluye {
+    margin-top: var(--s-300);
+    display: grid;
+    gap: var(--s-100);
+  }
+  .incluye li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s-100);
+    align-items: start;
+    color: #284443;
+  }
+  .incluye :global(svg) {
+    margin-top: 2px;
+    color: var(--selva);
+  }
+  .info .nota {
+    padding: var(--s-300);
+    border-radius: 16px;
+    background: #e3efe9;
+  }
+
+  .pregs {
+    margin-top: var(--s-300);
+  }
+  .otras {
+    background: #e3efe9;
+    color: var(--tinta);
+    padding-block: var(--s-800) var(--s-900);
+  }
+  .otras ul {
+    margin-top: var(--s-400);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-300);
+  }
+  .otras a {
+    display: grid;
+    gap: var(--s-75);
+  }
+  .mini {
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .mini :global(svg) {
+    transition: transform 1.2s var(--ease);
+  }
+  .otras a:hover .mini :global(svg) {
+    transform: scale(1.06);
+  }
+  .otras strong {
+    margin-top: var(--s-75);
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    line-height: 1.625rem;
+    color: var(--tinta);
+  }
+  .otras .mono {
+    color: #3f5a58;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  @media (max-width: 960px) {
+    .top__in,
+    .cuerpo__in {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-600);
+    }
+    .poster {
+      max-width: 420px;
+      width: 100%;
+    }
+    .otras ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .datos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

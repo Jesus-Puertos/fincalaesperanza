@@ -1,0 +1,127 @@
+---
+import { getImage } from 'astro:assets';
+import Logo from './Logo.astro';
+import NombreGigante from '../islas/NombreGigante';
+import terraza from '../assets/fotos/terraza.jpg';
+import { cabanas, contacto, lema, llegada, rutas, tours } from '../data/site';
+const year = 2026;
+const fondo = await getImage({ src: terraza, width: 960, format: 'webp' });
+---
+
+<footer class="footer">
+  <div class="wrap top">
+    <div class="brand">
+      <Logo width={150} />
+      <p>{lema}</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <p class="mono">Explora</p>
+      <ul>
+        <li><a href={rutas.tours}>Los cinco tours</a></li>
+        {tours.map((t) => <li><a href={rutas.tour(t.slug)}>{t.nombre}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Hospedaje y visita">
+      <p class="mono">Visítanos</p>
+      <ul>
+        <li><a href={rutas.cabanas}>Cabañas junto al río</a></li>
+        {cabanas.map((c) => <li><a href={rutas.cabana(c.id)}>{c.nombre}</a></li>)}
+        <li><a href="/#dia-de-finca">Día de finca y camping</a></li>
+        <li><a href={rutas.llegar}>Cómo llegar</a></li>
+        <li><a href={rutas.guia}>Qué hacer en Zongolica</a></li>
+        <li><a href={rutas.preguntas}>Preguntas frecuentes</a></li>
+        <li><a href={rutas.historia}>Nuestra historia</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="mono">Contacto</p>
+      <ul>
+        <li><a href={`https://wa.me/${contacto.telefonoIntl}`} target="_blank" rel="noopener">WhatsApp {contacto.telefonoVisible}</a></li>
+        <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
+        <li><a href={contacto.facebook} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href={contacto.mapa} target="_blank" rel="noopener">Ver la finca en el mapa</a></li>
+        <li>{llegada.localidad}, C.P. {contacto.cp}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <p>© {year} Finca La Esperanza · Zongolica Tours La Esperanza</p>
+    <ul>
+      <li><a href={rutas.aviso}>Aviso de privacidad</a></li>
+      <li><a href={`${rutas.aviso}#terminos`}>Términos de reservación</a></li>
+    </ul>
+  </div>
+  <div class="giant" aria-hidden="true"><NombreGigante client:visible={{ rootMargin: '200px' }} src={fondo.src} /></div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    background: #051d1f;
+    color: var(--bruma);
+    padding-top: var(--s-800);
+    overflow: hidden;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.1fr;
+    gap: var(--s-600);
+  }
+  .brand {
+    color: var(--niebla);
+    display: grid;
+    gap: var(--s-200);
+    justify-items: start;
+  }
+  .brand p {
+    color: var(--bruma);
+    max-width: 320px;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .mono {
+    color: var(--sol);
+    margin-bottom: var(--s-200);
+  }
+  ul {
+    display: grid;
+    gap: var(--s-75);
+  }
+  a {
+    transition: color 0.6s var(--ease);
+  }
+  a:hover {
+    color: var(--sol);
+  }
+  .bottom {
+    margin-top: var(--s-700);
+    padding-block: var(--s-300);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-200);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    box-shadow: 0 -1px 0 rgb(239 245 241 / 0.08);
+  }
+  .bottom ul {
+    display: flex;
+    gap: var(--s-300);
+  }
+  .giant {
+    margin-top: var(--s-300);
+    padding-inline: var(--s-200);
+    min-height: 17vw;
+    user-select: none;
+  }
+  @media (max-width: 1000px) {
+    .top {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

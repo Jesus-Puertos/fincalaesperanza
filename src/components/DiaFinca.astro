@@ -1,0 +1,149 @@
+---
+import Icon from './Icon.astro';
+import Boletos from '../islas/Boletos';
+import { camping, dia, pesos, servicios, whatsapp } from '../data/site';
+---
+
+<section id="dia-de-finca" class="dia borde borde--agua" aria-labelledby="dia-title" data-section>
+  <div class="wrap">
+    <div class="arriba">
+      <div class="txt">
+        <h2 id="dia-title" class="h-section" data-reveal>¿No te quedas a dormir? Ven a pasar el día.</h2>
+        <p data-reveal style="--d:100">
+          Alberca, pozas naturales del río, hamacas, columpios, trampolín, futbolito y campo de fútbol. Trae tu comida
+          y usa los asadores.
+        </p>
+        <p class="abre" data-reveal style="--d:160">
+          <Icon name="clock" size={22} />
+          <span><strong>{dia.horario}</strong>{dia.dias}. {dia.cerrado}.</span>
+        </p>
+      </div>
+
+      <div data-reveal style="--d:140">
+        <Boletos
+          client:visible={{ rootMargin: '300px' }}
+          adulto={pesos(dia.adulto)}
+          nino={pesos(dia.nino)}
+          camping={pesos(camping)}
+          waDia={whatsapp('Hola, quiero ir a pasar el día a Finca La Esperanza. ¿Qué día puedo ir?')}
+          waCamping={whatsapp('Hola, quiero acampar en Finca La Esperanza. ¿Qué fechas tienen disponibles?')}
+        />
+      </div>
+    </div>
+
+    <ul class="servicios">
+      {
+        servicios.map((s, i) => (
+          <li data-reveal style={`--d:${i * 90}`}>
+            <a href={whatsapp(`Hola, quiero cotizar: ${s.titulo} en Finca La Esperanza.`)} target="_blank" rel="noopener">
+              <Icon name={s.icon} size={28} />
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+              <span class="ir">
+                Pedir cotización
+                <Icon name="arrow-up-right" size={18} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dia {
+    background: #0a6e6a;
+    color: var(--niebla);
+    padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
+  }
+  .arriba {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-800);
+    align-items: center;
+  }
+  .txt > p {
+    margin-top: var(--s-300);
+    max-width: 52ch;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: var(--niebla);
+  }
+  .txt .abre {
+    display: flex;
+    gap: var(--s-100);
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .abre :global(svg) {
+    flex-shrink: 0;
+    color: var(--sol);
+  }
+  .abre strong {
+    display: block;
+    color: var(--niebla);
+  }
+
+  .servicios {
+    margin-top: var(--s-800);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgb(239 245 241 / 0.22);
+  }
+  .servicios li + li {
+    border-left: 1px solid rgb(239 245 241 / 0.22);
+  }
+  .servicios a {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-100);
+    padding: var(--s-400);
+    transition: background-color 0.6s var(--ease);
+  }
+  .servicios li:first-child a {
+    padding-left: 0;
+  }
+  .servicios a:hover h3 {
+    color: var(--sol);
+  }
+  .servicios a > :global(svg) {
+    color: var(--sol);
+  }
+  .servicios h3 {
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    transition: color 0.6s var(--ease);
+  }
+  .servicios p {
+    color: var(--niebla);
+  }
+  .ir {
+    margin-top: auto;
+    padding-top: var(--s-100);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-75);
+    font-weight: 600;
+    color: var(--niebla);
+  }
+
+  @media (max-width: 960px) {
+    .arriba,
+    .servicios {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .arriba {
+      gap: var(--s-500);
+    }
+    .servicios li + li {
+      border-left: 0;
+      border-top: 1px solid rgb(239 245 241 / 0.22);
+    }
+    .servicios a {
+      padding: var(--s-300) 0;
+    }
+  }
+</style>

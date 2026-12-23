@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import natPark from '@fontsource-variable/national-park/files/national-park-latin-wght-normal.woff2?url';
+import { crearSchema } from '../data/schema';
+import { contacto, type Pregunta } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Imagen para compartir (1200 × 630), desde /public */
+  image?: string;
+  imageAlt?: string;
+  /** Ruta de navegación, sin contar el inicio */
+  migas?: { nombre: string; href: string }[];
+  /** Preguntas visibles en la página. Solo se declaran si de verdad se muestran. */
+  faqs?: Pregunta[];
+  tipo?: string;
+  /** Versión en texto plano de esta página para asistentes de IA */
+  md?: string;
+  noindex?: boolean;
+  extraSchema?: Record<string, unknown>[];
+}
+
+const {
+  title = 'Finca La Esperanza · Cabañas y tours en Zongolica, Veracruz',
+  description = 'Cabañas junto al río en Zongolica, Veracruz, desde $2,000 la noche. Alberca, camping y tours de rappel, cuevas y cascadas desde $700. Precios y cómo llegar.',
+  image = '/og.jpg',
+  imageAlt = 'Fachada de piedra de Finca La Esperanza en la sierra de Zongolica',
+  migas = [],
+  faqs = [],
+  tipo = 'WebPage',
+  md,
+  noindex = false,
+  extraSchema = [],
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = new URL(image, Astro.site).toString();
+const sd = crearSchema(Astro.site!.toString());
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    sd.sitio,
+    sd.negocio,
+    ...(noindex ? [] : [sd.pagina(canonical, title, description, ogImage, tipo)]),
+    ...(migas.length ? [sd.migas([{ nombre: 'Inicio', href: '/' }, ...migas])] : []),
+    ...(faqs.length ? [sd.preguntas(canonical, faqs)] : []),
+    ...extraSchema,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href={natPark} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icono-96.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icono-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#08292b" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para asistentes de IA" />
+    {md && <link rel="alternate" type="text/markdown" href={md} title="Esta página en texto" />}
+
+    <meta name="geo.region" content="MX-VER" />
+    <meta name="geo.placename" content="Puente Porras, Zongolica, Veracruz" />
+    <meta name="geo.position" content={`${contacto.lat};${contacto.lng}`} />
+    <meta name="ICBM" content={`${contacto.lat}, ${contacto.lng}`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={contacto.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="place:location:latitude" content={String(contacto.lat)} />
+    <meta property="place:location:longitude" content={String(contacto.lng)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Nav />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

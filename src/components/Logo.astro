@@ -1,0 +1,21 @@
+---
+// Logotipo original de la finca, usado como máscara para poder colorearlo.
+interface Props {
+  class?: string;
+  width?: number;
+}
+const { class: className, width = 120 } = Astro.props;
+---
+
+<span class:list={['logo', className]} style={`--w:${width}px`} role="img" aria-label="Finca La Esperanza"></span>
+
+<style>
+  .logo {
+    display: block;
+    width: var(--w);
+    aspect-ratio: 768 / 540;
+    background-color: currentColor;
+    -webkit-mask: url('/logo-mask.png') center / contain no-repeat;
+    mask: url('/logo-mask.png') center / contain no-repeat;
+  }
+</style>
