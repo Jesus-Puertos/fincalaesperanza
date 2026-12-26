@@ -27,7 +27,7 @@ const {
   title = 'Hospedaje y rutas en Zongolica, Veracruz · Finca La Esperanza',
   description = 'Hospedaje en cabañas junto al río desde $2,000 la noche y rutas guiadas en Zongolica desde $700: rappel, cuevas y cascadas. Precios y cómo llegar.',
   image = '/og.jpg',
-  imageAlt = 'Fachada de piedra de Finca La Esperanza en la sierra de Zongolica',
+  imageAlt = 'Terraza de Finca La Esperanza entre los árboles, en Zongolica',
   migas = [],
   faqs = [],
   tipo = 'WebPage',
@@ -37,7 +37,8 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
-const ogImage = new URL(image, Astro.site).toString();
+// Sube el número al cambiar las imágenes: WhatsApp y Facebook guardan la anterior por dirección.
+const ogImage = new URL(`${image}?v=2`, Astro.site).toString();
 const sd = crearSchema(Astro.site!.toString());
 
 const schema = {
