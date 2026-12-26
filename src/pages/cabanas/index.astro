@@ -5,7 +5,7 @@ import CabanaArt from '../../components/CabanaArt.astro';
 import Icon from '../../components/Icon.astro';
 import { crearSchema } from '../../data/schema';
 import { amenidades, cabanas, camping, contacto, dia, estancia, faq, pesos, porPersona, rutas } from '../../data/site';
-import habitacion from '../../assets/fotos/habitacion.jpg';
+import regadera from '../../assets/fotos/regadera.jpg';
 import terraza from '../../assets/fotos/terraza.jpg';
 import hamaca from '../../assets/fotos/hamaca.jpg';
 import salon from '../../assets/fotos/salon-bambu.jpg';
@@ -21,7 +21,7 @@ const filas = [
   ['Va incluido', 'Recorrido de 120 m por la Cueva de Chicomeatl', 'Cuatro recámaras en dos plantas'],
 ];
 const fotos = [
-  { src: habitacion, alt: 'Habitación con camas de madera, cobijas y muros de ladrillo y tablón' },
+  { src: regadera, alt: 'Regadera con piso de piedra de río y muros tipo madera' },
   { src: terraza, alt: 'Terraza techada con hamaca de colores frente a la selva' },
   { src: salon, alt: 'Salón con muros de bambú, focos colgantes y puerta abierta al jardín' },
 ];
@@ -112,7 +112,7 @@ const fotos = [
     background: var(--rocio);
   }
   .par li:nth-child(2) a {
-    background: var(--selva);
+    background: var(--brasa);
     color: var(--niebla);
   }
   .dibujo {
@@ -145,10 +145,10 @@ const fotos = [
     font-size: 1.875rem;
     line-height: 2.25rem;
     font-weight: 700;
-    color: var(--rosa-2);
+    color: var(--brasa-2);
   }
   li:nth-child(2) .p {
-    color: var(--sol);
+    color: var(--niebla);
   }
   .p small {
     font-size: 1rem;
@@ -171,7 +171,7 @@ const fotos = [
   td {
     padding: var(--s-200) var(--s-200) var(--s-200) 0;
     vertical-align: top;
-    border-bottom: 1px solid rgb(11 34 36 / 0.16);
+    border-bottom: 1px solid rgb(16 33 15 / 0.16);
   }
   thead th {
     font-family: var(--f-display);
@@ -194,7 +194,7 @@ const fotos = [
   }
   .puntos li {
     padding-block: var(--s-100);
-    border-bottom: 1px solid rgb(11 34 36 / 0.12);
+    border-bottom: 1px solid rgb(16 33 15 / 0.12);
   }
   .fotos {
     margin-top: var(--s-500);
@@ -222,7 +222,7 @@ const fotos = [
     color: var(--tinta);
   }
   dt :global(svg) {
-    color: var(--rosa);
+    color: var(--brasa);
   }
   dd {
     margin: var(--s-75) 0 0;

@@ -100,7 +100,8 @@ import { colores } from '../data/arte';
 <style>
   .tours {
     position: relative;
-    background: var(--noche);
+    background: var(--comal);
+    color: var(--tinta);
     padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
     overflow: clip;
   }
@@ -122,14 +123,14 @@ import { colores } from '../data/arte';
     display: grid;
     gap: var(--s-300);
     justify-items: start;
-    color: rgb(239 245 241 / 0.75);
+    color: var(--tinta);
     font-size: 1.125rem;
     line-height: 1.75rem;
     max-width: 440px;
     justify-self: end;
   }
   .comp {
-    color: var(--sol);
+    color: var(--tinta);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -144,8 +145,8 @@ import { colores } from '../data/arte';
     border-radius: 999px;
     display: grid;
     place-items: center;
-    box-shadow: inset 0 0 0 1px rgb(239 245 241 / 0.25);
-    color: var(--niebla);
+    background: var(--niebla);
+    color: var(--brasa);
     transition:
       background-color 0.7s var(--ease),
       color 0.7s var(--ease),
@@ -201,9 +202,8 @@ import { colores } from '../data/arte';
     display: flex;
     flex-direction: column;
     border-radius: 24px;
-    background: var(--noche-3);
+    background: var(--niebla);
     overflow: hidden;
-    box-shadow: inset 0 0 0 1px rgb(239 245 241 / 0.08);
     transition:
       transform 0.9s var(--ease),
       box-shadow 0.9s var(--ease);
@@ -211,8 +211,7 @@ import { colores } from '../data/arte';
   .card article:hover {
     transform: translateY(-8px);
     box-shadow:
-      inset 0 0 0 1px var(--accent),
-      0 32px 64px rgb(0 0 0 / 0.35);
+      0 24px 48px rgb(16 33 15 / 0.28);
   }
   .art {
     position: relative;
@@ -243,7 +242,7 @@ import { colores } from '../data/arte';
     top: var(--s-200);
     padding: var(--s-50) var(--s-75);
     border-radius: 8px;
-    background: rgb(8 41 43 / 0.75);
+    background: rgb(15 42 23 / 0.75);
     color: var(--niebla);
   }
   .chip {
@@ -262,7 +261,7 @@ import { colores } from '../data/arte';
     display: grid;
     padding: var(--s-100) var(--s-200);
     border-radius: 16px;
-    background: rgb(8 41 43 / 0.72);
+    background: rgb(15 42 23 / 0.85);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
@@ -271,7 +270,7 @@ import { colores } from '../data/arte';
     font-size: 1.875rem;
     line-height: 2.25rem;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--niebla);
   }
   .dato span {
     font-size: 0.75rem;
@@ -286,15 +285,15 @@ import { colores } from '../data/arte';
     padding: var(--s-300);
   }
   .tipo {
-    color: var(--accent);
+    color: var(--brasa);
   }
   h3 {
     font-size: 1.875rem;
     line-height: 2.25rem;
-    color: var(--niebla);
+    color: var(--tinta);
   }
   .frase {
-    color: rgb(239 245 241 / 0.75);
+    color: #28432c;
   }
   .incluye {
     display: flex;
@@ -307,13 +306,13 @@ import { colores } from '../data/arte';
     gap: var(--s-50);
     padding: var(--s-50) var(--s-100);
     border-radius: 999px;
-    background: rgb(239 245 241 / 0.07);
+    background: var(--rocio);
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: var(--bruma);
+    color: var(--tinta);
   }
   .incluye li svg {
-    color: var(--accent);
+    color: var(--brasa);
   }
   .foot {
     margin-top: auto;
@@ -338,12 +337,12 @@ import { colores } from '../data/arte';
     font-size: 1.875rem;
     line-height: 2rem;
     font-weight: 600;
-    color: var(--niebla);
+    color: var(--brasa);
   }
   .precio span {
     font-size: 0.75rem;
     line-height: 1rem;
-    color: var(--bruma);
+    color: #28432c;
   }
   .cta {
     flex-shrink: 0;
@@ -359,8 +358,8 @@ import { colores } from '../data/arte';
     border-radius: 999px;
     display: grid;
     place-items: center;
-    color: var(--niebla);
-    box-shadow: inset 0 0 0 1px rgb(239 245 241 / 0.25);
+    color: var(--brasa);
+    box-shadow: inset 0 0 0 1px currentColor;
     transition:
       background-color 0.7s var(--ease),
       color 0.7s var(--ease);
@@ -378,12 +377,12 @@ import { colores } from '../data/arte';
     display: flex;
     align-items: center;
     gap: var(--s-300);
-    color: var(--bruma);
+    color: var(--tinta);
   }
   .bar {
     flex: 1;
     height: 2px;
-    background: rgb(239 245 241 / 0.12);
+    background: rgb(255 255 255 / 0.4);
     border-radius: 2px;
     overflow: hidden;
   }
@@ -391,7 +390,7 @@ import { colores } from '../data/arte';
     display: block;
     height: 100%;
     width: 100%;
-    background: var(--sol);
+    background: var(--niebla);
     transform-origin: 0 50%;
     transform: scaleX(0.2);
   }

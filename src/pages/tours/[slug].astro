@@ -142,8 +142,8 @@ const sd = crearSchema(Astro.site!.toString());
 
 <style>
   .top {
-    background: var(--tinta);
-    color: var(--niebla);
+    background: var(--comal);
+    color: var(--tinta);
     padding-block: calc(var(--s-900) + var(--s-500)) var(--s-800);
   }
   .top__in {
@@ -155,16 +155,17 @@ const sd = crearSchema(Astro.site!.toString());
   .miga {
     display: flex;
     gap: var(--s-75);
-    color: var(--bruma);
+    color: var(--tinta);
   }
   .miga a:hover {
-    color: var(--sol);
+    color: var(--niebla);
   }
   .tipo {
     margin-top: var(--s-500);
-    color: var(--accent);
+    color: var(--tinta);
   }
   h1 {
+    color: var(--niebla);
     margin-top: var(--s-100);
     font-size: clamp(2.75rem, 6.4vw, 5.25rem);
     line-height: 0.98;
@@ -173,14 +174,14 @@ const sd = crearSchema(Astro.site!.toString());
   }
   .alias {
     margin-top: var(--s-200);
-    color: var(--bruma);
+    color: var(--tinta);
   }
   .frase {
     margin-top: var(--s-300);
     max-width: 32ch;
     font-size: 1.375rem;
     line-height: 2rem;
-    color: rgb(239 245 241 / 0.86);
+    color: var(--tinta);
   }
   .datos {
     margin: var(--s-600) 0 0;
@@ -191,7 +192,7 @@ const sd = crearSchema(Astro.site!.toString());
   .datos dt {
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: var(--bruma);
+    color: var(--tinta);
   }
   .datos dd {
     margin: 0;
@@ -219,13 +220,13 @@ const sd = crearSchema(Astro.site!.toString());
     display: grid;
     padding: var(--s-100) var(--s-200);
     border-radius: 16px;
-    background: rgb(8 41 43 / 0.82);
+    background: rgb(15 42 23 / 0.82);
   }
   .dato strong {
     font-family: var(--f-display);
     font-size: 2rem;
     line-height: 2.25rem;
-    color: var(--accent);
+    color: var(--niebla);
   }
   .dato span {
     font-size: 0.875rem;
@@ -257,13 +258,13 @@ const sd = crearSchema(Astro.site!.toString());
   .info p {
     max-width: 62ch;
     line-height: 1.75rem;
-    color: #2f4a4a;
+    color: #2f4a33;
   }
   .info section > p {
     margin-top: var(--s-200);
   }
   .info p a {
-    color: var(--rosa-2);
+    color: var(--brasa-2);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -294,10 +295,10 @@ const sd = crearSchema(Astro.site!.toString());
     left: 8px;
     top: 14px;
     bottom: -9px;
-    border-left: 2px dashed rgb(21 92 61 / 0.4);
+    border-left: 2px dashed rgb(36 86 31 / 0.4);
   }
   .linea .hora::before {
-    background: var(--rosa);
+    background: var(--brasa);
     box-shadow: none;
     left: 1px;
     top: 6px;
@@ -308,7 +309,7 @@ const sd = crearSchema(Astro.site!.toString());
     padding-bottom: 0;
   }
   .hora .mono {
-    color: var(--rosa-2);
+    color: var(--brasa-2);
   }
   .linea p {
     font-size: 1.125rem;
@@ -320,7 +321,7 @@ const sd = crearSchema(Astro.site!.toString());
   .chico {
     font-size: 0.875rem;
     line-height: 1.375rem;
-    color: #3f5a58;
+    color: #3d5840;
   }
   .incluye {
     margin-top: var(--s-300);
@@ -332,7 +333,7 @@ const sd = crearSchema(Astro.site!.toString());
     grid-template-columns: auto 1fr;
     gap: var(--s-100);
     align-items: start;
-    color: #284443;
+    color: #28432c;
   }
   .incluye :global(svg) {
     margin-top: 2px;
@@ -341,14 +342,14 @@ const sd = crearSchema(Astro.site!.toString());
   .info .nota {
     padding: var(--s-300);
     border-radius: 16px;
-    background: #e3efe9;
+    background: #fff0e4;
   }
 
   .pregs {
     margin-top: var(--s-300);
   }
   .otras {
-    background: #e3efe9;
+    background: #fff0e4;
     color: var(--tinta);
     padding-block: var(--s-800) var(--s-900);
   }
@@ -381,7 +382,7 @@ const sd = crearSchema(Astro.site!.toString());
     color: var(--tinta);
   }
   .otras .mono {
-    color: #3f5a58;
+    color: #3d5840;
     letter-spacing: 0.02em;
     text-transform: none;
   }

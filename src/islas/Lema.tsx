@@ -13,7 +13,7 @@ export default function Lema({ texto }: { texto: string }) {
       letterSpacing={-1.5}
       separator="✦"
       separatorColor="#ffffff"
-      color="#c81a53"
+      color="#c84c00"
       scrollBoost={0.6}
     />
   );

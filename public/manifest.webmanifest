@@ -5,8 +5,8 @@
   "lang": "es-MX",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#08292b",
-  "theme_color": "#08292b",
+  "background_color": "#ee6600",
+  "theme_color": "#ee6600",
   "icons": [
     { "src": "/icono-96.png", "sizes": "96x96", "type": "image/png" },
     { "src": "/icono-180.png", "sizes": "180x180", "type": "image/png" },

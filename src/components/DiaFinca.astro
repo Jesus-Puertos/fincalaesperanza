@@ -53,8 +53,8 @@ import { camping, dia, pesos, servicios, whatsapp } from '../data/site';
 
 <style>
   .dia {
-    background: #0a6e6a;
-    color: var(--niebla);
+    background: var(--comal);
+    color: var(--tinta);
     padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
   }
   .arriba {
@@ -63,12 +63,15 @@ import { camping, dia, pesos, servicios, whatsapp } from '../data/site';
     gap: var(--s-800);
     align-items: center;
   }
+  .txt h2 {
+    color: var(--niebla);
+  }
   .txt > p {
     margin-top: var(--s-300);
     max-width: 52ch;
     font-size: 1.125rem;
     line-height: 1.75rem;
-    color: var(--niebla);
+    color: var(--tinta);
   }
   .txt .abre {
     display: flex;
@@ -78,21 +81,21 @@ import { camping, dia, pesos, servicios, whatsapp } from '../data/site';
   }
   .abre :global(svg) {
     flex-shrink: 0;
-    color: var(--sol);
+    color: var(--tinta);
   }
   .abre strong {
     display: block;
-    color: var(--niebla);
+    color: var(--tinta);
   }
 
   .servicios {
     margin-top: var(--s-800);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid rgb(239 245 241 / 0.22);
+    border-top: 1px solid rgb(255 255 255 / 0.5);
   }
   .servicios li + li {
-    border-left: 1px solid rgb(239 245 241 / 0.22);
+    border-left: 1px solid rgb(255 255 255 / 0.5);
   }
   .servicios a {
     height: 100%;
@@ -107,10 +110,10 @@ import { camping, dia, pesos, servicios, whatsapp } from '../data/site';
     padding-left: 0;
   }
   .servicios a:hover h3 {
-    color: var(--sol);
+    color: var(--tinta);
   }
   .servicios a > :global(svg) {
-    color: var(--sol);
+    color: var(--tinta);
   }
   .servicios h3 {
     font-size: 1.5rem;
@@ -118,7 +121,7 @@ import { camping, dia, pesos, servicios, whatsapp } from '../data/site';
     transition: color 0.6s var(--ease);
   }
   .servicios p {
-    color: var(--niebla);
+    color: var(--tinta);
   }
   .ir {
     margin-top: auto;
@@ -127,7 +130,7 @@ import { camping, dia, pesos, servicios, whatsapp } from '../data/site';
     align-items: center;
     gap: var(--s-75);
     font-weight: 600;
-    color: var(--niebla);
+    color: var(--tinta);
   }
 
   @media (max-width: 960px) {
@@ -140,7 +143,7 @@ import { camping, dia, pesos, servicios, whatsapp } from '../data/site';
     }
     .servicios li + li {
       border-left: 0;
-      border-top: 1px solid rgb(239 245 241 / 0.22);
+      border-top: 1px solid rgb(255 255 255 / 0.5);
     }
     .servicios a {
       padding: var(--s-300) 0;

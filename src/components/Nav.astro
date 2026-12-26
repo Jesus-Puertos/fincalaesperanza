@@ -24,26 +24,25 @@ const hospedaje = [
   ...cabanas.map((c, i) => ({
     href: rutas.cabana(c.id),
     icon: i ? 'house-line' : 'moon-stars',
-    color: i ? '#9fd08c' : '#ffc83d',
+    color: i ? '#9fd08c' : '#ffb020',
     titulo: c.nombre,
     texto: `Cabaña para ${c.personas} personas`,
     precio: `${pesos(c.precio)} la noche`,
   })),
-  { href: '/#dia-de-finca', icon: 'tent', color: '#ff7a3d', titulo: 'Camping', texto: 'Con río, alberca y regaderas', precio: `${pesos(camping)} por persona` },
+  { href: '/#dia-de-finca', icon: 'tent', color: '#ee6600', titulo: 'Camping', texto: 'Con río, alberca y regaderas', precio: `${pesos(camping)} por persona` },
   { href: '/#dia-de-finca', icon: 'sun', color: '#35c2b4', titulo: 'Pasar el día', texto: 'Alberca y pozas del río', precio: `${pesos(dia.adulto)} adulto, ${pesos(dia.nino)} niño` },
 ];
 const finca = [
   { href: '/#la-finca', icon: 'images', titulo: 'Los espacios' },
   { href: '/#sabores', icon: 'fork-knife', titulo: 'La comida' },
   { href: rutas.guia, icon: 'compass', titulo: 'Qué hacer en Zongolica' },
-  { href: '/#arma-tu-viaje', icon: 'calculator', titulo: 'Calcula tu viaje' },
   { href: rutas.historia, icon: 'book-open', titulo: 'Nuestra historia' },
   { href: rutas.preguntas, icon: 'question', titulo: 'Preguntas' },
   { href: '/#contacto', icon: 'chat-circle', titulo: 'Contacto' },
 ];
 const grupos = [
   { id: 'tours', label: 'Tours', secciones: 'expediciones', items: listaTours, activo: enTour, todos: { href: rutas.tours, label: 'Comparar los cinco tours' } },
-  { id: 'dormir', label: 'Hospedaje', secciones: 'cabanas dia-de-finca arma-tu-viaje', items: hospedaje, activo: enCabana, todos: { href: rutas.cabanas, label: 'Comparar las dos cabañas' } },
+  { id: 'dormir', label: 'Hospedaje', secciones: 'cabanas dia-de-finca', items: hospedaje, activo: enCabana, todos: { href: rutas.cabanas, label: 'Comparar las dos cabañas' } },
 ];
 const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca La Esperanza.');
 ---
@@ -53,7 +52,6 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     <a href="/" class="marca" aria-label="Finca La Esperanza, inicio"><Logo width={88} /></a>
 
     <ul class="links">
-      <li><a href={a('como-llegar', rutas.llegar)} class:list={['top', { 'is-current': ruta === rutas.llegar }]} data-fijo={ruta === rutas.llegar ? '' : undefined} data-navlink="como-llegar">Cómo llegar</a></li>
       {
         grupos.map((g) => (
           <li data-drop>
@@ -85,6 +83,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
           </li>
         ))
       }
+      <li><a href="/#arma-tu-paquete" class="top" data-navlink="arma-tu-paquete">Arma tu paquete</a></li>
       <li data-drop>
         <button
           class:list={['top', { 'is-current': enFinca }]}
@@ -109,6 +108,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
           </ul>
         </div>
       </li>
+      <li><a href={a('como-llegar', rutas.llegar)} class:list={['top', { 'is-current': ruta === rutas.llegar }]} data-fijo={ruta === rutas.llegar ? '' : undefined} data-navlink="como-llegar">Cómo llegar</a></li>
     </ul>
 
     <a class="btn btn--sm cta" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp-logo" size={18} />Reservar</a>
@@ -141,6 +141,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
       <section aria-label="La finca">
         <h2>La finca</h2>
         <ul class="simples">
+          <li><a href="/#arma-tu-paquete"><Icon name="calculator" size={20} />Arma tu paquete</a></li>
           {finca.map((x) => <li><a href={x.href}><Icon name={x.icon} size={20} />{x.titulo}</a></li>)}
         </ul>
       </section>
@@ -153,6 +154,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
   <a href={a('como-llegar', rutas.llegar)} class:list={[{ 'is-current': ruta === rutas.llegar }]} data-navlink="como-llegar" data-fijo={ruta === rutas.llegar ? '' : undefined}><Icon name="map-pin" size={24} />Llegar</a>
   <a href={a('expediciones', rutas.tours)} class:list={[{ 'is-current': enTour }]} data-navlink="expediciones" data-fijo={enTour ? '' : undefined}><Icon name="mountains" size={24} />Tours</a>
   <a href={a('cabanas', rutas.cabanas)} class:list={[{ 'is-current': enCabana }]} data-navlink="cabanas dia-de-finca" data-fijo={enCabana ? '' : undefined}><Icon name="house-line" size={24} />Cabañas</a>
+  <a href="/#arma-tu-paquete" data-navlink="arma-tu-paquete"><Icon name="calculator" size={24} />Paquete</a>
   <a class="reserva" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp-logo" size={24} />Reservar</a>
 </nav>
 
@@ -179,7 +181,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     border-radius: 20px;
     background: var(--niebla);
     color: var(--tinta);
-    box-shadow: 0 12px 32px rgb(8 41 43 / 0.2);
+    box-shadow: 0 12px 32px rgb(15 42 23 / 0.2);
     view-transition-name: nav-pill;
   }
   .marca {
@@ -188,7 +190,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     transition: color 0.3s var(--ease);
   }
   .marca:hover {
-    color: var(--rosa);
+    color: var(--brasa);
   }
   .cta {
     min-height: 44px;
@@ -218,7 +220,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
   }
   .top:hover,
   .top[aria-expanded='true'] {
-    background: #d6e7df;
+    background: #ffe0ca;
   }
   .top[aria-expanded='true'] :global(svg) {
     rotate: 180deg;
@@ -229,7 +231,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     scale: 0.98;
   }
   .top.is-current {
-    color: var(--rosa);
+    color: var(--brasa);
   }
   .top.is-current::after {
     content: '';
@@ -251,13 +253,13 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
   .avance i {
     display: block;
     height: 100%;
-    background: var(--rosa);
+    background: var(--brasa);
     transform: scaleX(0);
     transform-origin: 0 50%;
   }
   .nav :focus-visible,
   .tabs :focus-visible {
-    outline-color: var(--rosa);
+    outline-color: var(--brasa);
     outline-offset: 2px;
   }
 
@@ -270,7 +272,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     padding: var(--s-200);
     border-radius: 20px;
     background: var(--niebla);
-    box-shadow: 0 24px 56px rgb(8 41 43 / 0.28);
+    box-shadow: 0 24px 56px rgb(15 42 23 / 0.28);
     opacity: 0;
     visibility: hidden;
     translate: 0 -8px;
@@ -321,7 +323,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
   .simples a:hover,
   .fichas a[aria-current],
   .simples a[aria-current] {
-    background: #d6e7df;
+    background: #ffe0ca;
   }
   .ico {
     width: 56px;
@@ -345,14 +347,14 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
   .txt span {
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: #3f5a58;
+    color: #3d5840;
   }
   .panel .precio {
     grid-column: 2;
     font-size: 0.875rem;
     line-height: 1.25rem;
     font-weight: 700;
-    color: var(--rosa-2);
+    color: var(--brasa-2);
   }
   .fichas .todos {
     display: inline-flex;
@@ -362,7 +364,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     padding: 0 var(--s-200);
     border-radius: 12px;
     font-weight: 700;
-    color: var(--rosa);
+    color: var(--brasa);
   }
   .fin {
     align-self: center;
@@ -384,7 +386,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     transition: background-color 0.3s var(--ease);
   }
   .simples a :global(svg) {
-    color: var(--rosa);
+    color: var(--brasa);
   }
 
   /* Botón de menú */
@@ -396,7 +398,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     margin-left: auto;
     padding-inline: var(--s-200);
     border-radius: 12px;
-    background: #d6e7df;
+    background: #ffe0ca;
     font-weight: 700;
   }
   .rayas {
@@ -430,8 +432,8 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     z-index: 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--noche);
-    color: var(--niebla);
+    background: var(--niebla);
+    color: var(--tinta);
     visibility: hidden;
     clip-path: inset(0 0 100% 0);
     transition:
@@ -454,7 +456,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
   .menu h2 {
     font-size: 1.5rem;
     line-height: 2rem;
-    color: var(--sol);
+    color: var(--brasa);
     margin: 0 0 var(--s-75) var(--s-75);
   }
   .menu .fichas a {
@@ -466,11 +468,11 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     height: 48px;
   }
   .menu .txt .precio {
-    color: var(--bruma);
+    color: #3d5840;
   }
   .menu .fichas a:hover,
   .menu .simples a:hover {
-    background: var(--noche-3);
+    background: var(--rocio);
   }
   .menu .simples {
     display: grid;
@@ -480,7 +482,7 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
     padding-inline: var(--s-75);
   }
   .menu .simples a :global(svg) {
-    color: var(--sol);
+    color: var(--brasa);
   }
   .tel {
     display: inline-flex;
@@ -520,12 +522,12 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
       inset: auto 0 0;
       z-index: 101;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: var(--s-50);
       padding: var(--s-75) var(--s-75) calc(var(--s-75) + env(safe-area-inset-bottom));
       background: var(--niebla);
       color: var(--tinta);
-      box-shadow: 0 -8px 24px rgb(8 41 43 / 0.16);
+      box-shadow: 0 -8px 24px rgb(15 42 23 / 0.16);
       view-transition-name: tabs;
     }
     .tabs a {
@@ -546,11 +548,11 @@ const wa = whatsapp('Hola, quiero información de los tours y hospedaje en Finca
       scale: 0.96;
     }
     .tabs a.is-current {
-      background: #d6e7df;
-      color: var(--rosa-2);
+      background: #ffe0ca;
+      color: var(--brasa-2);
     }
     .tabs .reserva {
-      background: var(--rosa);
+      background: var(--brasa);
       color: var(--niebla);
     }
     :global(body) {

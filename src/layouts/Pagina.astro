@@ -77,7 +77,7 @@ const fecha = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'U
             Escríbenos por WhatsApp
             <Icon name="whatsapp-logo" />
           </a>
-          <a class="link-arrow" href="/#arma-tu-viaje">Calcula cuánto cuesta tu viaje<Icon name="arrow-right" size={18} /></a>
+          <a class="link-arrow" href="/#arma-tu-paquete">Arma tu paquete<Icon name="arrow-right" size={18} /></a>
         </div>
       </div>
     </section>
@@ -89,8 +89,8 @@ const fecha = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'U
     background: var(--rocio);
   }
   .top {
-    background: var(--noche);
-    color: var(--niebla);
+    background: var(--comal);
+    color: var(--tinta);
     padding-block: calc(var(--s-900) + var(--s-500)) var(--s-800);
   }
   .top__in {
@@ -115,16 +115,17 @@ const fecha = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'U
     gap: var(--s-75);
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: var(--bruma);
+    color: var(--tinta);
   }
   .miga a {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   .miga a:hover {
-    color: var(--sol);
+    color: var(--niebla);
   }
   h1 {
+    color: var(--niebla);
     margin-top: var(--s-300);
     font-size: clamp(2.25rem, 5vw, 4rem);
     line-height: 1.02;
@@ -135,17 +136,17 @@ const fecha = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'U
     max-width: 62ch;
     font-size: clamp(1.125rem, 1.6vw, 1.25rem);
     line-height: 1.6;
-    color: rgb(239 245 241 / 0.92);
+    color: var(--tinta);
   }
   .fecha {
     margin-top: var(--s-400);
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: var(--bruma);
+    color: var(--tinta);
   }
   .cuerpo {
     background: var(--niebla);
-    color: #284443;
+    color: #28432c;
     padding-block: var(--s-900);
   }
   .prosa {
@@ -172,7 +173,7 @@ const fecha = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'U
   }
   .prosa :global(p a),
   .prosa :global(dd a) {
-    color: var(--rosa-2);
+    color: var(--brasa-2);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -191,11 +192,12 @@ const fecha = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'U
     align-items: start;
   }
   .cierre {
-    background: var(--sol);
+    background: var(--comal);
     color: var(--tinta);
     padding-block: var(--s-800);
   }
   .cierre h2 {
+    color: var(--niebla);
     font-size: clamp(1.875rem, 4vw, 3rem);
     line-height: 1.08;
   }
@@ -206,11 +208,15 @@ const fecha = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'U
     align-items: center;
     gap: var(--s-200) var(--s-400);
   }
+  .cierre .btn {
+    --bg: var(--niebla);
+    --fg: var(--brasa-2);
+  }
   .cierre .btn::after {
-    background: var(--noche);
+    background: var(--sol);
   }
   .cierre .btn:hover {
-    color: var(--niebla);
+    color: var(--tinta);
   }
   @media (max-width: 960px) {
     .top__in,

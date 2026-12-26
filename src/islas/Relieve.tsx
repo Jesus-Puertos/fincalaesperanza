@@ -4,7 +4,7 @@ import Topography from '../reactbits/Topography';
 export default function Relieve() {
   return (
     <Topography
-      color="#ffc83d"
+      color="#ffb020"
       lineCount={20}
       lineWidth={1.6}
       elevation={1.15}

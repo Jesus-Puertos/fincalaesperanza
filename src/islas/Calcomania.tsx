@@ -8,7 +8,7 @@ export default function Calcomania() {
   return (
     <div className="calcomania" role="img" aria-label="Calcomanía con el logotipo de Finca La Esperanza">
       {w > 0 && (
-        <StickerPeel imageSrc="/calcomania.png" width={w} rotate={10} peelDirection={35} backColor="#cfe0d9" lightingIntensity={0.35} />
+        <StickerPeel imageSrc="/calcomania.png" width={w} rotate={10} peelDirection={35} backColor="#f3e2d5" lightingIntensity={0.35} />
       )}
     </div>
   );

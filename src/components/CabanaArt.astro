@@ -15,12 +15,12 @@ const estrellas = [
       <g>
         <rect width="640" height="420" fill="#0b2740" />
         <g fill="#eff5f1">{estrellas.map(([x, y], i) => <circle class="st" style={`--k:${i}`} cx={x} cy={y} r={i % 3 ? 1.6 : 2.6} />)}</g>
-        <circle cx="486" cy="104" r="78" fill="#ffc83d" opacity=".12" class="halo" />
+        <circle cx="486" cy="104" r="78" fill="#ffb020" opacity=".12" class="halo" />
         <circle cx="486" cy="104" r="50" fill="#eff5f1" />
         <circle cx="470" cy="92" r="8" fill="#cfe0d9" />
         <circle cx="502" cy="118" r="11" fill="#cfe0d9" />
-        <path d="M0 232 L90 150 L170 214 L268 122 L360 220 L452 168 L540 226 L640 160 V420 H0 Z" fill="#0b4446" />
-        <path d="M0 268 Q80 220 160 262 T330 254 T500 262 T640 240 V420 H0 Z" fill="#08292b" />
+        <path d="M0 232 L90 150 L170 214 L268 122 L360 220 L452 168 L540 226 L640 160 V420 H0 Z" fill="#184a26" />
+        <path d="M0 268 Q80 220 160 262 T330 254 T500 262 T640 240 V420 H0 Z" fill="#0f2a17" />
         <path d="M0 330 H640 V420 H0 Z" fill="#0b6b70" />
         <g class="agua" stroke="#eff5f1" stroke-width="3" stroke-linecap="round" fill="none">
           <path d="M450 346 H522" /><path d="M462 362 H510" /><path d="M440 380 H530" /><path d="M468 398 H504" />
@@ -29,16 +29,16 @@ const estrellas = [
           <path d="M112 224 L222 160 L332 224 Z" fill="#7a3b1f" />
           <rect x="132" y="222" width="180" height="84" fill="#c2421f" />
           <path d="M132 246 H312 M132 266 H312 M132 286 H312" stroke="#7a3b1f" stroke-width="2" />
-          <rect x="154" y="240" width="38" height="34" fill="#ffc83d" class="luz" />
+          <rect x="154" y="240" width="38" height="34" fill="#ffb020" class="luz" />
           <rect x="212" y="238" width="36" height="68" fill="#432a20" />
-          <rect x="264" y="240" width="34" height="34" fill="#ffc83d" class="luz" />
+          <rect x="264" y="240" width="34" height="34" fill="#ffb020" class="luz" />
           <rect x="104" y="304" width="290" height="10" fill="#432a20" />
           <path d="M120 314 V344 M200 314 V344 M290 314 V344 M380 314 V344" stroke="#432a20" stroke-width="8" />
           <path d="M318 304 V268 M344 304 V268 M370 304 V268 M392 304 V268 M312 268 H396" stroke="#7a3b1f" stroke-width="5" />
           <path d="M326 262 Q354 292 386 262" stroke="#e4572e" stroke-width="6" fill="none" stroke-linecap="round" />
         </g>
-        <path d="M0 420 L0 318 Q36 330 58 420 Z" fill="#051d1f" />
-        <path d="M640 420 L640 300 Q592 330 574 420 Z" fill="#051d1f" />
+        <path d="M0 420 L0 318 Q36 330 58 420 Z" fill="#0a1d10" />
+        <path d="M640 420 L640 300 Q592 330 574 420 Z" fill="#0a1d10" />
       </g>
     )
   }
@@ -46,10 +46,10 @@ const estrellas = [
     arte === 'bosque' && (
       <g>
         <rect width="640" height="420" fill="#ffd2a6" />
-        <circle cx="146" cy="104" r="42" fill="#ffc83d" />
+        <circle cx="146" cy="104" r="42" fill="#ffb020" />
         <path d="M0 214 L110 126 L206 200 L318 108 L430 204 L532 140 L640 214 V420 H0 Z" fill="#9fd08c" />
-        <path d="M0 262 Q100 206 210 250 T430 240 T640 244 V420 H0 Z" fill="#155c3d" />
-        <g fill="#0c3f41">
+        <path d="M0 262 Q100 206 210 250 T430 240 T640 244 V420 H0 Z" fill="#24561f" />
+        <g fill="#16401f">
           <path class="ar" style="--k:0" d="M44 330 l34 -128 l34 128 Z" /><path class="ar" style="--k:1" d="M96 338 l28 -104 l28 104 Z" />
           <path class="ar" style="--k:2" d="M498 330 l34 -136 l34 136 Z" /><path class="ar" style="--k:3" d="M552 340 l32 -112 l32 112 Z" />
           <path class="ar" style="--k:1" d="M4 344 l24 -92 l24 92 Z" />
@@ -67,9 +67,9 @@ const estrellas = [
             <rect x="380" y="292" width="40" height="14" rx="3" /><rect x="396" y="314" width="26" height="12" rx="3" />
           </g>
           <rect x="302" y="262" width="40" height="70" fill="#432a20" />
-          <rect x="362" y="256" width="44" height="32" fill="#ffc83d" class="luz" /><rect x="238" y="294" width="42" height="30" fill="#ffc83d" class="luz" />
+          <rect x="362" y="256" width="44" height="32" fill="#ffb020" class="luz" /><rect x="238" y="294" width="42" height="30" fill="#ffb020" class="luz" />
         </g>
-        <path d="M0 336 Q160 316 330 332 T640 328 V420 H0 Z" fill="#08292b" />
+        <path d="M0 336 Q160 316 330 332 T640 328 V420 H0 Z" fill="#0f2a17" />
         <path d="M0 382 Q170 360 340 380 T640 370 V420 H0 Z" fill="#12a39a" />
         <g class="agua" stroke="#dff3ee" stroke-width="3" stroke-linecap="round"><path d="M70 398 H150" /><path d="M250 402 H350" /><path d="M450 392 H540" /></g>
       </g>

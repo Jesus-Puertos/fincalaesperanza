@@ -26,7 +26,7 @@ npm run build    # genera la carpeta dist/ lista para subir
 
 | Ruta | Contenido |
 | --- | --- |
-| `/` | Inicio, con el calculador de viaje |
+| `/` | Inicio, con "Arma tu paquete" |
 | `/tours/` y `/tours/<ruta>/` | Comparativo y una página por tour |
 | `/cabanas/` y `/cabanas/<nombre>/` | Comparativo y una página por cabaña |
 | `/como-llegar/` | Rutas, traslado y transporte público |

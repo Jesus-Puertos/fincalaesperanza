@@ -24,9 +24,9 @@ export default function GaleriaFinca({ items }: { items: AccordionGalleryItem[] 
       tilt={vertical ? 0 : 6}
       parallax={0.8}
       grayscale={false}
-      accentColor="#ffc83d"
-      overlayColor="#08292b"
-      textColor="#eff5f1"
+      accentColor="#ffb020"
+      overlayColor="#0f2a17"
+      textColor="#ffffff"
     />
   );
 }

@@ -101,7 +101,8 @@ const canales = [
     align-items: flex-end;
     overflow: hidden;
     isolation: isolate;
-    background: #051d1f;
+    background: #0a1d10;
+    color: var(--niebla);
     padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
     clip-path: polygon(0 80px, 6% 46px, 11% 70px, 19% 18px, 27% 62px, 34% 30px, 41% 74px, 49% 22px, 57% 64px, 64% 8px, 72% 58px, 79% 26px, 87% 66px, 93% 36px, 100% 60px, 100% 100%, 0 100%);
   }
@@ -140,8 +141,8 @@ const canales = [
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(to right, rgb(3 18 20 / 0.82) 0%, rgb(3 18 20 / 0.45) 45%, rgb(3 18 20 / 0) 70%),
-      linear-gradient(to top, rgb(8 41 43 / 1) 0%, rgb(8 41 43 / 0) 30%);
+      linear-gradient(to right, rgb(6 19 10 / 0.82) 0%, rgb(6 19 10 / 0.45) 45%, rgb(6 19 10 / 0) 70%),
+      linear-gradient(to top, rgb(15 42 23 / 0.8) 0%, rgb(15 42 23 / 0) 30%);
   }
   .final {
     position: relative;
@@ -164,10 +165,11 @@ const canales = [
     max-width: 480px;
     font-size: 1.125rem;
     line-height: 1.75rem;
-    color: rgb(239 245 241 / 0.85);
+    color: rgb(255 255 255 / 0.85);
   }
   .below {
-    background: var(--noche);
+    background: var(--niebla);
+    color: var(--tinta);
     padding-bottom: var(--s-900);
     max-width: none;
     padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
@@ -200,13 +202,13 @@ const canales = [
     align-items: center;
     padding: var(--s-200);
     border-radius: 16px;
-    background: var(--noche-2);
+    background: var(--rocio);
     transition:
       background-color 0.7s var(--ease),
       transform 0.7s var(--ease);
   }
   .canales a:hover {
-    background: #0f4648;
+    background: #ffe0ca;
     transform: translateX(6px);
   }
   .canales a:active {
@@ -218,32 +220,31 @@ const canales = [
     border-radius: 8px;
     display: grid;
     place-items: center;
-    background: var(--sol);
-    color: var(--tinta);
+    background: var(--comal);
+    color: var(--niebla);
   }
   .t {
     display: grid;
     min-width: 0;
   }
   .t .mono {
-    color: var(--hoja);
+    color: var(--brasa-2);
   }
   .t strong {
     font-weight: 600;
     overflow-wrap: anywhere;
   }
   .canales :global(.go) {
-    color: var(--bruma);
+    color: var(--brasa);
     transition: transform 0.7s var(--ease);
   }
   .canales a:hover :global(.go) {
     transform: translate(3px, -3px);
-    color: var(--sol);
   }
   .mapa {
     border-radius: 24px;
     overflow: hidden;
-    background: var(--noche-2);
+    background: var(--rocio);
     display: grid;
     grid-template-rows: 1fr auto;
   }
@@ -267,10 +268,10 @@ const canales = [
     padding: var(--s-300);
   }
   .dir > svg {
-    color: var(--sol);
+    color: var(--brasa);
   }
   .dir p {
-    color: var(--bruma);
+    color: #3d5840;
     font-size: 0.875rem;
     line-height: 1.25rem;
   }
@@ -283,8 +284,8 @@ const canales = [
     }
     .fire__scrim {
       background:
-        linear-gradient(to top, rgb(8 41 43 / 0.96) 0%, rgb(8 41 43 / 0.8) 38%, rgb(8 41 43 / 0) 70%),
-        linear-gradient(to right, rgb(3 18 20 / 0.5), rgb(3 18 20 / 0) 80%);
+        linear-gradient(to top, rgb(15 42 23 / 0.96) 0%, rgb(15 42 23 / 0.8) 38%, rgb(15 42 23 / 0) 70%),
+        linear-gradient(to right, rgb(6 19 10 / 0.5), rgb(6 19 10 / 0) 80%);
     }
   }
   @media (max-width: 520px) {

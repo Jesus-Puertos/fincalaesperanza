@@ -5,29 +5,32 @@
 
 /* =========================================================
    FINCA LA ESPERANZA · Sistema visual
-   Colores tomados de las fotos de la finca: el rosa y el sol
-   de la hamaca, el agua de la poza, la selva y la neblina.
+   Naranja con blanco es lo principal; el verde selva es acento
+   (historia, fogata y pie).
+   Naranja: comal (fondos y botones), brasa (texto sobre claro), sol (acentos).
+   El verde es provisional hasta tener una foto del tono exacto.
    Cada capítulo de la página tiene su propio color.
    Texto sobre fondo, siempre 4.5:1 o más:
-     niebla sobre noche, selva, poza y rosa
+     niebla sobre noche, selva, poza y brasa
      tinta sobre niebla, sol y comal
+     niebla sobre comal, solo en títulos grandes
      sol sobre noche y selva (sobre poza solo en íconos)
    ========================================================= */
 :root {
-  --noche: #08292b;
-  --noche-2: #0c3638;
-  --noche-3: #12393b;
-  --selva: #155c3d;
+  --noche: #0f2a17;
+  --noche-2: #15361e;
+  --noche-3: #183b22;
+  --selva: #24561f;
   --hoja: #9fd08c;
-  --poza: #0a6e6a;
-  --rosa: #c81a53;
-  --rosa-2: #a81545;
-  --sol: #ffc83d;
-  --comal: #ff7a3d;
-  --niebla: #eff5f1;
-  --bruma: #cfe0d9;
-  --rocio: #e3efe9;
-  --tinta: #0b2224;
+  --poza: #3f5a1a;
+  --brasa: #c84c00;
+  --brasa-2: #a84000;
+  --sol: #ffb020;
+  --comal: #ee6600;
+  --niebla: #ffffff;
+  --bruma: #f3e2d5;
+  --rocio: #fff0e4;
+  --tinta: #10210f;
 
   --f-display: 'National Park Variable', 'Trebuchet MS', system-ui, sans-serif;
   --f-body: 'Manrope Variable', system-ui, sans-serif;
@@ -68,8 +71,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--noche);
-  color: var(--niebla);
+  background: var(--niebla);
+  color: var(--tinta);
   font-family: var(--f-body);
   font-size: 1rem;
   line-height: 1.5rem;
@@ -126,7 +129,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--sol);
+  outline: 2px solid currentColor;
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -188,7 +191,7 @@ button {
 
 /* ---------- Botones ---------- */
 .btn {
-  --bg: var(--rosa);
+  --bg: var(--brasa);
   --fg: var(--niebla);
   position: relative;
   display: inline-flex;

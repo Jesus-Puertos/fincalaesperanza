@@ -6,7 +6,7 @@
   justify-items: center;
 }
 .boletos-rb .tear-ticket__plane {
-  filter: drop-shadow(0 18px 24px rgb(8 34 32 / 0.34));
+  filter: drop-shadow(0 18px 24px rgb(16 33 15 / 0.34));
 }
 /* Alto final desde el primer pintado: el boleto (520 × 188) se encoge con la columna */
 .boletos-rb .tear-ticket {
@@ -54,10 +54,10 @@
   font-family: var(--f-display);
   font-weight: 600;
   font-size: 1.5rem;
-  color: #0b2224;
+  color: #10210f;
 }
 .talon--claro {
-  color: #eff5f1;
+  color: #ffffff;
 }
 .bol-aviso {
   min-height: 44px;
@@ -66,8 +66,12 @@
   align-items: center;
   justify-content: center;
   gap: 8px 16px;
-  color: var(--niebla);
+  color: var(--tinta);
   text-align: center;
+}
+.bol-aviso .btn {
+  --bg: var(--niebla);
+  --fg: var(--brasa-2);
 }
 .bol-aviso button {
   text-decoration: underline;

@@ -4,7 +4,6 @@ import GaleriaFinca from '../islas/GaleriaFinca';
 import Icon from './Icon.astro';
 import terraza from '../assets/fotos/terraza.jpg';
 import salon from '../assets/fotos/salon-bambu.jpg';
-import habitacion from '../assets/fotos/habitacion.jpg';
 import regadera from '../assets/fotos/regadera.jpg';
 import fachada from '../assets/fotos/fachada.jpg';
 
@@ -20,12 +19,6 @@ const espacios = [
     titulo: 'Salón de bambú',
     texto: 'Muros de bambú, vigas de madera y una puerta que se abre directo al jardín.',
     alt: 'Salón con paredes de bambú, mesa de centro, sillón y la puerta abierta al jardín',
-  },
-  {
-    img: habitacion,
-    titulo: 'Habitaciones de madera y ladrillo',
-    texto: 'Camas firmes, cobijas gruesas para el frío de la sierra y arte en cada pared.',
-    alt: 'Habitación con dos camas de madera, cobijas estampadas y muros de ladrillo y tablón',
   },
   {
     img: regadera,
@@ -74,7 +67,8 @@ const items = await Promise.all(
 
 <style>
   .finca {
-    background: var(--selva);
+    background: var(--rocio);
+    color: var(--tinta);
     padding-block: calc(var(--s-900) + var(--s-400)) var(--s-900);
   }
   .head {
@@ -98,9 +92,9 @@ const items = await Promise.all(
     flex-wrap: wrap;
     align-items: center;
     gap: var(--s-200) var(--s-300);
-    color: var(--bruma);
+    color: var(--tinta);
   }
   .cta a {
-    color: var(--sol);
+    color: var(--brasa-2);
   }
 </style>

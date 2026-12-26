@@ -13,7 +13,7 @@ interface Props {
 export default function Boletos({ adulto, nino, camping, waDia, waCamping }: Props) {
   const [cortado, setCortado] = useState<'dia' | 'camping' | null>(null);
   const [vuelta, setVuelta] = useState(0);
-  const base = { width: 520, stubSize: 116, radius: 18, holes: 11, holeSize: 6, notch: 10, roughness: 1.4, tiltMax: 7, border: false, color: '#0b2224' };
+  const base = { width: 520, stubSize: 116, radius: 18, holes: 11, holeSize: 6, notch: 10, roughness: 1.4, tiltMax: 7, border: false, color: '#10210f' };
 
   return (
     <div className="boletos-rb">
@@ -22,8 +22,8 @@ export default function Boletos({ adulto, nino, camping, waDia, waCamping }: Pro
         {...base}
         height={188}
         rotate={-2}
-        background="#eff5f1"
-        stubBackground="#c81a53"
+        background="#ffffff"
+        stubBackground="#c84c00"
         ariaLabel="Cortar el boleto de acceso de día"
         onTear={() => setCortado('dia')}
         stub={<span className="talon talon--claro">Pasa al río</span>}
@@ -41,11 +41,11 @@ export default function Boletos({ adulto, nino, camping, waDia, waCamping }: Pro
         {...base}
         height={188}
         rotate={1.5}
-        background="#ffc83d"
-        stubBackground="#eff5f1"
+        background="#ffffff"
+        stubBackground="#24561f"
         ariaLabel="Cortar el boleto de camping"
         onTear={() => setCortado('camping')}
-        stub={<span className="talon">Trae tu casa</span>}
+        stub={<span className="talon talon--claro">Trae tu casa</span>}
       >
         <div className="bol">
           <h3>Camping</h3>

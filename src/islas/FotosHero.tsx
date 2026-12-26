@@ -13,7 +13,7 @@ export default function FotosHero({ fotos }: { fotos: Foto[] }) {
       layout="pile"
       spread={0.7}
       frame={10}
-      frameColor="#eff5f1"
+      frameColor="#ffffff"
       radius={14}
       autoplay
       autoplayDelay={4200}

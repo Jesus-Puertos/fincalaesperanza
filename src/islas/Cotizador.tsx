@@ -55,7 +55,7 @@ export default function Cotizador({ tour, tel, minimo, vigencia, opciones, menos
       <dl className="total" aria-live="polite">
         <div className="t">
           <dt>Total</dt>
-          <dd><Counter value={total} prefix="$" locale="en-US" fontSize="2.75rem" fontWeight={600} textColor="#ffc83d" fade={0.12} stagger={0.03} /></dd>
+          <dd><Counter value={total} prefix="$" locale="en-US" fontSize="2.75rem" fontWeight={600} textColor="#ffb020" fade={0.12} stagger={0.03} /></dd>
         </div>
         <div>
           <dt>Apartas con el 50 %</dt>

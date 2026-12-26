@@ -2,9 +2,9 @@
 export const colores: Record<string, string> = {
   rio: '#35c2b4',
   musgo: '#9fd08c',
-  cafe: '#ffc83d',
-  barro: '#ff7a3d',
-  ambar: '#ff9db8',
+  cafe: '#ffb020',
+  barro: '#ee6600',
+  ambar: '#d9c36a',
 };
 
 export const sellos: Record<string, { icon: string; rot: number }> = {

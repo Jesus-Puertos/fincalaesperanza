@@ -10,9 +10,10 @@ const dormir = [
   ...cabanas.map((c) => ({ id: c.id, titulo: c.nombre, texto: `${pesos(c.precio)} la noche, hasta ${c.personas}`, max: c.personas })),
 ];
 const planes = [
-  { titulo: 'Escapada de dos', v: { adultos: 2, ninos: 0, noches: 1, dormir: luna.id, tour: '' } },
-  { titulo: 'Un día de cascada', v: { adultos: 3, ninos: 0, noches: 1, dormir: 'nada', tour: 'atlahuitzia' } },
-  { titulo: 'Diez amigos, dos noches', v: { adultos: 10, ninos: 0, noches: 2, dormir: bosque.id, tour: 'boqueron' } },
+  { titulo: 'Escapada de dos', v: { adultos: 2, ninos: 0, noches: 1, dormir: luna.id, tours: [] as string[] } },
+  { titulo: 'Un día de cascada', v: { adultos: 3, ninos: 0, noches: 1, dormir: 'nada', tours: ['atlahuitzia'] } },
+  { titulo: 'Diez amigos, dos noches', v: { adultos: 10, ninos: 0, noches: 2, dormir: bosque.id, tours: ['boqueron'] } },
+  { titulo: 'Cinco días, cuatro noches', v: { adultos: 6, ninos: 0, noches: 4, dormir: bosque.id, tours: ['boqueron', 'atlahuitzia'] } },
 ];
 const datos = {
   tel: contacto.telefonoIntl,
@@ -25,12 +26,12 @@ const datos = {
 };
 ---
 
-<section id="arma-tu-viaje" class="plan" aria-labelledby="plan-t" data-section>
+<section id="arma-tu-paquete" class="plan" aria-labelledby="plan-t" data-section>
   <div class="wrap">
     <header class="head">
-      <h2 id="plan-t" class="h-section">Arma tu viaje y mira cuánto sale.</h2>
+      <h2 id="plan-t" class="h-section">Arma tu paquete y mira cuánto sale.</h2>
       <div>
-        <p>Parte de una idea o elige desde cero.</p>
+        <p>Parte de una idea, elige desde cero o cuéntanos qué buscas y te recomendamos.</p>
         <div class="ideas">
           {planes.map((p) => <button type="button" data-idea={JSON.stringify(p.v)}>{p.titulo}</button>)}
         </div>
@@ -75,20 +76,22 @@ const datos = {
             <button type="button" data-menos="noches" aria-label="Menos noches"><Icon name="minus" size={18} /></button>
             <input id="p-noches" name="noches" type="number" inputmode="numeric" value="1" min="1" max="14" autocomplete="off" />
             <button type="button" data-mas="noches" aria-label="Más noches"><Icon name="plus" size={18} /></button>
+            <span class="estancia" data-estancia>2 días y 1 noche</span>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend>¿Sumas un tour?</legend>
+          <legend>¿Qué tours quieres hacer?</legend>
+          <p class="ayuda">Elige todos los que quieras, o ninguno si vienes a descansar.</p>
           <div class="ops">
             <label class="op">
-              <input type="radio" name="tour" value="" checked />
-              <span><strong>Sin tour</strong><small>Río, alberca y descanso</small></span>
+              <input type="checkbox" name="recomendar" />
+              <span><strong>Recomiéndenme</strong><small>Dinos cuántos días vienes y te sugerimos los tours</small></span>
             </label>
             {
               tours.map((t) => (
                 <label class="op">
-                  <input type="radio" name="tour" value={t.id} />
+                  <input type="checkbox" name="tour" value={t.id} />
                   <span><strong>{t.nombre}</strong><small>{pesos(t.precio)} por persona, desde {t.edadMin} años</small></span>
                 </label>
               ))
@@ -100,6 +103,11 @@ const datos = {
           <input type="checkbox" name="traslado" />
           <span><strong>Traslado a la finca</strong><small>Del centro de Zongolica, ida y vuelta: {pesos(llegada.traslado.redondo)} por viaje, no por persona</small></span>
         </label>
+
+        <div class="nota">
+          <label for="p-nota">Cuéntanos qué quieres hacer</label>
+          <textarea id="p-nota" name="nota" rows="4" maxlength="600" placeholder="Fechas, edades, si es un cumpleaños, qué les gustaría conocer…"></textarea>
+        </div>
       </div>
 
       <aside class="cuenta" aria-label="Tu cuenta">
@@ -113,7 +121,7 @@ const datos = {
         </dl>
         <a class="btn" data-wa href={`https://wa.me/${contacto.telefonoIntl}`} target="_blank" rel="noopener">
           <Icon name="whatsapp-logo" />
-          Pedir esta fecha
+          Enviar mi paquete
         </a>
         <p class="chico">
           Es un estimado en pesos mexicanos; te confirmamos fecha y precio por WhatsApp. {VIGENCIA_TOURS}. <a href={rutas.tours}>Compara los tours</a>
@@ -156,9 +164,13 @@ const datos = {
       });
 
       const dormir = (form.elements.namedItem('dormir') as RadioNodeList).value;
-      const tour = d.tours[(form.elements.namedItem('tour') as RadioNodeList).value];
+      const elegidos = [...form.querySelectorAll<HTMLInputElement>('[name=tour]:checked')].map((c) => d.tours[c.value]);
+      const recomendar = campo('recomendar').checked;
+      const nota = campo('nota').value.trim();
       const cab = d.cabanas[dormir];
       $('[data-noches]').hidden = !cab;
+      const estancia = `${noches + 1} días y ${pl(noches, 'noche', 'noches')}`;
+      $('[data-estancia]').textContent = estancia;
 
       const lineas: [string, number][] = [];
       if (cab) lineas.push([`${cab.nombre}, ${pl(noches, 'noche', 'noches')}`, cab.precio * noches]);
@@ -167,11 +179,12 @@ const datos = {
         avisos.push('Para acampar más de una noche te confirmamos el precio por WhatsApp.');
       }
       if (dormir === 'dia') lineas.push([`Día de finca, ${pl(adultos, 'adulto', 'adultos')}${ninos ? ` y ${pl(ninos, 'niño', 'niños')}` : ''}`, d.dia.adulto * adultos + d.dia.nino * ninos]);
-      if (tour) {
-        lineas.push([`${tour.nombre}, ${pl(van, 'persona', 'personas')}`, tour.precio * van]);
-        if (van < d.min) avisos.push(`Los tours salen con un mínimo de ${d.min} personas. Pregúntanos qué opciones hay para tu fecha.`);
-        if (ninos) avisos.push(`Este tour es desde ${tour.edad} años.`);
+      for (const t of elegidos) {
+        lineas.push([`${t.nombre}, ${pl(van, 'persona', 'personas')}`, t.precio * van]);
+        if (ninos) avisos.push(`${t.nombre} es desde ${t.edad} años.`);
       }
+      if (elegidos.length && van < d.min) avisos.push(`Los tours salen con un mínimo de ${d.min} personas. Pregúntanos qué opciones hay para tu fecha.`);
+      if (cab && elegidos.length > noches + 1) avisos.push(`Elegiste ${elegidos.length} tours para ${noches + 1} días. Cada uno ocupa buena parte del día: suma noches o quita alguno.`);
       if (campo('traslado').checked) lineas.push(['Traslado, ida y vuelta', d.traslado]);
 
       const total = lineas.reduce((s, [, n]) => s + n, 0);
@@ -192,15 +205,22 @@ const datos = {
       $('[data-total]').textContent = mxn(total);
       $('[data-pp]').textContent = mxn(total / van);
       $('[data-anticipo]').textContent = mxn(total / 2);
-      $('[data-anticipo-f]').hidden = !(cab || tour);
+      $('[data-anticipo-f]').hidden = !(cab || elegidos.length);
       const av = $('[data-aviso]');
       av.hidden = !avisos.length;
       av.textContent = avisos.join(' ');
 
       const quienes = `${pl(adultos, 'adulto', 'adultos')}${ninos ? ` y ${pl(ninos, 'niño', 'niños')}` : ''}`;
-      const msg = total
-        ? `Hola, armé este viaje en la página para ${quienes}:\n${lineas.map(([t, n]) => `- ${t}: ${mxn(n)}`).join('\n')}\nTotal estimado: ${mxn(total)}.\n¿Qué fechas tienen disponibles?`
-        : `Hola, quiero armar un viaje para ${quienes}. ¿Me ayudan?`;
+      const msg = [
+        total ? `Hola, armé este paquete en la página para ${quienes}${cab ? `, ${estancia}` : ''}:` : `Hola, quiero armar un paquete para ${quienes}. ¿Me ayudan?`,
+        ...lineas.map(([t, n]) => `- ${t}: ${mxn(n)}`),
+        total ? `Total estimado: ${mxn(total)}.` : '',
+        nota ? `Lo que buscamos: ${nota}` : '',
+        recomendar ? '¿Qué tours nos recomiendan?' : '',
+        '¿Qué fechas tienen disponibles?',
+      ]
+        .filter(Boolean)
+        .join('\n');
       $<HTMLAnchorElement>('[data-wa]').href = `https://wa.me/${d.tel}?text=${encodeURIComponent(msg)}`;
     };
 
@@ -224,7 +244,8 @@ const datos = {
         const v = JSON.parse(b.dataset.idea!);
         for (const n of ['adultos', 'ninos', 'noches']) campo(n).value = v[n];
         campo('traslado').checked = false;
-        form.querySelector<HTMLInputElement>(`[name=tour][value="${v.tour}"]`)!.checked = true;
+        campo('recomendar').checked = false;
+        form.querySelectorAll<HTMLInputElement>('[name=tour]').forEach((c) => (c.checked = v.tours.includes(c.value)));
         const r = form.querySelector<HTMLInputElement>(`[name=dormir][value="${v.dormir}"]`)!;
         r.disabled = false;
         r.checked = true;
@@ -237,8 +258,8 @@ const datos = {
 
 <style>
   .plan {
-    background: var(--noche);
-    color: var(--niebla);
+    background: var(--niebla);
+    color: var(--tinta);
     padding-block: calc(var(--s-900) + var(--s-400)) calc(var(--s-900) + var(--s-400));
   }
   .head {
@@ -257,7 +278,7 @@ const datos = {
     min-height: 44px;
     padding: var(--s-75) var(--s-200);
     border-radius: 999px;
-    box-shadow: inset 0 0 0 1px rgb(239 245 241 / 0.4);
+    box-shadow: inset 0 0 0 1px rgb(16 33 15 / 0.35);
     font-weight: 600;
     transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
   }
@@ -312,11 +333,11 @@ const datos = {
     border-radius: 999px;
     display: grid;
     place-items: center;
-    box-shadow: inset 0 0 0 1px rgb(239 245 241 / 0.4);
+    box-shadow: inset 0 0 0 1px rgb(16 33 15 / 0.35);
     transition: background-color 0.3s var(--ease);
   }
   .paso button:hover {
-    background: rgb(239 245 241 / 0.14);
+    background: var(--rocio);
   }
   .paso button:active {
     transform: scale(0.95);
@@ -354,19 +375,19 @@ const datos = {
     align-items: start;
     padding: var(--s-200);
     border-radius: 16px;
-    background: var(--noche-3);
+    background: var(--rocio);
     cursor: pointer;
     transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
   }
   .op:hover {
-    background: #184548;
+    background: #ffe0ca;
   }
   .op:has(input:checked) {
-    background: var(--sol);
-    color: var(--tinta);
+    background: var(--brasa);
+    color: var(--niebla);
   }
   .op:has(input:focus-visible) {
-    outline: 2px solid var(--sol);
+    outline: 2px solid var(--tinta);
     outline-offset: 3px;
   }
   .op.no {
@@ -377,7 +398,7 @@ const datos = {
     width: 20px;
     height: 20px;
     margin: 2px 0 0;
-    accent-color: var(--rosa);
+    accent-color: var(--noche);
   }
   .op strong,
   .op small {
@@ -387,12 +408,44 @@ const datos = {
     font-size: 0.875rem;
     line-height: 1.25rem;
   }
+  .estancia {
+    margin-left: var(--s-100);
+    color: var(--brasa);
+    font-weight: 600;
+  }
+  .ayuda {
+    margin: 0 0 var(--s-200);
+    color: #3d5840;
+  }
+  .nota label {
+    display: block;
+    margin-bottom: var(--s-200);
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    font-weight: 700;
+  }
+  .nota textarea {
+    display: block;
+    width: 100%;
+    padding: var(--s-200);
+    border: 1px solid rgb(16 33 15 / 0.35);
+    border-radius: 16px;
+    background: var(--rocio);
+    color: inherit;
+    font: inherit;
+    resize: vertical;
+  }
+  .nota textarea::placeholder {
+    color: #3d5840;
+    opacity: 1;
+  }
   .cuenta {
     position: sticky;
     top: 110px;
     padding: var(--s-400);
     border-radius: 24px;
-    background: var(--niebla);
+    background: var(--rocio);
     color: var(--tinta);
     display: grid;
     gap: var(--s-200);
@@ -406,7 +459,7 @@ const datos = {
     justify-content: space-between;
     gap: var(--s-200);
     padding-block: var(--s-75);
-    border-bottom: 1px dashed rgb(11 34 36 / 0.3);
+    border-bottom: 1px dashed rgb(16 33 15 / 0.3);
   }
   .cuenta :global(b),
   .cuenta dd {
@@ -415,7 +468,7 @@ const datos = {
   .aviso {
     padding: var(--s-100) var(--s-200);
     border-radius: 12px;
-    background: rgb(255 200 61 / 0.4);
+    background: rgb(255 176 32 / 0.4);
     font-size: 0.9375rem;
   }
   dl {
@@ -443,7 +496,7 @@ const datos = {
     font-family: var(--f-display);
     font-size: 2.5rem;
     line-height: 3rem;
-    color: var(--rosa-2);
+    color: var(--brasa-2);
   }
   .cuenta .btn {
     justify-content: center;
@@ -451,10 +504,10 @@ const datos = {
   .chico {
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: #3f5a58;
+    color: #3d5840;
   }
   .chico a {
-    color: var(--rosa-2);
+    color: var(--brasa-2);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
